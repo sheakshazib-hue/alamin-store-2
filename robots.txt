@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alamin-store-2.netlify.app/sitemap.xml
+Sitemap: https://sheakshazib-hue.github.io/alamin-store-2/sitemap.xml
