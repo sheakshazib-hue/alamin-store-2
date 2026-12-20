@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sheakshazib-hue.github.io/alamin-store-2/sitemap.xml
+Sitemap: https://alaminstore.shop/sitemap.xml
