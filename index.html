@@ -1480,6 +1480,20 @@
   .ad-earn-grid span{font-size:.85rem;opacity:.85}
   .ad-earn-note{margin:10px 0 0;font-size:.85rem;opacity:.85}
 </style>
+
+<style id="fix-20261221">
+.hero-in{padding:22px 0 26px!important}
+.hero h1{font-size:clamp(1.55rem,5vw,2.4rem)!important;line-height:1.2}
+.hero .lead{font-size:1rem!important;margin:8px 0}
+.hero-points{display:none!important}@media(max-width:899px){.hero-img{display:none!important}.hero-cta{margin-top:12px}}
+.gb-sec{padding:20px 0 4px}
+.gb-all{background:var(--orange);color:#fff!important;padding:10px 18px;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.drawer-overlay{z-index:9998!important}.cart-drawer{z-index:9999!important}
+.action-bar{z-index:900!important}.cart-fab{z-index:901!important}
+.wa-float{position:fixed;left:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:902;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3);text-decoration:none;font-weight:900}
+@media(min-width:760px){.wa-float{bottom:26px}}
+.trust-review{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+</style>
 </head>
 <body>
 
@@ -1700,7 +1714,7 @@
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg>
             ফেসবুক পেজ
           </a>
-          <a class="btn btn-ghost" href="#ponno">দামসহ সব পণ্য দেখুন</a>
+          <a class="btn btn-ghost" href="#ponno">সব পণ্য দেখুন →</a>
         </div>
         <div class="hero-points">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>ফ্রি সেম-ডে ডেলিভারি</span>
@@ -1719,12 +1733,12 @@
 
   <!-- Top categories / Top selling / Combo / Trust (structure inspired by Ghorer Bazar, own content) -->
   <section class="gb-sec" data-view="home"><div class="wrap">
-    <div class="gb-head"><div><h2>টপ ক্যাটাগরি</h2><p>যা লাগবে, ক্যাটাগরি বেছে নিন</p></div><a class="gb-all" href="#ponno">সব পণ্য →</a></div>
-    <div class="gb-cats" id="gb-cats"></div>
+    <div class="gb-head"><div><h2>সবচেয়ে বেশি বিক্রিত পণ্য</h2><p>প্রতিদিনের বাজারে সবচেয়ে বেশি চাওয়া জিনিসগুলো</p></div><a class="gb-all" href="#ponno">সব পণ্য দেখুন →</a></div>
+    <div class="product-grid" id="gb-top"></div>
   </div></section>
   <section class="gb-sec" data-view="home"><div class="wrap">
-    <div class="gb-head"><div><h2>সবচেয়ে বেশি বিক্রিত পণ্য</h2><p>প্রতিদিনের বাজারে সবচেয়ে বেশি চাওয়া জিনিসগুলো</p></div><a class="gb-all" href="#ponno">সব দেখুন →</a></div>
-    <div class="product-grid" id="gb-top"></div>
+    <div class="gb-head"><div><h2>টপ ক্যাটাগরি</h2><p>যা লাগবে, ক্যাটাগরি বেছে নিন</p></div><a class="gb-all" href="#ponno">সব পণ্য →</a></div>
+    <div class="gb-cats" id="gb-cats"></div>
   </div></section>
   <section class="gb-sec" data-view="home"><div class="wrap">
     <div class="gb-head"><div><h2>কম্বো প্যাক</h2><p>একসাথে কিনুন — দাম আনুমানিক, অর্ডারের আগে নিশ্চিত করে জানাবো</p></div></div>
@@ -1737,6 +1751,7 @@
     </div>
   </div></section>
 
+  <section class="gb-sec" data-view="home"><div class="wrap"><div class="trust-review"><h2>কাস্টমারের বিশ্বাস</h2><p>আমরা ভুয়া রিভিউ দেখাই না। পণ্য হাতে পেয়ে টাকা দিন, নড়াইল শহরে ফ্রি ডেলিভারি। কেনাকাটার পর আপনার আসল মতামত ফেসবুক পেজে জানান।</p><p><a class="gb-all" href="https://www.facebook.com/profile.php?id=61597597196737" target="_blank" rel="noopener">ফেসবুকে রিভিউ দিন</a> <a class="gb-all" href="https://wa.me/8801930669446?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener">WhatsApp-এ অর্ডার করুন</a></p></div></div></section>
   <!-- HOME MENU -->
   <section class="home-menu" data-view="home">
     <div class="wrap">
@@ -2746,7 +2761,7 @@ service cloud.firestore {
       <div>
         <h3>যোগাযোগ</h3>
         <ul>
-          <li><a href="tel:+8801930669446">কল: 01930669446</a></li>
+          <li><a href="tel:+8801930669446">কল: 01930669446</a></li><li><a href="https://wa.me/8801930669446?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener">WhatsApp: 01930669446</a></li>
           <li><a href="https://www.facebook.com/profile.php?id=61597597196737" target="_blank" rel="noopener">ফেসবুক পেজ</a></li>
           <li><a href="https://www.facebook.com/profile.php?id=61597597196737" target="_blank" rel="noopener">ফেসবুকে রিভিউ দিন</a></li>
           <li><a href="mailto:alaminstorenarail@gmail.com">alaminstorenarail@gmail.com</a></li>
@@ -2790,6 +2805,7 @@ service cloud.firestore {
   </div>
 </footer>
 
+<a class="wa-float" href="https://wa.me/8801930669446?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener" aria-label="WhatsApp-এ অর্ডার করুন">WA</a>
 <div class="action-bar">
   <a class="action-call" href="tel:+8801930669446">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -3779,7 +3795,7 @@ service cloud.firestore {
     if(!catsEl||!topEl||!comboEl) return;
     catsEl.innerHTML="";
     catalog.slice(0,12).forEach(function(g){
-      var a=document.createElement("a"); a.className="gb-cat"; a.href="#ponno";
+      var a=document.createElement("a"); a.className="gb-cat"; a.href="#malamal";
       var img=document.createElement("img"); img.src=g.img||""; img.alt=g.alt||g.cat; img.loading="lazy";
       a.appendChild(img); a.appendChild(document.createTextNode(g.cat));
       a.addEventListener("click",function(){ activeCat=g.cat; renderFilters(); renderCatalog(); });
@@ -6945,7 +6961,7 @@ service cloud.firestore {
 })();
 </script>
 <!-- Adsterra Social Bar 32989054 (adult ads off; no popunder) -->
-<script type="text/javascript" src="https://bauval.org/14/887cc1e22dea75c848e0e1ddb96adc93"></script>
+<script>setTimeout(function(){var s=document.createElement("script");s.src="https://bauval.org/14/887cc1e22dea75c848e0e1ddb96adc93";document.body.appendChild(s);},6000);</script>
 
 <script>
 (function(){
