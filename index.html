@@ -1176,7 +1176,8 @@
     }
     .action-bar svg{width:16px; height:16px}
     .action-cart .fab-count{min-width:20px; height:20px; padding:0 5px; font-size:.8rem}
-    /* floating cart button */
+    /* floating cart hidden on mobile - action-bar cart only */
+    .cart-fab{display:none!important}
     .cart-fab{
       padding:9px 14px; min-height:44px; font-size:.9rem; gap:6px; right:12px;
       bottom:calc(68px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
