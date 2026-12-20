@@ -1446,6 +1446,39 @@
     .customer-count{white-space:normal}
   }
 
+
+  /* ad slots collapse when empty — no blank white gaps */
+  .ad-slot{display:none!important}
+  .ad-slot.ad-filled{display:block!important}
+  .ad-slot ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+  /* Ghorer-Bazar-style home sections (own content) */
+  .gb-sec{padding:34px 0 6px}
+  .gb-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .gb-head h2{font-size:clamp(1.5rem,4vw,2.1rem);color:var(--green-ink);margin:0}
+  .gb-head p{color:var(--muted);margin:4px 0 0}
+  .gb-all{font-weight:800;color:var(--orange-deep);white-space:nowrap}
+  .gb-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(min-width:760px){.gb-cats{grid-template-columns:repeat(6,1fr)}}
+  .gb-cat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;font-weight:800;color:var(--green-ink);text-decoration:none}
+  .gb-cat img{width:100%;height:74px;object-fit:cover;border-radius:11px;margin-bottom:8px}
+  .gb-combos{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:760px){.gb-combos{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1080px){.gb-combos{grid-template-columns:repeat(4,1fr)}}
+  .gb-combo{background:linear-gradient(160deg,#fff7e8,var(--surface));border:1.5px solid #f2c879;border-radius:18px;padding:18px}
+  .gb-combo h3{margin:0 0 6px;color:var(--green-ink)}
+  .gb-combo ul{margin:0 0 10px;padding-left:18px;color:var(--muted)}
+  .gb-combo .p-price{color:var(--orange-deep);font-weight:900;font-size:1.15rem}
+  .gb-trust{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:26px 0 8px}
+  @media(min-width:760px){.gb-trust{grid-template-columns:repeat(4,1fr)}}
+  .gb-trust div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+  .gb-trust b{display:block;color:var(--green-ink);margin-bottom:4px}
+  .gb-trust span{color:var(--muted);font-size:.92rem}
+  .ad-earnings{margin:22px 0 6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:16px}
+  .ad-earnings h3{margin:0 0 10px;color:#ffc46b}
+  .ad-earn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+  .ad-earn-grid b{display:block;font-size:1.25rem;color:#fff}
+  .ad-earn-grid span{font-size:.85rem;opacity:.85}
+  .ad-earn-note{margin:10px 0 0;font-size:.85rem;opacity:.85}
 </style>
 </head>
 <body>
@@ -1634,7 +1667,8 @@
   </div>
 </header>
 
-<!-- Header AdSense -->
+<!-- Header AdSense (collapses when no ad) -->
+<div class="ad-slot" id="ad-slot-header"><div style="font-size:12px;opacity:.65;text-align:center;margin:6px 0">বিজ্ঞাপন</div>
 <ins class="adsbygoogle"
      style="display:block"
      data-ad-client="ca-pub-1352628395226960"
@@ -1643,7 +1677,7 @@
      data-full-width-responsive="true"></ins>
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
+</script></div>
 
 <main id="top">
 
@@ -1682,6 +1716,26 @@
       </div>
     </div>
   </div>
+
+  <!-- Top categories / Top selling / Combo / Trust (structure inspired by Ghorer Bazar, own content) -->
+  <section class="gb-sec" data-view="home"><div class="wrap">
+    <div class="gb-head"><div><h2>টপ ক্যাটাগরি</h2><p>যা লাগবে, ক্যাটাগরি বেছে নিন</p></div><a class="gb-all" href="#ponno">সব পণ্য →</a></div>
+    <div class="gb-cats" id="gb-cats"></div>
+  </div></section>
+  <section class="gb-sec" data-view="home"><div class="wrap">
+    <div class="gb-head"><div><h2>সবচেয়ে বেশি বিক্রিত পণ্য</h2><p>প্রতিদিনের বাজারে সবচেয়ে বেশি চাওয়া জিনিসগুলো</p></div><a class="gb-all" href="#ponno">সব দেখুন →</a></div>
+    <div class="product-grid" id="gb-top"></div>
+  </div></section>
+  <section class="gb-sec" data-view="home"><div class="wrap">
+    <div class="gb-head"><div><h2>কম্বো প্যাক</h2><p>একসাথে কিনুন — দাম আনুমানিক, অর্ডারের আগে নিশ্চিত করে জানাবো</p></div></div>
+    <div class="gb-combos" id="gb-combos"></div>
+    <div class="gb-trust">
+      <div><b>ফ্রি হোম ডেলিভারি</b><span>নড়াইল শহরে আজই</span></div>
+      <div><b>ক্যাশ অন ডেলিভারি</b><span>পণ্য হাতে পেয়ে টাকা দিন</span></div>
+      <div><b>বিকাশ পেমেন্ট</b><span>Send Money + TrxID</span></div>
+      <div><b>পয়েন্ট সুবিধা</b><span>১ পয়েন্ট = ১ টাকা</span></div>
+    </div>
+  </div></section>
 
   <!-- HOME MENU -->
   <section class="home-menu" data-view="home">
@@ -2542,6 +2596,12 @@
             <label>হোমপেজের নোটিশ (খালি রাখলে দেখাবে না)<textarea id="admin-shop-notice" placeholder="যেমন: আজ সন্ধ্যা পর্যন্ত বিশেষ অফার"></textarea></label>
             <p class="form-msg" id="admin-shop-msg" aria-live="polite"></p>
             <button class="btn btn-green" type="submit">দোকানের তথ্য সংরক্ষণ করুন</button>
+            <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+            <h4 style="margin:0 0 8px">বিজ্ঞাপনের আয় (ফুটারে লাইভ দেখাবে)</h4>
+            <label>Adsterra আয় (USD)<input id="admin-earn-adsterra" type="number" step="0.01" min="0" placeholder="0.00"></label>
+            <label>AdSense আয় (USD)<input id="admin-earn-adsense" type="number" step="0.01" min="0" placeholder="0.00"></label>
+            <button class="btn btn-outline" type="button" id="admin-earn-save">আয় সংরক্ষণ করুন</button>
+            <p class="hint" id="admin-earn-msg">Adsterra/AdSense ড্যাশবোর্ড দেখে আসল সংখ্যা বসান — সংরক্ষণ করলেই ফুটারে সবার জন্য আপডেট হবে।</p>
           </form>
         </div>
 
@@ -2666,7 +2726,7 @@ service cloud.firestore {
   </section>
 
 <!-- Adsterra Native Banner 32989053 (adult ads off in Adsterra dashboard) -->
-<div class="adsterra-native" style="max-width:1100px;margin:24px auto;padding:0 16px;text-align:center">
+<div class="adsterra-native ad-slot" id="ad-slot-native" style="max-width:1100px;margin:24px auto;padding:0 16px;text-align:center">
 <div style="font-size:12px;opacity:.65;margin-bottom:6px">বিজ্ঞাপন</div>
 <script async="async" data-cfasync="false" src="https://bauval.org/21/d54d357effd1e3eb05fcbef5a78d7b67"></script>
 <div id="container-d54d357effd1e3eb05fcbef5a78d7b67"></div>
@@ -2716,6 +2776,15 @@ service cloud.firestore {
         <p>পুরাতন বাস টার্মিনাল<br>নড়াইল সদর, নড়াইল<br>বাংলাদেশ<br><b style="color:#ffc46b">প্রতিদিন সকাল ৬টা – রাত ১০টা • কল: 01930669446</b></p>
         <p style="margin-top:8px"><a href="https://www.google.com/maps/dir/?api=1&destination=23.17811%2C89.50177" target="_blank" rel="noopener">Google Maps-এ দিকনির্দেশনা →</a></p>
       </div>
+    </div>
+    <div class="ad-earnings" id="ad-earnings">
+      <h3>বিজ্ঞাপন থেকে আয় (লাইভ)</h3>
+      <div class="ad-earn-grid">
+        <div><b id="earn-adsterra">—</b><span>Adsterra</span></div>
+        <div><b id="earn-adsense">—</b><span>AdSense</span></div>
+        <div><b id="earn-total">—</b><span>মোট আয়</span></div>
+      </div>
+      <p class="ad-earn-note" id="earn-note">আয়ের তথ্য লোড হচ্ছে…</p>
     </div>
     <div class="foot-bottom">আল আমিন স্টোর — পুরাতন বাস টার্মিনাল, নড়াইল। অর্ডারের জন্য কল করুন: 01930669446</div>
   </div>
@@ -3704,6 +3773,55 @@ service cloud.firestore {
     return card;
   }
 
+
+  function renderHomeSections(){
+    var catsEl=document.getElementById("gb-cats"), topEl=document.getElementById("gb-top"), comboEl=document.getElementById("gb-combos");
+    if(!catsEl||!topEl||!comboEl) return;
+    catsEl.innerHTML="";
+    catalog.slice(0,12).forEach(function(g){
+      var a=document.createElement("a"); a.className="gb-cat"; a.href="#ponno";
+      var img=document.createElement("img"); img.src=g.img||""; img.alt=g.alt||g.cat; img.loading="lazy";
+      a.appendChild(img); a.appendChild(document.createTextNode(g.cat));
+      a.addEventListener("click",function(){ activeCat=g.cat; renderFilters(); renderCatalog(); });
+      catsEl.appendChild(a);
+    });
+    var wanted=["সরিষার তেল ৫ লিটার","মসুর ডাল","মিনিকেট চাল","সয়াবিন তেল","চিনি","আটা","লবণ","পেঁয়াজ"];
+    var picked=[];
+    catalog.forEach(function(g){ g.items.forEach(function(it){ if(wanted.indexOf(it[0])!==-1) picked.push([g,it]); }); });
+    if(picked.length<8){ catalog.forEach(function(g){ g.items.forEach(function(it){ if(picked.length<8 && !picked.some(function(x){return x[1][0]===it[0];})) picked.push([g,it]); }); }); }
+    topEl.innerHTML=""; picked.slice(0,8).forEach(function(x){ topEl.appendChild(productCard(x[0],x[1])); });
+    var combos=[
+      {name:"মাসের বাজার কম্বো", items:["মিনিকেট চাল","মসুর ডাল","সরিষার তেল ৫ লিটার"]},
+      {name:"রান্নাঘর কম্বো", items:["সয়াবিন তেল","লবণ","চিনি"]},
+      {name:"সকালের নাশতা কম্বো", items:["আটা","চিনি","চা পাতা"]},
+      {name:"পরিবার কম্বো", items:["মসুর ডাল","পেঁয়াজ","আলু"]}
+    ];
+    comboEl.innerHTML="";
+    combos.forEach(function(c){
+      var found=c.items.filter(function(n){return productByName[n];});
+      if(found.length<2) return;
+      var total=found.reduce(function(t,n){return t+(productByName[n].price||0);},0);
+      var d=document.createElement("div"); d.className="gb-combo";
+      var h=document.createElement("h3"); h.textContent=c.name; d.appendChild(h);
+      var ul=document.createElement("ul");
+      found.forEach(function(n){ var li=document.createElement("li"); li.textContent=n; ul.appendChild(li); });
+      d.appendChild(ul);
+      var pr=document.createElement("p"); pr.className="p-price"; pr.textContent= total? ("আনুমানিক "+money(total)) : "দাম জেনে নিন"; d.appendChild(pr);
+      var b=document.createElement("button"); b.type="button"; b.className="add-cart-btn"; b.textContent="কম্বো কার্টে যোগ করুন";
+      b.addEventListener("click",function(){ found.forEach(function(n){ if(!findInCart(n)) addToCart(productByName[n],true); }); renderCart(); openDrawer(); });
+      d.appendChild(b); comboEl.appendChild(d);
+    });
+  }
+  function renderAdEarnings(d){
+    var a=document.getElementById("earn-adsterra"), g=document.getElementById("earn-adsense"), t=document.getElementById("earn-total"), n=document.getElementById("earn-note");
+    if(!a) return;
+    if(!d){ a.textContent=g.textContent=t.textContent="$0.00"; n.textContent="এখনো বিজ্ঞাপনের আয় জমা হয়নি — আয় হলেই এখানে লাইভ দেখা যাবে।"; return; }
+    var av=parseFloat(d.adsterra)||0, gv=parseFloat(d.adsense)||0;
+    a.textContent="$"+av.toFixed(2); g.textContent="$"+gv.toFixed(2); t.textContent="$"+(av+gv).toFixed(2);
+    n.textContent="সর্বশেষ আপডেট: "+(d.updatedAt? new Date(d.updatedAt).toLocaleString("bn-BD") : "—")+" • Adsterra ও AdSense ড্যাশবোর্ডের আসল হিসাব থেকে।";
+    var ia=document.getElementById("admin-earn-adsterra"), ig=document.getElementById("admin-earn-adsense");
+    if(ia&&document.activeElement!==ia) ia.value=av; if(ig&&document.activeElement!==ig) ig.value=gv;
+  }
   function renderCatalog(){
     var q = (searchEl.value || "").trim();
     gridEl.innerHTML = "";
@@ -3729,6 +3847,7 @@ service cloud.firestore {
       ? bn(shown) + "টি পণ্য দেখাচ্ছে (মোট " + bn(totalItems) + "টি)"
       : "মোট " + bn(totalItems) + "টি পণ্য — সবগুলোরই ছবি ও আনুমানিক দাম আছে";
     refreshProductButtons();
+    renderHomeSections();
   }
   searchEl.addEventListener("input", renderCatalog);
 
@@ -5839,6 +5958,9 @@ service cloud.firestore {
     fbDb.collection("settings").doc("shop").onSnapshot(function(doc){
       if(doc.exists) applyShopInfo(doc.data());
     }, function(){});
+    fbDb.collection("settings").doc("adEarnings").onSnapshot(function(doc){
+      renderAdEarnings(doc.exists? doc.data() : null);
+    }, function(){ renderAdEarnings(null); });
     fbDb.collection("settings").doc("catalogMeta").onSnapshot(function(doc){
       if(doc.exists && Array.isArray(doc.data().categories) && doc.data().categories.length){
         categoryMeta = doc.data().categories;
@@ -6597,6 +6719,17 @@ service cloud.firestore {
         })
         .catch(function(err){ msg.textContent = authErrorText(err); });
     });
+    var earnSave=document.getElementById("admin-earn-save");
+    if(earnSave) earnSave.addEventListener("click", function(){
+      var msg=document.getElementById("admin-earn-msg");
+      if(!fbDb){ msg.textContent="Firestore যুক্ত হয়নি।"; return; }
+      var data={adsterra:parseFloat(document.getElementById("admin-earn-adsterra").value)||0,
+                adsense:parseFloat(document.getElementById("admin-earn-adsense").value)||0,
+                updatedAt:new Date().toISOString()};
+      fbDb.collection("settings").doc("adEarnings").set(data,{merge:true})
+        .then(function(){ msg.textContent="সংরক্ষিত হয়েছে — ফুটারে লাইভ আয় আপডেট হয়ে গেছে।"; })
+        .catch(function(err){ msg.textContent=authErrorText(err); });
+    });
     document.getElementById("admin-add-product").addEventListener("submit", function(e){
       e.preventDefault();
       var msg = document.getElementById("admin-add-msg");
@@ -6813,5 +6946,27 @@ service cloud.firestore {
 </script>
 <!-- Adsterra Social Bar 32989054 (adult ads off; no popunder) -->
 <script type="text/javascript" src="https://bauval.org/14/887cc1e22dea75c848e0e1ddb96adc93"></script>
+
+<script>
+(function(){
+  function check(){
+    document.querySelectorAll(".ad-slot").forEach(function(slot){
+      var filled=false;
+      slot.querySelectorAll("ins.adsbygoogle").forEach(function(ins){
+        if(ins.getAttribute("data-ad-status")==="filled") filled=true;
+        var f=ins.querySelector("iframe"); if(f && f.offsetHeight>30) filled=true;
+      });
+      var c=slot.querySelector("[id^='container-']");
+      if(c && c.children.length && c.offsetHeight>30) filled=true;
+      if(slot.querySelector("iframe") && slot.id!=="ad-slot-header" && slot.offsetHeight>30) filled=true;
+      slot.classList.toggle("ad-filled", filled);
+    });
+  }
+  var n=0, iv=setInterval(function(){ check(); if(++n>40) clearInterval(iv); },1000);
+  if(window.MutationObserver){ new MutationObserver(check).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["data-ad-status","style"]}); }
+  check();
+  setTimeout(function(){ var n=document.getElementById("earn-note"); if(n&&n.textContent.indexOf("লোড")!==-1){ ["earn-adsterra","earn-adsense","earn-total"].forEach(function(id){document.getElementById(id).textContent="$0.00";}); n.textContent="এখনো বিজ্ঞাপনের আয় জমা হয়নি — আয় হলেই এখানে লাইভ দেখা যাবে।"; } },6000);
+})();
+</script>
 </body>
 </html>
