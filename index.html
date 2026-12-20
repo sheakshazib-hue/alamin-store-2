@@ -80,6 +80,13 @@
   "sameAs": [
     "https://www.facebook.com/profile.php?id=61597597196737"
   ],
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens": "06:00",
+    "closes": "22:00"
+  }],
+  "openingHours": "Mo-Su 06:00-22:00",
   "makesOffer": [
     {
       "@type": "Offer",
@@ -138,7 +145,7 @@
     {
       "@type": "Question",
       "name": "দোকান কখন খোলা থাকে?",
-      "acceptedAnswer": { "@type": "Answer", "text": "খোলার সময় জানতে কল করুন, অথবা কল করে অর্ডার করতে পারবেন। দোকানের ঠিকানা: পুরাতন বাস টার্মিনাল, নড়াইল সদর, নড়াইল।" }
+      "acceptedAnswer": { "@type": "Answer", "text": "প্রতিদিন সকাল ৬টা থেকে রাত ১০টা পর্যন্ত খোলা। কল করেও অর্ডার করতে পারবেন। দোকানের ঠিকানা: পুরাতন বাস টার্মিনাল, নড়াইল সদর, নড়াইল।" }
     },
     {
       "@type": "Question",
@@ -1438,67 +1445,6 @@
     .customer-count{white-space:normal}
   }
 
-
-/* ===== REDESIGN 2026-12-21: Ghorer-Bazar-style layout (original assets/text) ===== */
-:root{--green:#0a6b3a;--green-deep:#064d29;--green-ink:#064d29;--orange:#f26522;--orange-deep:#d94f0e;--bg:#f7f7f5;--surface:#fff;--surface-2:#f1f6f2;--ink:#1d2b22;--muted:#5c6f63;--line:#e3e8e2;--cream:#fff6ea;--radius:12px;--shadow:0 4px 18px rgba(6,77,41,.08)}
-body{background:#f7f7f5}
-.wrap{width:min(1240px,100% - 28px)}
-.utility-bar{background:#064d29;color:#eafff2;font-size:.86rem;font-weight:600}
-.utility-bar .wrap{display:flex;justify-content:space-between;gap:14px;padding:7px 0;flex-wrap:wrap}
-.utility-bar a{color:#fff;text-decoration:none}
-.topbar{background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.07);border-bottom:3px solid #0a6b3a}
-.brand b{font-size:1.45rem;color:#064d29}
-.brand img{width:54px;height:54px;border-radius:10px}
-.nav a{font-weight:700}
-.cat-strip{background:#0a6b3a;overflow-x:auto;scrollbar-width:none}
-.cat-strip .wrap{display:flex;gap:4px;padding:0}
-.cat-strip a{color:#fff;text-decoration:none;font-weight:700;white-space:nowrap;padding:11px 14px;font-size:.95rem}
-.cat-strip a:hover{background:#064d29}
-main{display:flex;flex-direction:column} main>*{order:10} main>.view-hidden{display:none!important}
-.hero{order:1;background:linear-gradient(100deg,#eaf6ee,#fff6ea);border-bottom:1px solid var(--line)}
-.gb-topcats{order:2}.home-menu{order:6}
-#ponno{order:3}#malamal{order:4}.gift-section{order:5}
-.hero h1{font-size:clamp(2rem,5vw,3.4rem);color:#064d29}
-.hero .hl{color:#f26522}
-.hero-img img{border-radius:16px;box-shadow:var(--shadow)}
-.hero .lead,.hero .place,.hero .hero-points,.hero .hero-contact{color:#294536!important}
-.hero .btn-ghost{background:#fff;color:#064d29;border:1px solid #0a6b3a}
-.cat-strip{max-width:100vw}.cat-strip .wrap{width:max-content;min-width:100%}
-html,body{overflow-x:clip}
-.btn{border-radius:8px!important;font-weight:800}
-.btn-orange{background:#f26522!important}
-.gb-topcats{padding:34px 0 6px;background:#fff}
-.gb-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
-.gb-head h2{font-size:1.8rem;color:#064d29}
-.gb-head a{color:#f26522;font-weight:800;text-decoration:none;white-space:nowrap}
-.gb-cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.gb-cat{background:#f7faf7;border:1px solid var(--line);border-radius:14px;padding:18px 8px;text-align:center;text-decoration:none;font-weight:800;color:#064d29}
-.gb-cat span{display:block;font-size:2rem;line-height:1.2}
-.gb-cat:hover{border-color:#0a6b3a;transform:translateY(-2px)}
-.gb-trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
-.gb-trust div{background:#fff6ea;border-radius:12px;padding:14px;font-weight:700;text-align:center}
-.sec-head h2{color:#064d29;font-size:1.9rem}
-.sec-tag{background:#eaf6ee;color:#064d29}
-.chips button,.chip{border-radius:999px}
-.product-grid{gap:16px}
-@media(min-width:1080px){.product-grid{grid-template-columns:repeat(5,1fr)}}
-.product{border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.05);transition:.18s}
-.product:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(6,77,41,.14)}
-.product .thumb{background:#fff}
-.product .thumb img{aspect-ratio:1/1;object-fit:cover}
-.product .approx{background:#f26522}
-.product h4{text-align:center;min-height:2.6em}
-.product .unit{text-align:center;display:block}
-.product .p-price{text-align:center;color:#d94f0e}
-.product-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.add-cart-btn{background:#0a6b3a!important;color:#fff!important;border-radius:8px;font-weight:800}
-.buy-btn{background:#f26522!important;color:#fff!important;border-radius:8px;font-weight:800}
-.tile{border-radius:14px;background:#fff}
-footer{background:#064d29;color:#eafff2}
-footer a{color:#fff}
-@media(max-width:1450px){.nav a{font-size:.88rem;padding-inline:6px}.brand b{font-size:1.2rem}.brand img{width:44px;height:44px}}
-@media(max-width:1180px){.nav{display:none}}
-@media(max-width:760px){.gb-cat-grid{grid-template-columns:repeat(3,1fr)}.gb-trust{grid-template-columns:repeat(2,1fr)}.utility-bar .wrap{justify-content:center;text-align:center}.brand b{font-size:1.15rem}.gb-head h2{font-size:1.45rem}}
 </style>
 </head>
 <body>
@@ -1563,7 +1509,7 @@ footer a{color:#fff}
 </section>
 
 
-<div class="utility-bar"><div class="wrap"><span>পুরাতন বাস টার্মিনাল, নড়াইল সদর, নড়াইল</span><span>নড়াইল শহরে ফ্রি সেম-ডে হোম ডেলিভারি</span><a href="tel:+8801930669446">হটলাইন: 01930669446</a></div></div><header class="topbar">
+<header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#top" aria-label="আল আমিন স্টোর — হোম">
       <img src="data:image/webp;base64,UklGRvgcAABXRUJQVlA4IOwcAAAwbwCdASoAAQABPm0ylUekIqIhJ/XaaIANiU3cLlIepDuza5L5rzbbE/jv7b+xPZz3H9Y+VJzX+iPaf/i/1u9yn6J/7nuCfrL0of3Q9QX7BftN7vn+o/cT3Rf3b1BP6F/2Osu9CL+T/8X05vZb/tP/P/cD2rf//2cXA9f1Hte/x39r8hfJt6O9r/7p7fWYfrl1OPk33O/Qf3392fXv/T+CPxP+ZvYF/Kv5b/lPzD4LrZf3J9QX2n+mf7T+9/lV8KXx//T9C/tB7AP9D/tP/C47zzr2Af5p/bf/N/fvYh+uPQH+if53/4e4h/Mv7h/3/8X2ov3p9lcweo4684tyqKR5rQrOu+QIA8m08yPKp4UiF/RE+auFwpz99MVhoNvFG+RTgge7krFAicf0UxfFSzQJzrqqo599rLzKxYPIvMzRB9EvaH2yUXeL7HpwUO00jXrJoz/2/laKnd9wLqgRwfsenVKkQGpEeufqeofrzqmJ7sr5PB/YMOIrXKm0vzT+Snl8ezhlyhmb8E+wiTFpPbq4puf5qGJlXtCHjnxf2bpqKOqyf7lOD6DsL5Ma1R743RKspOioBL1g1fB7rqOua1ok6lv2i5NWsmx+e9U8ZTV4iMKl+TiRO8P5qgQFoYJJ6E28hb/QCsWnABZPLUZJFHHXf9czT8l6CMzjMRVW86keKKo/AdSR+uZjF3IXcw2PgLQJIsMg5WOm38hK3Fj3tJyp4q26xTA2qCPlALDaUr5gl2sAjT7IAYd0tFQBhAgtf+eHMvorzXSRZHscLi253Ej1qmfbF9p8V056Dxz1kfhtgL3bDXav+tAIOBNjlKUmJz6/blUUfQ/TW71edY9Ymfr+6kWSBxiqGxY6lSS0y0Zj+EjQecS79Xzq9hBJHrQqlTbusModYK4frhVRLAf0YD2qyyjRnN4yilpNgzWkSwgAp8wd6JybLfhQMlhXmtCs0wyL3E2G8g/H1nnUU/aobw2Kfph0dt5OD8uIS6cPwfRYAiUWNvID2F+cW5S8ELUQOUfEdwORILkH0eih//4oRzQZ//BClX4INtE2hT+qlBTSUN0M0MfcugEbe0iQUU5/gWPu6V4cUpeYtCM6kxb4j26gWnu7UVzcblhqPsgc5JGE7yyxQK7cvn1mMef+xXfmwt79SS5qpzSs5fKR2uM4T2RKS6aJ+gZzcow5VFI81q59oBDwAP7/foAAAHUI+rp6+KGLsjuFUKSN2ggRBP3fiNKe3B2O6imZkrh9j6mr7AI4Up833AzxDP9BRBedFxHRVqeiCUk2nEmniAF+UIwic7CvXvD2vrcANZ6XI2WAZH3/FJjz5un6T+ig0SIlX4zv5VnfzYpR3bvGHI5kc/pMtjiVfZyBYb6Kp/LhTI1oYUW/uqWV2GZHHoq6L8eSAudbkjlCrraR+OMB3bxtEt0A2rq4Y9XJujmFQpPV/BTkORzI5/SZbHMWIEIh+821+qIItSLCM7DaCN6mycW9tINmCLoScZ/BkirVyjxiLILi3Y7O8NbH5zAaD1c/CmG1pMqBaLh+ogA8vRBoXaibHOFvQWDbRX5fATn36vcZrW7HJ6QFqF4xZiVLzVMsU2yJRCMqcv/tLlqKcFk0gYCwUC9UGQak+Df1L3c1R4VyaRM844SCajOK2sPuAS1U7cPNgJM5w/knJ2B+LuiEx78TFFWuB+I6JpU6D21KFoYY32LWfiml8FAXIUYKdvPPBf3lLUtVpHwlNCQHJiOnitOhDlgEx+0gCuA3+0/4FXJcx8pKEnkmHS3YEOALLJ7MmNIxig5pKN+JvBbt0xqLG27nKGVyxudwJ4VWjkWCHJicZLs2T7MD4ROF/ebH8aniwE7yLbPHUEktuIP8b9vFY68DqXkasSjZxyCUACzja2bZKaGTrpjutuvNDKJVMzqTtyKMmyJ9qblUHFiiP+jpYSWBjr2rPTyWP6ij1zmprmBwSDYq4sSr14OykDFVawHmzETpC2w+FB6MKBxU+TJl26KcEH5JsM2bOt9ApDUlzi6zg9voSTHjXyCnpWbJoCHVzMTfezfE/45lAHo916JJxMgY7Ug1PsAfcprArfelOjkMlJj7DH0U2CcYNtGdVSDNIdBKokqGforK0VMcY6ruuyYE0Q9ye8W0SGfN/yPPZbDL8ncr84n6XUzeFHiJclvgJ9TZFhAFZpksDrWdiw7xQ/xiPYfc8gWBcTwBFX/sFzgg0WdQXWZWv/XuEHehWdouIBCHFqM0If1doXXimvoZhare0RgalkhqGRwgs7q5/BzwWmK9WwXM7dfFgLxet+MK9+iOUwFf1PjX+1Zb9Uy1UvsfIZFZDT0+5IfNQLx9iXd2ewWE6lXPQYfZKtbqPvmLKWP0NXJ9+jPKDGvjZuNurwu4sqhXMeg4VwBeaBTkYSyXHTpxn3+wzZSysp7ai12hbgtEj6J3VdB04Si6/xseKFyBAXGQGHoz6Bol8ClpVXp3GNLTHYqp//ZtClplBq3sPoF77BVWHX5pDLzoEAxN7odgcOvNyWd8H4demwQBk6s9H/AiQpOwegYycn+jOvH/qH4+q8PZ2rMyNrMEU6z3+lf5fK0x9OQadCW4z+LpR1dO5mUq1pk4us1SN9W6oiSh6dZRZkGvLSR7V0cyrJpxeeWweOvXzlnoeKmQewAvtqtn0FoOVez0iKNUU6236rNwvBrhGKhNnoX4qalyhO9ZGMvEulqd5PdNjEjAAlxO5ZLfYYW2KmO1XfBg0OcJNJhpsQsfbpA2ku5DvXRNoR6zYezAEd8e7ue3JGc8fib2bGDt0r6+7JKwPsn1Ku0cvJ52viFxcAKmY6eZ9FqEqMB5yI157fr6daRfd/2YLwCWgZiu3zZkRaYn5LUSCj8gbcg7yTJxSjAKUheBu+/jlVDfMsbMKbaQoDHjYscv64Xz4knqT4yO8G2UiT8YEcASl78vSJ2jXqs7O8PKWDuHfTlMuJEn6q41paBP0SolfrbPsND2ZKHmI0PfdvBMhUgBbmfCABVZnsplvAZ8xCrnoj1YNgTVQsHWwC4VgwUM6a58zxXWU8Tfw54xvEK7lDLVfJf6Ia8zGxw0116B6NuaUi8RcmGXO65KWL/o1B88tA2OIzw2folmKWtdy1vVaLVR+8pa2R/P24MgrpB+MXCOUUm7Rxrw2Ood2mLE2j7h3fFq/1CcuaA0+PSONW/GZc7jIacf43ghriaNbkFyXjMcFVwAkSWDZTopOsBk7YSpIjMcafG00ZKQC9+vZhGex9Z+eJJAanLkCeZ3pB8qo9s6CEPuphMYbxIt062IALE1APP9BWooCF26bV/Nmu1ceNRwaktCo0uDdpjy4hNPBa09C+9G2mixTuIcoVRB35twn9p47Qn1eNCoRobZMbVIYTDGXpf2RFqmc6vo3Tq7ibJiuelZ6W99Ymn4JaH7otjqh6P2u90M/+kBN+oprYpb0D+umRlYv8o2UtYZcyyHaofk5/X3acyOHLSkVrquk6ar5T822bo6elTYc+nJ/G9RyMrkjuVjCiq/QVRUWmOPfGFI+moUzzNsySZT87tPForCSXgnT4WMJHB+oacNKcfWqpP2ZpzFEeRU/i5SF/FjWsccl4aSta0LUmwN7uSVBM1pwVwMLqjL6I0YEZF+M7zPP9IiDdQLya87icKQiDpQuQaDS3LW7xBRICUc5R/+xyn8wvEM9yHBUsA+lg1MjVUCRPCmsVzek0fTzUnBpKKR5B93PMW9nYhxH1VrypjI1RIVy2UqIVtok7cPXbWWNwugEXqrYew1KEUOofqSIiBPOGZElpM3In0fgdatiqNdWIyTGPnH5uIgbG3z///IWneW1/zc0jXsqV2jAO5uH7W+oxtWUrh1H7NxvOjEKt9v+haFZFm4SKV2TOztpcDzsyvCIp01ZIdzqggerG4p6nizcieLT+AcrqNFPfkcHgHV7qe4kp9Y2qg12Ujxxd3iwXCNQVVBkFAGXaYfCvLabNPwm4l2e6hUeMoNQbP6vRAT59wvmKjBCtinE+enkxAlr278I7r5FB6DycVfyjxGzN7IcA4HZgornS5+SUf4E+Md0iudzCWqocCZE9/Q4g5TaS4gZO0w1e9Zt+KvPMh1hSyVKdR6drZRNUn90fqQj5craAdvF+n6eabIUYMauaV7WYwvNcKkM1GmHhpOhtfr+F9dshRdA8ez2tJyD12Lw9i1mp62HuCLvssYZsoRqK8beekf8c4sAM1oc5FCU/x1DesJtCqB6M17bvvOrlFw3S8LBkOSv1Yrilg8g0nAQdfFOFaWZ8jEHAjefVzBTB53Dsl5utQ87b5fNBt2/zbKNjYIT3A7eIthLeBwWvFzBHFYnAk3iy2m6CFCRaFUTxvWFm21wPSKCMnlLevHHvgGF2CAPgD/0nFPoNH4URAu3DedgdValcOEHrBRfD8dF+SwrLNH0i+HWGcUriBVF6be8o8cXRP1PDP8W5Lf1RGb/TIiPciSD1JPsLuwVJNDMV7PJ4sL66TRoDUPWG5OdRmH3PrzdQ+5znR552H703X20lwCb5xzVkB3aFtfJlgonYhJhc/xPswQU2cA2vu5xueMCAfuX0jfFlUTukGt+t0OaTpYBuKzll7HqFA9ybHxLJS9yylchQsF8QbAg2Szn9DKda+N2agjuVImMkxbK23NdOYKYppg5mikOAV8bJyPCGB34bIawioNadzQeafis4TiBK/M/f3mKGbLQacvPDQIdz5pL2kNX5up8TYCmoplong1unKfKzN+zEgJWoPNloEBjz7T/qrAV0DdzEwTuOGtS7Lhseb6DgKE4hzu9H9IXAczZwnFXJ+4Z+kVufN08Hb4yDN4EG/DvRJJiNfzw+f3rDYUC78/yYHHYp44VOGN2AspCRno3IEEOPPMshV2XgtkUsh55MPFxE6yAn9NdEUZ58Hmvprj4sfJYx/lqdjL4aiXErnLzu3YBEucRG4V6Z0G0GfABU4P0ZlM8J7XC92pwhNn9mcyU74iZwlbSVhC5gWuqM/lTyHGZeeQ4wTv9SRaLR7FVwb5P7h++RM7aJoZlhOWyPIyUzwLXrJ7x0iHcbCQ6C8efsEJkByLZ81cdFCNAkKanMtE1ZEmMMaIXHkylQunTqX/vxvyjJ9FVSjKW80CxzZTOhT5xoDwL8bcFl+fc2+i2L2QxQvUfYZf8DCcaUeTnpOimgnRUbkCNa6vzFj/KNYC+ysSyRsGozn+RW874pvrYtn/q9KkOG83w8kBD9lbRIZQ7encuCDLbdHBvvN8g+bQFcaZqrEx48jFYBElV6FB6TgBYbygag+YeRfc4jVHEvcuRrJL6ds/xfVVXiKKRJmZ7cIaDYwnBxCuQ8KbXg0mK0k3/FE+QxHLqW8tmjJjbr/O0Q4/dLDqe8HwalYIq2BbZt5xIxbrU/5jF4yb+HX8Vfn80gcNi0RNaRDuy22JbX09xEGLQGycZzcgtOKWncGYdgGDbGIymHK30k/uXO1rzXewvwG2SZQHrFNN90jiY9UWQqXCDA70wgJNDKp2FvNSDu+U+V5TxOC+LrKBSycD7KH+iUZunkOjl98uPUcpdrWu4biKWepee7J+IhekDmscEO27J3JITvczWLQ52OasOMt97qCtDCCloFwHCUPdisGfbHAWMQ0B5saet7xLTaIONXI8bMu1mJ5IszMbnNc7+wFf6hXC6+/RFhlkzllxvnVuAUnFTIv3B9QVm/W8Lj53p6ATeF9vv/WVEY1geDMAEdRzdTc/QnrGxJoy9OCYob2mGb6i4Jsp1jSbWgeLzHq7FBYJHMk/F2QTQClPbp/arrXZ6uAbGja+yVVhAydg4k5flEN+n4ITyyaP7sg0SjH1FnXeu2IbEHKxV3+z95kGMAR4MDrgzgP2bnBaqCtZ8QpYPopsrgnwp17n3MBkeWt/RHfHxcpsdPn0H1x7w9ESockbbD7CHXT4CZSTSVaSbDgQLerefC714Ydu0InV5SWVUmHVbrzUrY+OxUxmnfJcI1Fyl6EDAz6aJcriVDJcbxGIn39l8iC7/mQSYFsvID+4Qdu46kgTETaC3k0J67UtLUz07T4m3ayshzLZzqyqFsOEs7BrBgfYG7Pww8x4hGENS0ovb07gOyRHSJUpKurNZLNMP3wy/iI/juaH8c05z9/8GebQYHo6JloMkM2lAcx8pP9z8uIiLGVZbu9N6NZWKUoFx5fTp5B0hqqPpcbWmOfpZ56pG17Mz921/WRM81776R9geq5c38XgcYIKMQc/HiIfRtNMcjdymobJCPDosiBsisqjuZLwX9jjRmMqFPqCOpOPmL+Y1yA7WDGndkHw9ouqIaRA3kSvbZRnkGfNZHbcWQrhFmpIGp5/GHI2fwmnG3G2KpeX+f3tGwmk8Z001TxeAVxMaNFBWslqqz9LeTrXVTc5LDfzGMhiATe8Sf/3nQ50nvQHe18QcTorui/SPwMGuLUkrRwnWdWhsn2O5wzXSdKVZq1PD5HY4N84n6bDN0wQrTGUO9fyelG5u02h2wW+lkjKmGR3njaFUoU3+Bqc47laKEy3QVW1gZ8c0RCTz1nFjNFNCcZJ8fcBOCyGOPRkdnBHIHU4cQdV2+zWWPegTzNHUwDUhtp18PVND2I0VXfQEeBToLosZYveJVNNOgh3xvGWHShgq9Uo9Vy7d+c/EfL4cPOF9KKI/c9Bmctay3tqms6lSUlDKe5jJEIQhlKRZ4LwzDNIEFA/WQ56AuehQbEWISlK21q/5vAQIJrXNxLcFXzXLz/Deat7jDgv/iXgrOlHwM1K/T9Jq0YlMfifTmo5ZnBSdo9ss25M6zSUlDqXE4cOXfYBaxcghz46FHO/VtGMXRsFqm9WCQGcQLluuJrq8DDXc8XPzmXwLRHoP5zQxxNAY1NWRFzph4cGahNJ0EYzGWJ5eDR2Ip7CpbYtsOlUhybipl9ZIFlLrnhXEbAalR9SfeXfJbEOKGormEtZ6URsHA0/K9c666XOJgAi7wdt+iLiMwrnJ2ljL6W7OXn4qsyNjuDBBI9/d4YZLvcav0NJzisgrMgZIOSZdgoTBWXCzX06VtkcZ+tBn9ulbUnJZ30ElBiG4/HHnJuKRHsybp1/5GotOLQv5ldVdb7HLQcyZqueD189ONev6qodSDuar2YtemQSgZRPzQurxKeBdYgtPWlGD30dE/z8p1VFRSXc/1wzwDpEUdt3WJzAJ29P/IZrReK1gL+9j+4Mp18H0IFpezHE6tlU+Ow3KJOYtfGVO37BTCifWdbAMhgCrVEJ4IRa6BLGnf8/R7YQK64hpm1hvr6IlSCQJMouUeani8LTnauOiWu3A3PfakB4O50K/LH+/NY27RAJ1W/hXjUHn8TQA330i+R1o2SdI2HY1OqVRBrceN4jhg34RnltsF09j0GcsMnt0oaT8Ix6v9cW3VCLtmt5rVpLIxvuRVlbdOlt8LImonCDLfM6r+rt3LDoJxzVTs2uM0c8XoeQ4XDMX7bMnNs9Vk+K5RvdyWaikBtYe+ckp1MYNl5w4UzbuGlwPUsWQrdSK6HpCUcPKGs9rZT3puxixoqcvHCDWBStaN4RdvIOy3o+CIxB4EpndLIwv/if60VpZ8wJLlPq9lZMGr2FV9QjMTvKF5RY7qGQjvSqLtusKjrNDGciXz8Bsvt041/cxnHYXrdob67+GTCcOFE8lZcq4o6BrH5riV24B2A9UKyKTbQwFHWtjyzF4Q+S977xuFsuwi8SuhejHh+CYpdg0gW9ayy2cs62nwZ2MCX8MxbMXRgBhyQv6aotyik5ub4WseEbtPaRD00rfOUxPkkgYytSRx2K9EzWgX9MSP4rjguc1eCdzBoxE2LDNK9y3/bjah1lEOhsA9W6YJZ0bg6iFG9WOXTVXQCMBeVYi2MRQ6PBXahf9ecRYNLI4fjBHufo0fByHukN/Zi0fWTR7+qq6Ikt3oVBDraBKXaPmXxamM5D5HrSfeZXLXokAaJpWb6hFkS6SjsywxjarStghBIfmWl4+biv4OF5QfWe76IBLCm7Nlti5tgyMynLQz43Na1YIVGqE1Ig9FUZFQoEEoMKhdd4ZrbcGzJAFIX9aE6JLlmUUCSO1tYT2DilC1aib4G7h0YyCl6UnsjZNLCbRu0HmFHOhaofHiPI8+n/nBJ6Iq7dugGqotwGIPQP4fk3tmGa+S2Ett8N5uwfTP1HT8wWDpO2+Uw1zihv074ScVcpe75xnuYTYt/0uXqBHO3Z4Mvj/DVgXxqq1366APw1j9qSsER1RLIWPfTYfkLmO/Lg2eLg1JnqWtBiJm8FVuxTQ83aoe0oegHZxc+gzGt+BKLMGO0KmNGSZ91Ykv+6GsU9TVwgvggbTbhkZUkDqJRvZAyXubT5G7w/NRI1pLY0SxBavtSWUmQ0TNeznIpbL+t/UOeHPkMW1YTzR6vvn0OFZHXT2X6oDsD7zMX60ITcbUF1HyIXqTUUsSfb5KoyJeqyT9vds918tp79aoUbpN/Z6DQoQCiZeRwhDNkMw3ahML+ULg8PrbFJTafSNr1BTtLDOwumzTunZIcx274da72FdZwk67o25qPPgPdSdi9hxUOggRIQMee6PmEFDZJGVZQ5SPStiFlea5VJLZfrVoZ3uVEzrpa9NytSDJNhOuQk1+C8Lh9dqTnclNEE46pcTX9JwiLaiRigqPCdHuBSBAHzUYdS82u0mL31TthTOirxb0OB95MfPUK0wM+Rw++h3T/xXi7hBwVzFzBQXe2g/eA8RiuPB33PEdFdnEFZfb4F4k6yJFCi8lzO+aT4u9S/V+pp46CDv0HngCy1jYBJPlwFO5oNcRTTHJLVGX+6o/783qC61KHxIB6kkmtmRKqPAaSn84cBchEDQ19p4kAFFt6bgsqwMaEt3znWOEaSBll9Aq4eYhylWHFfZctd7Qmge+6u1U+L7Lf247RIUaDZHjrG9B98p03rkrfNs+fPagLxZ7a6A6Ue7zDMhoj7drboNPf0G21YAWKSl+eurGQZCeioJhlhdnmgQsOGDE41w8KZO2xx7qx3X/ekMmNI8gs2dpOGtfnnB0CtLtoigXuvu+IUx0M1aF9nUGwvY1g480kFiboAoyokygXy9wFt67PCsFwqiFMJKAA+LYTFA/zDZdpYH+TGVu+UVwW4/xq60XYvjmbrVr0+FiCkYkrD62xWzZ9ZhRmmGTlgvKA6kfrEVz4Uk3XTR80e8rqXfEp7kg9+Ir3sdIV5jtrwcEGFawPDIcFisw8Ez6d2QnlzHRAGQClud1Prg6FV4XNc8f7/MBhvjy5Cz87MMDG69+SAF4oNLn4kpMeQMY0DLU/COtV5xul3I4tc8orN2y7+FlY+jkdYzYb3K975da7tL9+IzYV38afWJqudTml4U3w8El1G4s6x/hTQac6z33Fs7QDLaVFwQ1GX95g/9AFX2X3ABKGcUovuTKoHPqIS3AxYcG9sXNHFGqISlPf8jqK53SaLPLlXS8qLnXn4fFO6GnhLKPeOEwyxvIdJfCbL8+edZaFNRhnruGGOXwqWf4l8R9yq8WD4AR1IW50qsF2NUitXW399AyCgKCQTIQhHRSG+pjVJiDjiBmnv3Bx9bzqCATOcCYckyIXTYolG+CaHAI5EC0UfZS04pIRmitzbUOD0Mz3hlFfC+DdoKcYuCEaXRIKIO3r1udaAIFz34pR5ct2/8WgnMfOdfTf28Ao0Iqx5DeU0kgCC8rj0WXsHmvXL5MADQgSA9Wh+oWqURpt1/GR7hnMy/I7MJntbMWjH3VAncCHqdpVF52XTmZhdRzFU76Pc5YXzhpDFnr8pGzlYZxP/+9d8VNM40AAouAcfGtDiCkUI1jOuYvoNyjfLKOgvKzn3q7IZFR72wsIbuDbWMhRB8V/jr6dSrEgEB9hwb9QgaifXSRgmEZoAAAAAAAA=" alt="আল আমিন স্টোর-এর লোগো" width="44" height="44">
@@ -1685,7 +1631,7 @@ footer a{color:#fff}
       </div>
     </div>
   </div>
-</header><nav class="cat-strip" aria-label="ক্যাটাগরি"><div class="wrap"><a href="#ponno">সব পণ্য</a><a href="#malamal" data-cat="চাল, আটা ও শস্য">চাল, আটা ও শস্য</a><a href="#malamal" data-cat="ডাল ও ছোলা">ডাল ও ছোলা</a><a href="#malamal" data-cat="তেল, ঘি ও চর্বি">তেল, ঘি ও চর্বি</a><a href="#malamal" data-cat="মসলা ও রান্নার উপকরণ">মসলা ও রান্নার উপকরণ</a><a href="#malamal" data-cat="চা, কফি ও দুধ">চা, কফি ও দুধ</a><a href="#malamal" data-cat="কসমেটিক ও যত্ন">কসমেটিক ও যত্ন</a><a href="#malamal" data-cat="চিনি, লবণ ও মিষ্টি">চিনি, লবণ ও মিষ্টি</a><a href="#malamal" data-cat="নাস্তা ও শুকনা খাবার">নাস্তা ও শুকনা খাবার</a><a href="#malamal" data-cat="ডিম ও হিমায়িত খাবার">ডিম ও হিমায়িত খাবার</a><a href="#malamal" data-cat="পানীয়">পানীয়</a><a href="#malamal" data-cat="পরিষ্কার-পরিচ্ছন্নতা">পরিষ্কার-পরিচ্ছন্নতা</a><a href="#malamal" data-cat="বাচ্চা ও অন্যান্য">বাচ্চা ও অন্যান্য</a><a href="#gift-card">পয়েন্ট / গিফট কার্ড</a></div></nav>
+</header>
 
 <!-- Header AdSense -->
 <ins class="adsbygoogle"
@@ -1725,9 +1671,9 @@ footer a{color:#fff}
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>ফ্রি সেম-ডে ডেলিভারি</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>ক্যাশ অন ডেলিভারি</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>বিকাশ Send Money + TrxID</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>খোলার সময় জানতে কল করুন</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>প্রতিদিন সকাল ৬টা – রাত ১০টা</span>
         </div>
-        <p class="hero-contact">কল: <a href="tel:+8801930669446">01930669446</a> • পুরাতন বাস টার্মিনাল, নড়াইল সদর, নড়াইল • খোলার সময় জানতে কল করুন</p>
+        <p class="hero-contact">কল: <a href="tel:+8801930669446">01930669446</a> • পুরাতন বাস টার্মিনাল, নড়াইল সদর, নড়াইল • প্রতিদিন সকাল ৬টা – রাত ১০টা</p>
         <p class="shop-notice" id="shop-notice" hidden></p>
       </div>
       <div class="hero-img">
@@ -1736,11 +1682,7 @@ footer a{color:#fff}
     </div>
   </div>
 
-  <section class="gb-topcats" data-view="home"><div class="wrap">
-<div class="gb-head"><h2>টপ ক্যাটাগরি</h2><a href="#ponno">সব পণ্য দেখুন →</a></div>
-<div class="gb-cat-grid"><a class="gb-cat" href="#malamal" data-cat="চাল, আটা ও শস্য"><span aria-hidden="true">🌾</span>চাল, আটা ও শস্য</a><a class="gb-cat" href="#malamal" data-cat="ডাল ও ছোলা"><span aria-hidden="true">🫘</span>ডাল ও ছোলা</a><a class="gb-cat" href="#malamal" data-cat="তেল, ঘি ও চর্বি"><span aria-hidden="true">🫒</span>তেল, ঘি ও চর্বি</a><a class="gb-cat" href="#malamal" data-cat="মসলা ও রান্নার উপকরণ"><span aria-hidden="true">🌶️</span>মসলা ও রান্নার উপকরণ</a><a class="gb-cat" href="#malamal" data-cat="চা, কফি ও দুধ"><span aria-hidden="true">☕</span>চা, কফি ও দুধ</a><a class="gb-cat" href="#malamal" data-cat="কসমেটিক ও যত্ন"><span aria-hidden="true">🧴</span>কসমেটিক ও যত্ন</a><a class="gb-cat" href="#malamal" data-cat="চিনি, লবণ ও মিষ্টি"><span aria-hidden="true">🍯</span>চিনি, লবণ ও মিষ্টি</a><a class="gb-cat" href="#malamal" data-cat="নাস্তা ও শুকনা খাবার"><span aria-hidden="true">🍪</span>নাস্তা ও শুকনা খাবার</a><a class="gb-cat" href="#malamal" data-cat="ডিম ও হিমায়িত খাবার"><span aria-hidden="true">🥚</span>ডিম ও হিমায়িত খাবার</a><a class="gb-cat" href="#malamal" data-cat="পানীয়"><span aria-hidden="true">🥤</span>পানীয়</a><a class="gb-cat" href="#malamal" data-cat="পরিষ্কার-পরিচ্ছন্নতা"><span aria-hidden="true">🧼</span>পরিষ্কার-পরিচ্ছন্নতা</a><a class="gb-cat" href="#malamal" data-cat="বাচ্চা ও অন্যান্য"><span aria-hidden="true">🧸</span>বাচ্চা ও অন্যান্য</a></div>
-<div class="gb-trust"><div>🚚 ফ্রি সেম-ডে ডেলিভারি<br><small>নড়াইল শহরের ভেতরে</small></div><div>💵 ক্যাশ অন ডেলিভারি<br><small>মাল হাতে পেয়ে টাকা</small></div><div>📱 বিকাশ পেমেন্ট<br><small>Send Money + TrxID</small></div><div>⭐ পয়েন্ট ও গিফট কার্ড<br><small>১ পয়েন্ট = ১ টাকা</small></div></div>
-</div></section><!-- HOME MENU -->
+  <!-- HOME MENU -->
   <section class="home-menu" data-view="home">
     <div class="wrap">
       <h2>কোথায় যেতে চান?</h2>
@@ -1997,7 +1939,7 @@ footer a{color:#fff}
   </section>
 
   <!-- CATEGORIES -->
-  <section id="ponno" data-view="home products">
+  <section id="ponno" data-view="products">
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-tag">পণ্য ও সেবা</span>
@@ -2055,7 +1997,7 @@ footer a{color:#fff}
 
 
   <!-- FULL CATALOG -->
-  <section id="malamal" data-view="home products">
+  <section id="malamal" data-view="products">
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-tag">ছবি ও আনুমানিক দামসহ সব পণ্য</span>
@@ -2096,7 +2038,7 @@ footer a{color:#fff}
       </div>
       <div class="strip-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-        <div><b>পুরাতন বাস টার্মিনাল</b><span>নড়াইল সদর, নড়াইল • খোলার সময় জানতে কল করুন</span></div>
+        <div><b>পুরাতন বাস টার্মিনাল</b><span>নড়াইল সদর, নড়াইল • প্রতিদিন সকাল ৬টা – রাত ১০টা</span></div>
       </div>
     </div>
   </div>
@@ -2230,7 +2172,7 @@ footer a{color:#fff}
           <b>দোকানের ঠিকানা</b>
           <span class="big">পুরাতন বাস টার্মিনাল</span>
           <span>নড়াইল সদর, নড়াইল, বাংলাদেশ</span>
-          <span class="open-badge">খোলার সময় জানতে কল করুন</span>
+          <span class="open-badge">প্রতিদিন সকাল ৬টা – রাত ১০টা</span>
         </div>
         <a class="contact-card" href="mailto:alaminstorenarail@gmail.com">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
@@ -2245,7 +2187,7 @@ footer a{color:#fff}
         <div class="map-bar">
           <div>
             <b>আল আমিন স্টোর — পুরাতন বাস টার্মিনাল, নড়াইল</b>
-            <span>খোলার সময় জানতে কল করুন • কল: 01930669446</span>
+            <span>প্রতিদিন সকাল ৬টা – রাত ১০টা • কল: 01930669446</span>
           </div>
           <a class="btn btn-green" href="https://www.google.com/maps/dir/?api=1&destination=23.17811%2C89.50177" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 19-8-8 19-2.5-8.5L3 11Z"/></svg>
@@ -2301,7 +2243,7 @@ footer a{color:#fff}
         </details>
         <details>
           <summary>দোকান কখন খোলা থাকে?</summary>
-          <p>খোলার সময় জানতে কল করুন, অথবা কল করে অর্ডার করতে পারবেন। দোকানের ঠিকানা: পুরাতন বাস টার্মিনাল, নড়াইল সদর, নড়াইল।</p>
+          <p>প্রতিদিন সকাল ৬টা – রাত ১০টা, অথবা কল করে অর্ডার করতে পারবেন। দোকানের ঠিকানা: পুরাতন বাস টার্মিনাল, নড়াইল সদর, নড়াইল।</p>
         </details>
         <details>
           <summary>বিকাশে কীভাবে পেমেন্ট করব?</summary>
@@ -2595,7 +2537,7 @@ footer a{color:#fff}
             <label>দোকানের নাম<input id="admin-shop-name" type="text"></label>
             <label>ফোন নম্বর<input id="admin-shop-phone" type="tel" inputmode="tel"></label>
             <label>ঠিকানা<input id="admin-shop-address" type="text"></label>
-            <label>খোলার সময়<input id="admin-shop-hours" type="text" placeholder="খোলার সময় জানতে কল করুন"></label>
+            <label>খোলার সময়<input id="admin-shop-hours" type="text" placeholder="প্রতিদিন সকাল ৬টা – রাত ১০টা"></label>
             <label>হোমপেজের নোটিশ (খালি রাখলে দেখাবে না)<textarea id="admin-shop-notice" placeholder="যেমন: আজ সন্ধ্যা পর্যন্ত বিশেষ অফার"></textarea></label>
             <p class="form-msg" id="admin-shop-msg" aria-live="polite"></p>
             <button class="btn btn-green" type="submit">দোকানের তথ্য সংরক্ষণ করুন</button>
@@ -2770,7 +2712,7 @@ service cloud.firestore {
       </div>
       <div>
         <h3>ঠিকানা ও খোলার সময়</h3>
-        <p>পুরাতন বাস টার্মিনাল<br>নড়াইল সদর, নড়াইল<br>বাংলাদেশ<br><b style="color:#ffc46b">খোলার সময় জানতে কল করুন: 01930669446</b></p>
+        <p>পুরাতন বাস টার্মিনাল<br>নড়াইল সদর, নড়াইল<br>বাংলাদেশ<br><b style="color:#ffc46b">প্রতিদিন সকাল ৬টা – রাত ১০টা • কল: 01930669446</b></p>
         <p style="margin-top:8px"><a href="https://www.google.com/maps/dir/?api=1&destination=23.17811%2C89.50177" target="_blank" rel="noopener">Google Maps-এ দিকনির্দেশনা →</a></p>
       </div>
     </div>
@@ -3823,7 +3765,7 @@ service cloud.firestore {
     activeView = view;
     if(view === "customers") renderCustomerList();
     document.querySelectorAll("[data-view]").forEach(function(el){
-      el.classList.toggle("view-hidden", (el.getAttribute("data-view")||"").split(" ").indexOf(view) === -1);
+      el.classList.toggle("view-hidden", el.getAttribute("data-view") !== view);
     });
     document.querySelectorAll("[data-nav]").forEach(function(a){
       if(a.getAttribute("data-nav") === view) a.setAttribute("aria-current", "page");
@@ -3833,7 +3775,7 @@ service cloud.firestore {
     closeMobileMenu();
     closeCatDrop();
     var target = targetId ? document.getElementById(targetId) : null;
-    if(target && (target.getAttribute("data-view")||"").split(" ").indexOf(view) !== -1){
+    if(target && target.getAttribute("data-view") === view){
       target.scrollIntoView({behavior:"instant", block:"start"});
     } else {
       window.scrollTo({top:0, behavior:"instant"});
@@ -5602,7 +5544,7 @@ service cloud.firestore {
   var shopInfo = {
     name: "আল আমিন স্টোর", phone: SHOP_PHONE,
     address: "পুরাতন বাস টার্মিনাল, নড়াইল সদর, নড়াইল",
-    hours: "খোলার সময় জানতে কল করুন", notice: ""
+    hours: "প্রতিদিন সকাল ৬টা – রাত ১০টা", notice: ""
   };
   var adminListenersStarted = false;
   var adminCustomerMembers = [];
