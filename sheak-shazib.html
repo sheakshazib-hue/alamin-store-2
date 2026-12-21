@@ -115,9 +115,11 @@ function showData(){
   }else{
     var html="";
     data.sections.forEach(function(sec){
-      html+='<div class="card"><h2>'+esc(sec.title)+'</h2>';
+      var allText=sec.rows.map(function(r){return r[0]+": "+r[1]}).join("\n");
+      html+='<div class="card"><h2>'+esc(sec.title)+' <button class="ghost" data-copy="'+esc(allText)+'">সব কপি</button></h2>';
       sec.rows.forEach(function(r){
-        html+='<div class="row"><div class="k">'+esc(r[0])+'</div><div class="v">'+esc(r[1])+'</div><button class="ghost" data-copy="'+esc(r[1])+'">কপি</button></div>';
+        var val=/^https?:\/\//.test(r[1])?'<a href="'+esc(r[1])+'" target="_blank" rel="noopener">খুলুন ↗</a> <span class="muted">'+esc(r[1])+'</span>':esc(r[1]);
+        html+='<div class="row"><div class="k">'+esc(r[0])+'</div><div class="v">'+val+'</div><button class="ghost" data-copy="'+esc(r[1])+'">কপি</button></div>';
       });
       html+='</div>';
     });
