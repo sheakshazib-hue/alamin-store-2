@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Sheak Shazib — ব্যক্তিগত তথ্য</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#0f3d2e;color:#1c2b25}
+.wrap{max-width:860px;margin:0 auto;padding:20px 14px 60px}
+.card{background:#fff;border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+h1{color:#fff;text-align:center;margin:26px 0 4px;font-size:28px}.sub{color:#cfe8dc;text-align:center;margin:0 0 10px}
+h2{color:#0f7a4d;margin:0 0 12px;font-size:20px}
+.row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #eef2f0}
+.row:last-child{border-bottom:0}.k{flex:0 0 38%;font-weight:700;color:#40534a}.v{flex:1;word-break:break-word}
+button{background:#0f7a4d;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:16px;cursor:pointer}
+button.ghost{background:#e8f3ee;color:#0f7a4d;padding:6px 10px;font-size:13px;flex:0 0 auto}
+input,textarea{width:100%;padding:12px;border:1px solid #c9d8d0;border-radius:10px;font-size:16px;margin:8px 0}
+.err{color:#b3261e;min-height:20px}.muted{color:#6b7d74;font-size:14px}
+@media(max-width:560px){.row{flex-wrap:wrap}.k{flex:1 0 100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Sheak Shazib</h1>
+<p class="sub">ব্যক্তিগত তথ্য — শুধু নিজের জন্য</p>
+
+<div class="card" id="loginCard">
+<h2>🔒 লগইন</h2>
+<p class="muted">এই পেজ শুধু সজীবের নিজের Google অ্যাকাউন্ট (sheakshazib@gmail.com) দিয়ে খুলবে। তারপর নিজের পাসওয়ার্ড দিতে হবে।</p>
+<button id="googleBtn">Google দিয়ে লগইন</button>
+<p class="err" id="loginErr"></p>
+</div>
+
+<div class="card" id="passCard" style="display:none">
+<h2 id="passTitle">পাসওয়ার্ড দিন</h2>
+<p class="muted" id="passHint"></p>
+<input type="password" id="pass1" placeholder="পাসওয়ার্ড" autocomplete="current-password">
+<input type="password" id="pass2" placeholder="আবার পাসওয়ার্ড (নিশ্চিত করতে)" autocomplete="new-password" style="display:none">
+<button id="passBtn">খুলুন</button>
+<p class="err" id="passErr"></p>
+</div>
+
+<div id="dataArea" style="display:none"></div>
+
+<div class="card" id="editCard" style="display:none">
+<h2>✏️ তথ্য বদলানো</h2>
+<p class="muted">নিচের বাক্সে পুরা তথ্য (JSON) আছে। বদলে সেভ করলে পেজে আপডেট হয়ে যাবে।</p>
+<textarea id="editBox" rows="14"></textarea>
+<button id="saveBtn">সেভ করুন</button>
+<p class="err" id="saveMsg"></p>
+</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+var firebaseConfig={apiKey:"AIzaSyAz9r3GUJVC68fFhDnbwsKn9tVRtEYLS34",authDomain:"alamin-store-2.firebaseapp.com",projectId:"alamin-store-2",storageBucket:"alamin-store-2.firebasestorage.app",messagingSenderId:"616389041593",appId:"1:616389041593:web:fe58e302cdcf79dc4eea68"};
+firebase.initializeApp(firebaseConfig);
+var auth=firebase.auth(),db=firebase.firestore();
+var ADMIN="sheakshazib@gmail.com";
+var docRef=db.collection("privateBiodata").doc("main");
+var saved=null;
+
+function $(id){return document.getElementById(id)}
+async function sha(text){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+
+$("googleBtn").onclick=function(){
+  var p=new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(p).catch(function(e){$("loginErr").textContent="লগইন হয়নি: "+e.message});
+};
+
+auth.onAuthStateChanged(async function(user){
+  if(!user)return;
+  if(user.email!==ADMIN){$("loginErr").textContent="এই অ্যাকাউন্ট দিয়ে খুলবে না। শুধু সজীবের নিজের অ্যাকাউন্ট লাগবে।";auth.signOut();return}
+  $("loginCard").style.display="none";
+  try{
+    var snap=await docRef.get();
+    saved=snap.exists?snap.data():null;
+  }catch(e){$("loginCard").style.display="block";$("loginErr").textContent="তথ্য পড়া যায়নি: "+e.message;return}
+  $("passCard").style.display="block";
+  if(!saved||!saved.passHash){
+    $("passTitle").textContent="নিজের পাসওয়ার্ড সেট করুন";
+    $("passHint").textContent="প্রথমবার — নিজের পছন্দের পাসওয়ার্ড দিন। পরে এই পাসওয়ার্ড দিয়েই পেজ খুলবে। পাসওয়ার্ড কোথাও লিখে রাখুন, ভুলে গেলে রিতাকে বলবেন।";
+    $("pass2").style.display="block";$("passBtn").textContent="পাসওয়ার্ড সেট করে খুলুন";
+  }else{
+    $("passHint").textContent="Google লগইন হয়েছে। এখন নিজের পাসওয়ার্ড দিন।";
+  }
+});
+
+$("passBtn").onclick=async function(){
+  var p1=$("pass1").value;
+  if(!p1||p1.length<4){$("passErr").textContent="কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন।";return}
+  var hash=await sha("sheak-shazib-biodata:"+p1);
+  if(!saved||!saved.passHash){
+    if(p1!==$("pass2").value){$("passErr").textContent="দুইবারের পাসওয়ার্ড মিলছে না।";return}
+    await docRef.set({passHash:hash},{merge:true});
+    saved=Object.assign({},saved||{},{passHash:hash});
+  }else if(hash!==saved.passHash){
+    $("passErr").textContent="পাসওয়ার্ড ভুল।";return;
+  }
+  $("passCard").style.display="none";
+  showData();
+};
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+function showData(){
+  var area=$("dataArea");area.style.display="block";
+  var data=null;
+  try{data=JSON.parse(saved.dataJson||"null")}catch(e){}
+  if(!data||!data.sections){
+    area.innerHTML='<div class="card"><h2>তথ্য এখনো বসানো হয়নি</h2><p class="muted">রিতা তথ্য বসিয়ে দিলে এখানে দেখা যাবে।</p></div>';
+  }else{
+    var html="";
+    data.sections.forEach(function(sec){
+      html+='<div class="card"><h2>'+esc(sec.title)+'</h2>';
+      sec.rows.forEach(function(r){
+        html+='<div class="row"><div class="k">'+esc(r[0])+'</div><div class="v">'+esc(r[1])+'</div><button class="ghost" data-copy="'+esc(r[1])+'">কপি</button></div>';
+      });
+      html+='</div>';
+    });
+    if(data.note)html+='<div class="card"><p class="muted">'+esc(data.note)+'</p><p class="muted">শেষ আপডেট: '+esc(data.updated||"")+'</p></div>';
+    area.innerHTML=html;
+    area.querySelectorAll("[data-copy]").forEach(function(b){
+      b.onclick=function(){navigator.clipboard.writeText(b.getAttribute("data-copy"));b.textContent="কপি হয়েছে ✓";setTimeout(function(){b.textContent="কপি"},1500)};
+    });
+  }
+  $("editCard").style.display="block";
+  $("editBox").value=saved.dataJson||"";
+}
+
+$("saveBtn").onclick=async function(){
+  var txt=$("editBox").value;
+  try{JSON.parse(txt)}catch(e){$("saveMsg").textContent="লেখায় ভুল আছে, সেভ হয়নি।";return}
+  await docRef.set({dataJson:txt,updatedAt:new Date().toISOString()},{merge:true});
+  saved.dataJson=txt;$("saveMsg").style.color="#0f7a4d";$("saveMsg").textContent="সেভ হয়েছে ✓";
+  showData();
+};
+</script>
+</body>
+</html>
