@@ -2076,6 +2076,7 @@
         <div class="filter-row" id="catalog-filters" role="group" aria-label="ক্যাটাগরি বেছে নিন"></div>
       </div>
       <div class="product-grid" id="catalog-grid"></div>
+      <div style="text-align:center;margin:22px 0"><button type="button" id="catalog-more" class="btn btn-primary" hidden>আরো পণ্য দেখুন</button></div>
       <p class="catalog-empty" id="catalog-empty" hidden>এই নামে কিছু পাওয়া গেল না। অন্য নামে খুঁজে দেখুন — অথবা কল করুন <a href="tel:+8801930669446" aria-label="দোকানে কল করুন 01930669446"><b>01930669446</b></a>, তালিকায় না থাকলেও দোকানে থাকতে পারে।</p>
       <p class="catalog-status" id="catalog-status" aria-live="polite"></p>
       <div class="stock-note">
@@ -3673,6 +3674,7 @@
 
   /* ---------- product catalog ---------- */
   var activeCat = "সব";
+  var catalogLimit = 36;
   var filtersEl = document.getElementById("catalog-filters");
   var gridEl = document.getElementById("catalog-grid");
   var searchEl = document.getElementById("catalog-search");
@@ -3795,7 +3797,8 @@
     if(typeof activeView !== "undefined" && activeView !== "products") return;
     var q = (searchEl.value || "").trim();
     gridEl.innerHTML = "";
-    var shown = 0;
+    var shown = 0, rendered = 0;
+    var limit = (q || activeCat !== "সব") ? Infinity : catalogLimit;
     catalog.forEach(function(group){
       if(activeCat !== "সব" && group.cat !== activeCat) return;
       var matched = group.items.filter(function(it){
@@ -3803,6 +3806,8 @@
       });
       if(!matched.length) return;
       shown += matched.length;
+      var slice = matched.slice(0, Math.max(0, limit - rendered));
+      if(!slice.length) return;
       var heading = document.createElement("div");
       heading.className = "cat-heading";
       var h = document.createElement("h3"); h.textContent = group.cat;
@@ -3810,15 +3815,19 @@
       span.textContent = group.note + " • " + bn(matched.length) + "টি পণ্য";
       heading.appendChild(h); heading.appendChild(span);
       gridEl.appendChild(heading);
-      matched.forEach(function(it){ gridEl.appendChild(productCard(group, it)); });
+      slice.forEach(function(it){ gridEl.appendChild(productCard(group, it)); rendered++; });
     });
+    var moreBtn = document.getElementById("catalog-more");
+    if(moreBtn){ moreBtn.hidden = !(shown > rendered); moreBtn.textContent = "আরো পণ্য দেখুন (" + bn(shown - rendered) + "টি বাকি)"; }
     emptyCatEl.hidden = shown !== 0;
     countCatEl.textContent = q || activeCat !== "সব"
       ? bn(shown) + "টি পণ্য দেখাচ্ছে (মোট " + bn(totalItems) + "টি)"
       : "মোট " + bn(totalItems) + "টি পণ্য — সবগুলোরই ছবি ও আনুমানিক দাম আছে";
     refreshProductButtons();
   }
-  searchEl.addEventListener("input", renderCatalog);
+  searchEl.addEventListener("input", function(){ catalogLimit = 36; renderCatalog(); });
+  var catalogMoreBtn = document.getElementById("catalog-more");
+  if(catalogMoreBtn) catalogMoreBtn.addEventListener("click", function(){ catalogLimit += 36; renderCatalog(); });
 
   /* ---------- views (menu pages) ---------- */
   var VIEW_OF_HASH = {
