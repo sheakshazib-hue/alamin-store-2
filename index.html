@@ -1396,7 +1396,6 @@
   .agr-code{font-size:clamp(1.3rem,5.2vw,2.15rem);font-weight:800;letter-spacing:.03em;line-height:1.25;word-break:break-all}
   .agr-note{color:#e4f3e9;font-size:.95rem;margin:0}
   .admin-gift-result .btn{justify-content:center}
-  .rules-box{background:#102018;color:#dff5e6;border-radius:14px;padding:15px;overflow:auto;max-height:430px;font-size:.82rem;line-height:1.55;white-space:pre}
   .member-orders{display:grid;gap:9px}
   .member-order{border:1.5px solid var(--line);border-radius:13px;padding:11px;display:grid;gap:3px}
   .member-order b{color:var(--green-ink)}
@@ -2686,58 +2685,6 @@
           </div>
         </div>
 
-        <div class="admin-card admin-wide">
-          <h3>Firestore Security Rules</h3>
-          <p>Firebase Console → Firestore Database → Rules-এ এই খসড়াটা বসিয়ে Publish করুন। পণ্য সবাই পড়তে পারবে, লিখতে পারবে শুধু অ্যাডমিন; সদস্যের নিজের হিসাব শুধু সেই সদস্যই দেখতে পারবে।</p>
-          <pre class="rules-box" id="firestore-rules">rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
-    function isAdmin() {
-      return signedIn() &amp;&amp; request.auth.token.email == 'sheakshazib@gmail.com';
-    }
-    function myPhone() {
-      return signedIn() ? request.auth.token.email.split('@')[0] : '';
-    }
-    function isMember(phone) {
-      return signedIn() &amp;&amp;
-        request.auth.token.email == phone + '@customers.alamin-store-2.firebaseapp.com';
-    }
-
-    match /products/{productId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-    match /settings/{docId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-    match /members/{phone} {
-      allow read, write: if isAdmin() || isMember(phone);
-    }
-    match /orders/{orderId} {
-      allow read: if isAdmin() || (signedIn() &amp;&amp; resource.data.phone == myPhone());
-      allow create: if isAdmin() || (signedIn() &amp;&amp; request.resource.data.phone == myPhone());
-      allow update, delete: if isAdmin();
-    }
-    match /giftCards/{code} {
-      allow get: if signedIn();
-      allow list: if isAdmin();
-      allow create, update: if signedIn();
-      allow delete: if isAdmin();
-    }
-    match /pointTransfers/{transferId} {
-      allow read: if isAdmin() || resource.data.from == myPhone() || resource.data.to == myPhone();
-      allow create: if signedIn() &amp;&amp; request.resource.data.from == myPhone();
-      allow update: if isAdmin() || resource.data.to == myPhone();
-      allow delete: if isAdmin();
-    }
-  }
-}</pre>
-          <div class="admin-inline" style="margin-top:13px">
-            <button class="btn btn-outline" type="button" id="copy-rules">Rules কপি করুন</button>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -6709,11 +6656,6 @@ service cloud.firestore {
     });
     document.getElementById("admin-product-search")
       .addEventListener("input", renderAdminProducts);
-    document.getElementById("copy-rules").addEventListener("click", function(){
-      copyText(document.getElementById("firestore-rules").textContent,
-        function(){ toast("Firestore Rules কপি হয়েছে — Firebase Console-এ পেস্ট করে Publish করুন"); },
-        function(){ toast("কপি হয়নি — লেখাটা সিলেক্ট করে কপি করুন"); });
-    });
     document.getElementById("admin-shop-form").addEventListener("submit", function(e){
       e.preventDefault();
       var msg = document.getElementById("admin-shop-msg");
