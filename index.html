@@ -1490,7 +1490,7 @@
 .drawer-overlay{z-index:9998!important}.cart-drawer{z-index:9999!important}
 .action-bar{z-index:900!important}.cart-fab{z-index:901!important}
 .wa-float{position:fixed;left:14px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:902;background:#25d366;color:#fff;width:48px;height:48px;font-size:.85rem;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3);text-decoration:none;font-weight:900}
-@media(min-width:760px){.wa-float{bottom:26px}}
+@media(min-width:760px){.wa-float{bottom:26px}}@media(max-width:759px){body{padding-bottom:220px}}
 .trust-review{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
 </style>
 <meta name="msvalidate.01" content="0D0A7B4ABCE7B1A5086279EFA2F5632D"><meta name="yandex-verification" content="7e8fd9b469b197bb"></head>
@@ -6908,7 +6908,14 @@
 })();
 </script>
 <!-- Adsterra Social Bar 32989054 (adult ads off; no popunder) -->
-<script>setTimeout(function(){var s=document.createElement("script");s.src="https://bauval.org/14/887cc1e22dea75c848e0e1ddb96adc93";document.body.appendChild(s);},6000);</script>
+<script>setTimeout(function(){
+  /* Social Bar popup must never cover login/member/admin/cart views */
+  var h=(location.hash||"").replace(/^#/,"");
+  if(["member","admin","customer-list","customers","order","cart","delivery"].indexOf(h)!==-1) return;
+  var gate=document.getElementById("app-gate");
+  if(gate && getComputedStyle(gate).display!=="none" && document.body.classList.contains("show-gate")) return;
+  var s=document.createElement("script");s.src="https://bauval.org/14/887cc1e22dea75c848e0e1ddb96adc93";document.body.appendChild(s);
+},30000);</script>
 
 <script>
 (function(){
