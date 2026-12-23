@@ -1309,8 +1309,8 @@
   body.show-gate{overflow:hidden}
   body.show-gate .app-gate{display:block;position:fixed;inset:0;z-index:400;overflow-y:auto;background:linear-gradient(155deg,var(--green-deep),var(--green) 58%,#0a7a4b);padding:22px 0 calc(28px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
   .gate-shell{position:relative}
-  .gate-close{position:absolute;top:14px;right:14px;z-index:5;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--green-ink);font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-  .gate-close:hover{background:#fff}
+  .gate-close{position:absolute;top:14px;right:14px;z-index:5;width:40px;height:40px;border-radius:50%;border:0;background:var(--surface);color:var(--green-ink);font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .gate-close:hover{background:var(--surface-2)}
   .gate-shell{width:min(1040px,100% - 28px);margin-inline:auto;display:grid;gap:0;background:var(--surface);border-radius:26px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.28)}
   @media(min-width:860px){.gate-shell{grid-template-columns:.92fr 1.08fr;min-height:min(760px,calc(100svh - 50px))}}
   .gate-visual{position:relative;min-height:210px;background:var(--green-deep);color:#fff;overflow:hidden}
@@ -1462,7 +1462,7 @@
   .gb-combos{display:grid;grid-template-columns:1fr;gap:14px}
   @media(min-width:760px){.gb-combos{grid-template-columns:repeat(2,1fr)}}
   @media(min-width:1080px){.gb-combos{grid-template-columns:repeat(4,1fr)}}
-  .gb-combo{background:linear-gradient(160deg,#fff7e8,var(--surface));border:1.5px solid #f2c879;border-radius:18px;padding:18px}
+  .gb-combo{background:linear-gradient(160deg,var(--cream),var(--surface));color:var(--ink);border:1.5px solid #f2c879;border-radius:18px;padding:18px}
   .gb-combo h3{margin:0 0 6px;color:var(--green-ink)}
   .gb-combo ul{margin:0 0 10px;padding-left:18px;color:var(--muted)}
   .gb-combo .p-price{color:var(--orange-deep);font-weight:900;font-size:1.15rem}
@@ -1490,7 +1490,19 @@
 .action-bar{z-index:900!important}.cart-fab{z-index:901!important}
 .wa-float{position:fixed;left:14px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:902;background:#25d366;color:#fff;width:48px;height:48px;font-size:.85rem;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3);text-decoration:none;font-weight:900}
 @media(min-width:760px){.wa-float{bottom:26px}}@media(max-width:759px){body{padding-bottom:220px}}
-.trust-review{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.trust-review{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+
+/* contrast fix 2026-12-24: readable cards/buttons in light+dark */
+.trust-review h2{color:var(--green-ink);margin-top:0}
+.trust-review p{color:var(--ink)}
+.trust-review p:last-child{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 0}
+.trust-review .gb-all{display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-align:center}
+@media(max-width:560px){.trust-review .gb-all{flex:1 1 100%}}
+.gb-combo ul{color:var(--ink)}
+.btn-orange,.buy-btn,.action-call,.trust-review .gb-all{background:#b84a00;color:#fff}
+.wa-float{left:auto;right:12px;bottom:calc(148px + env(safe-area-inset-bottom,0px));width:44px;height:44px;background:#128c4a;color:#fff}
+@media(min-width:760px){.wa-float{right:22px;bottom:96px}}
+@media(max-width:759px){.wa-float{display:none!important}}
 </style>
 <meta name="msvalidate.01" content="0D0A7B4ABCE7B1A5086279EFA2F5632D"><meta name="yandex-verification" content="7e8fd9b469b197bb"></head>
 <body>
@@ -1731,7 +1743,7 @@
   </div>
 
   <!-- Top categories / Top selling / Combo / Trust (structure inspired by Ghorer Bazar, own content) -->
-  <section class="gb-sec" data-view="home"><div class="wrap"><div class="gb-head"><div><h2>🍯 শীতের সেরা পণ্য — খাঁটি মধু</h2><p>নড়াইলে ফ্রি ডেলিভারি, বাইরে ১০০ টাকা অগ্রিমে সারা দেশে ফ্রি ডেলিভারি। <b>🏪 দোকানে এসে নিলে প্রতিটা মধুতে ১০% ছাড়:</b> সরিষা ৳৪৫০, চাকের ৳৭২০, সুন্দরবন ৳১,০৮০, কম্বো ৳১,৮০০</p></div><a class="gb-all" href="modhu.html">সব মধু দেখুন →</a></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px"><a href="sorisha-fuler-modhu.html" style="text-decoration:none;color:inherit;background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 10px #0001;display:block"><img loading="lazy" decoding="async" src="assets/images/img-b657ca8b961837ce.svg" alt="সরিষা ফুলের মধু" style="width:100%;border-radius:12px;aspect-ratio:1;object-fit:cover"><h3 style="margin:8px 0 4px">সরিষা ফুলের মধু</h3><div style="color:#e65100;font-weight:800;font-size:20px">৳৫০০ / কেজি</div><div style="background:#0b7a35;color:#fff;text-align:center;padding:10px;border-radius:10px;font-weight:700;margin-top:8px">অর্ডার করুন</div></a><a href="chaker-modhu.html" style="text-decoration:none;color:inherit;background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 10px #0001;display:block"><img loading="lazy" decoding="async" src="assets/images/img-8a202b293373780f.svg" alt="চাকের মধু" style="width:100%;border-radius:12px;aspect-ratio:1;object-fit:cover"><h3 style="margin:8px 0 4px">চাকের মধু</h3><div style="color:#e65100;font-weight:800;font-size:20px">৳৮০০ / কেজি</div><div style="background:#0b7a35;color:#fff;text-align:center;padding:10px;border-radius:10px;font-weight:700;margin-top:8px">অর্ডার করুন</div></a><a href="sundarbaner-modhu.html" style="text-decoration:none;color:inherit;background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 10px #0001;display:block"><img loading="lazy" decoding="async" src="assets/images/img-2530f84dffdd37e5.svg" alt="সুন্দরবনের মধু" style="width:100%;border-radius:12px;aspect-ratio:1;object-fit:cover"><h3 style="margin:8px 0 4px">সুন্দরবনের মধু</h3><div style="color:#e65100;font-weight:800;font-size:20px">৳১,২০০ / কেজি</div><div style="background:#0b7a35;color:#fff;text-align:center;padding:10px;border-radius:10px;font-weight:700;margin-top:8px">অর্ডার করুন</div></a><a href="modhu.html" style="text-decoration:none;color:inherit;background:linear-gradient(135deg,#fff8e1,#fff);border:3px solid #e65100;border-radius:16px;padding:12px;box-shadow:0 2px 10px #0001;display:block"><div style="font-size:44px;text-align:center;padding:18px 0">🍯🍯🍯</div><h3 style="margin:8px 0 4px">মধু কম্বো প্যাক — ৩ কেজি</h3><p style="margin:4px 0">সরিষা+চাকের+সুন্দরবন ১ কেজি করে</p><div style="color:#e65100;font-weight:800;font-size:20px">মাত্র ৳২,০০০ <s style="color:#888;font-size:15px">৳২,৫০০</s></div><div style="background:#e65100;color:#fff;text-align:center;padding:10px;border-radius:10px;font-weight:700;margin-top:8px">৫০০ টাকা সাশ্রয়ে অর্ডার করুন</div></a></div></div></section>
+  <section class="gb-sec" data-view="home"><div class="wrap"><div class="gb-head"><div><h2>🍯 শীতের সেরা পণ্য — খাঁটি মধু</h2><p>নড়াইলে ফ্রি ডেলিভারি, বাইরে ১০০ টাকা অগ্রিমে সারা দেশে ফ্রি ডেলিভারি। <b>🏪 দোকানে এসে নিলে প্রতিটা মধুতে ১০% ছাড়:</b> সরিষা ৳৪৫০, চাকের ৳৭২০, সুন্দরবন ৳১,০৮০, কম্বো ৳১,৮০০</p></div><a class="gb-all" href="modhu.html">সব মধু দেখুন →</a></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px"><a href="sorisha-fuler-modhu.html" style="text-decoration:none;color:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 2px 10px #0001;display:block"><img loading="lazy" decoding="async" src="assets/images/img-b657ca8b961837ce.svg" alt="সরিষা ফুলের মধু" style="width:100%;border-radius:12px;aspect-ratio:1;object-fit:cover"><h3 style="margin:8px 0 4px">সরিষা ফুলের মধু</h3><div style="color:var(--orange-deep);font-weight:800;font-size:20px">৳৫০০ / কেজি</div><div style="background:#0b7a35;color:#fff;text-align:center;padding:10px;border-radius:10px;font-weight:700;margin-top:8px">অর্ডার করুন</div></a><a href="chaker-modhu.html" style="text-decoration:none;color:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 2px 10px #0001;display:block"><img loading="lazy" decoding="async" src="assets/images/img-8a202b293373780f.svg" alt="চাকের মধু" style="width:100%;border-radius:12px;aspect-ratio:1;object-fit:cover"><h3 style="margin:8px 0 4px">চাকের মধু</h3><div style="color:var(--orange-deep);font-weight:800;font-size:20px">৳৮০০ / কেজি</div><div style="background:#0b7a35;color:#fff;text-align:center;padding:10px;border-radius:10px;font-weight:700;margin-top:8px">অর্ডার করুন</div></a><a href="sundarbaner-modhu.html" style="text-decoration:none;color:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 2px 10px #0001;display:block"><img loading="lazy" decoding="async" src="assets/images/img-2530f84dffdd37e5.svg" alt="সুন্দরবনের মধু" style="width:100%;border-radius:12px;aspect-ratio:1;object-fit:cover"><h3 style="margin:8px 0 4px">সুন্দরবনের মধু</h3><div style="color:var(--orange-deep);font-weight:800;font-size:20px">৳১,২০০ / কেজি</div><div style="background:#0b7a35;color:#fff;text-align:center;padding:10px;border-radius:10px;font-weight:700;margin-top:8px">অর্ডার করুন</div></a><a href="modhu.html" style="text-decoration:none;color:inherit;background:linear-gradient(135deg,var(--cream),var(--surface));color:var(--ink);border:3px solid #e65100;border-radius:16px;padding:12px;box-shadow:0 2px 10px #0001;display:block"><div style="font-size:44px;text-align:center;padding:18px 0">🍯🍯🍯</div><h3 style="margin:8px 0 4px">মধু কম্বো প্যাক — ৩ কেজি</h3><p style="margin:4px 0">সরিষা+চাকের+সুন্দরবন ১ কেজি করে</p><div style="color:var(--orange-deep);font-weight:800;font-size:20px">মাত্র ৳২,০০০ <s style="color:var(--muted);font-size:15px">৳২,৫০০</s></div><div style="background:#e65100;color:#fff;text-align:center;padding:10px;border-radius:10px;font-weight:700;margin-top:8px">৫০০ টাকা সাশ্রয়ে অর্ডার করুন</div></a></div></div></section>
 <section class="gb-sec" data-view="home"><div class="wrap">
     <div class="gb-head"><div><h2>সবচেয়ে বেশি বিক্রিত পণ্য</h2><p>প্রতিদিনের বাজারে সবচেয়ে বেশি চাওয়া জিনিসগুলো</p></div><a class="gb-all" href="#ponno">সব পণ্য দেখুন →</a></div>
     <div class="product-grid" id="gb-top"></div>
@@ -5916,6 +5928,8 @@
   }
   function applyShopInfo(info){
     if(info) shopInfo = Object.assign({}, shopInfo, info);
+    /* written name is always আল আমিন স্টোর (never আলামিন / never with ২) */
+    shopInfo.name = String(shopInfo.name || "আল আমিন স্টোর").replace(/আলামিন/g, "আল আমিন").replace(/\s*[২2]\s*$/, "");
     document.querySelectorAll("[data-shop-name], .brand b").forEach(function(el){
       el.textContent = shopInfo.name;
     });
@@ -7140,7 +7154,7 @@
 <style id="audit-fix-20261224">
 .cart-fab,.wa-float{opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s}
 body.scrolled .cart-fab,body.scrolled .wa-float,body.has-cart .cart-fab{opacity:1;pointer-events:auto;transform:none}
-@media(max-width:759px){.wa-float{left:10px;width:44px;height:44px}}
+@media(max-width:759px){.wa-float{display:none!important}}
 .illus-note{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:.62rem;padding:1px 6px;border-radius:999px}
 .thumb{position:relative}
 </style>
