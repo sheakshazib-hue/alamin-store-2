@@ -2617,7 +2617,7 @@
             <label>Adsterra আয় (USD)<input id="admin-earn-adsterra" type="number" step="0.01" min="0" placeholder="0.00" aria-label="0.00"></label>
             <label>AdSense আয় (USD)<input id="admin-earn-adsense" type="number" step="0.01" min="0" placeholder="0.00" aria-label="0.00"></label>
             <button class="btn btn-outline" type="button" id="admin-earn-save">আয় সংরক্ষণ করুন</button>
-            <p class="hint" id="admin-earn-msg">Adsterra/AdSense ড্যাশবোর্ড দেখে আসল সংখ্যা বসান — সংরক্ষণ করলেই ফুটারে সবার জন্য আপডেট হবে।</p>
+            <p class="hint" id="admin-earn-msg">Adsterra/AdSense ড্যাশবোর্ড দেখে আসল সংখ্যা বসান — সংরক্ষণ করলেই হিসাবে জমা থাকবে।</p>
           </form>
         </div>
 
@@ -2646,6 +2646,12 @@
             <button class="btn btn-green" type="button" id="admin-seed">প্রাথমিক ১৪২ পণ্য Firestore-এ তুলুন</button>
           </div>
           <div class="admin-product-list" id="admin-product-list"></div>
+        </div>
+
+        <div class="admin-card admin-wide">
+          <h3>পয়েন্টের অপেক্ষমাণ অনুরোধ</h3>
+          <p>কেনা, বিক্রি, গিফট, কার্ড, রিডিম আর অর্ডারের পয়েন্ট — সব অনুরোধ এখানে আসবে। টাকা/ব্যালেন্স মিলিয়ে “নিশ্চিত করুন” চাপলেই ব্যালেন্স বদলাবে, তার আগে নয়। ভুল হলে “বাতিল করুন” চাপুন।</p>
+          <div class="admin-list" id="admin-point-requests"><p class="empty-note">অনুরোধ লোড হচ্ছে…</p></div>
         </div>
 
         <div class="admin-card">
@@ -3434,8 +3440,8 @@
     if(payMode === "points"){
       var ptsTotal = subtotal() + deliveryCharge();
       if(pointsPaidForOrder){
-        lines.push("কাটা পয়েন্ট: " + bn(pointsPaidForOrder.paid) + " পয়েন্ট (= " + money(pointsPaidForOrder.paid) + ", ১ পয়েন্ট = ১ টাকা) — ওয়ালেট থেকে কেটে গেছে");
-        lines.push("নতুন ওয়ালেট ব্যালেন্স: " + bn(pointsPaidForOrder.balanceAfter) + " পয়েন্ট");
+        lines.push("কাটবে পয়েন্ট: " + bn(pointsPaidForOrder.paid) + " পয়েন্ট (= " + money(pointsPaidForOrder.paid) + ", ১ পয়েন্ট = ১ টাকা) — দোকান নিশ্চিত করলেই ওয়ালেট থেকে কাটবে, এখনো কাটেনি");
+        lines.push("বর্তমান ওয়ালেট ব্যালেন্স: " + bn(pointsPaidForOrder.balanceAfter) + " পয়েন্ট");
         lines.push("⚠️ দোকান থেকে পয়েন্ট ব্যালেন্স যাচাই করে অর্ডারটা নিশ্চিত করা হবে — ব্যালেন্স মিললেই ডেলিভারি যাবে।");
       } else {
         lines.push("কাটবে: " + bn(ptsTotal) + " পয়েন্ট (= " + money(ptsTotal) + ", ১ পয়েন্ট = ১ টাকা) — অর্ডার কনফার্ম করলেই ওয়ালেট থেকে কাটবে");
@@ -3502,7 +3508,7 @@
     document.getElementById("success-oid").textContent = "অর্ডার নম্বর: " + orderId;
     var memberForNote = (typeof currentMember === "function") ? currentMember() : null;
     document.getElementById("success-note").textContent = (payMode === "points" && pointsPaidForOrder
-      ? "আপনার ওয়ালেট থেকে " + bn(pointsPaidForOrder.paid) + " পয়েন্ট কেটে গেছে, এখন ব্যালেন্স " + bn(pointsPaidForOrder.balanceAfter) + " পয়েন্ট। নিচের WhatsApp বোতামে এক ট্যাপে অর্ডারটা পাঠিয়ে দিন, অথবা কপি করে ফেসবুক পেজের মেসেজে পেস্ট করুন, আমরা কল করে দাম ও স্টক নিশ্চিত করব। আর কিছু দিতে হবে না। দাম আনুমানিক, কোনো পার্থক্য হলে জানিয়ে সমন্বয় করব।"
+      ? "পয়েন্ট পেমেন্টের অনুরোধ গেছে — দোকান নিশ্চিত করলেই ওয়ালেট থেকে " + bn(pointsPaidForOrder.paid) + " পয়েন্ট কাটবে (বর্তমান ব্যালেন্স " + bn(pointsPaidForOrder.balanceAfter) + " পয়েন্ট)। নিচের WhatsApp বোতামে এক ট্যাপে অর্ডারটা পাঠিয়ে দিন, অথবা কপি করে ফেসবুক পেজের মেসেজে পেস্ট করুন, আমরা কল করে দাম ও স্টক নিশ্চিত করব। আর কিছু দিতে হবে না। দাম আনুমানিক, কোনো পার্থক্য হলে জানিয়ে সমন্বয় করব।"
       : payIsBkash
         ? "আপনার বিকাশ TrxID অর্ডারের সাথে যুক্ত হয়ে গেছে। নিচের WhatsApp বোতামে এক ট্যাপে অর্ডারটা পাঠিয়ে দিন, অথবা কপি করে ফেসবুক পেজের মেসেজে পেস্ট করুন, আমরা TrxID মিলিয়ে দেখে কল করে নিশ্চিত করব। দাম আনুমানিক, কোনো পার্থক্য হলে জানিয়ে দেব।"
         : "নিচের WhatsApp বোতামে এক ট্যাপে অর্ডারটা পাঠিয়ে দিন, অথবা কপি করে ফেসবুক পেজের মেসেজে পেস্ট করুন। আমরা কল করে দাম ও স্টক নিশ্চিত করব, টাকা মাল হাতে পেয়ে দিলেই হবে।") +
@@ -3583,13 +3589,16 @@
     }
     var orderId = makeOrderId();
     if(payMode === "points" && memberAtOrder){
-      /* pay with points: the order total in taka leaves the wallet
-         at once (1 point = 1 taka) and the order is complete */
+      /* pay with points: pending request only — balance changes
+         when the shop confirms (1 point = 1 taka) */
       var payPts = subtotal() + deliveryCharge();
       ensureWallet(memberAtOrder);
-      memberAtOrder.points -= payPts;
-      addPointEntry(memberAtOrder, "pay-order", -payPts, "অর্ডার নম্বর: " + orderId, "confirmed");
-      pointsPaidForOrder = {paid: payPts, balanceAfter: memberAtOrder.points};
+      addPointEntry(memberAtOrder, "pay-order", -payPts, "অর্ডার নম্বর: " + orderId, "pending", "order_" + orderId + "_pay");
+      createPointRequest({id:"order_" + orderId + "_pay", kind:"pay-order", phone:memberAtOrder.phone,
+        email:memberAtOrder.email || "", name:memberAtOrder.name || "", amount:-payPts,
+        note:"পয়েন্ট দিয়ে অর্ডারের পেমেন্ট", toPhone:"", trxId:"", code:"", orderId:orderId,
+        recipient:"", message:"", sender:"", source:"order"});
+      pointsPaidForOrder = {paid: payPts, balanceAfter: memberAtOrder.points, pending: true};
     }
     var text = orderText(orderId);
     var earnedPoints = memberAtOrder ? Math.floor((subtotal() + deliveryCharge()) * 0.01) : 0;
@@ -3597,7 +3606,11 @@
     function recordOrderPoints(){
       if(pointsRecorded || !memberAtOrder || earnedPoints < 1) return;
       pointsRecorded = true;
-      addPointEntry(memberAtOrder, "order", earnedPoints, "অর্ডার নম্বর: " + orderId);
+      addPointEntry(memberAtOrder, "order", earnedPoints, "অর্ডার নম্বর: " + orderId, "pending", "order_" + orderId + "_earn");
+      createPointRequest({id:"order_" + orderId + "_earn", kind:"order-earn", phone:memberAtOrder.phone,
+        email:memberAtOrder.email || "", name:memberAtOrder.name || "", amount:earnedPoints,
+        note:"অর্ডারে ১% পয়েন্ট", toPhone:"", trxId:"", code:"", orderId:orderId,
+        recipient:"", message:"", sender:"", source:"order"});
     }
     var orderRecord = {
       id: orderId, createdAt: new Date().toISOString(), status: "pending",
@@ -4082,12 +4095,12 @@
     }, 0);
   }
   function availablePoints(m){ return ensureWallet(m).points - pendingSellTotal(m); }
-  function addPointEntry(m, kind, amount, note, status){
+  function addPointEntry(m, kind, amount, note, status, requestId){
     ensureWallet(m);
     var entry = {
       id: "pt" + Date.now().toString(36) + Math.floor(Math.random() * 100000).toString(36),
       date: new Date().toISOString(), kind: kind, amount: amount,
-      note: note, status: status || "pending"
+      note: note, status: status || "pending", requestId: requestId || ""
     };
     m.pointLog.unshift(entry);
     saveMember(m);
@@ -4416,33 +4429,13 @@
       var status = document.createElement("span");
       var done = entry.status === "confirmed";
       status.className = "log-status" + (done ? " done" : "");
-      status.textContent = done ? "নিশ্চিত হয়েছে" : "নিশ্চিতের অপেক্ষায়";
+      status.textContent = done ? "নিশ্চিত হয়েছে" : entry.status === "rejected" ? "দোকান বাতিল করেছে" : "নিশ্চিতের অপেক্ষায়";
       row.appendChild(main); row.appendChild(amt); row.appendChild(status);
       if(!done){
-        var btn = document.createElement("button");
-        btn.type = "button"; btn.className = "log-confirm";
-        btn.textContent = entry.amount >= 0
-          ? "দোকান নিশ্চিত করেছে — ব্যালেন্সে যোগ করুন"
-          : entry.kind === "gift-send"
-            ? "দোকান নিশ্চিত করেছে — পয়েন্ট কাটুন"
-            : "দোকান টাকা দিয়েছে — পয়েন্ট কাটুন";
-        btn.addEventListener("click", function(){
-          var fresh = currentMember();
-          if(!fresh) return;
-          ensureWallet(fresh);
-          for(var i = 0; i < fresh.pointLog.length; i++){
-            if(fresh.pointLog[i].id === entry.id && fresh.pointLog[i].status === "pending"){
-              fresh.pointLog[i].status = "confirmed";
-              fresh.points += fresh.pointLog[i].amount;
-              if(fresh.points < 0) fresh.points = 0;
-              break;
-            }
-          }
-          saveMember(fresh);
-          renderMember();
-          toast("পয়েন্টের হিসাব হালনাগাদ হয়েছে — ব্যালেন্স " + bn(fresh.points) + " পয়েন্ট");
-        });
-        row.appendChild(btn);
+        var pendNote = document.createElement("span");
+        pendNote.className = "log-note";
+        pendNote.textContent = "দোকান যাচাই করে নিশ্চিত করলেই ব্যালেন্স বদলাবে — নিজে নিশ্চিত করা যাবে না।";
+        row.appendChild(pendNote);
       }
       list.appendChild(row);
     });
@@ -4479,9 +4472,9 @@
       main.appendChild(b); main.appendChild(code);
       var status = document.createElement("span");
       status.className = "mc-status" + (rec.redeemed ? " used" : "");
-      status.textContent = rec.redeemed ? "রিডিম হয়েছে" : "অব্যবহৃত";
+      status.textContent = rec.redeemed ? "রিডিম হয়েছে" : rec.status === "pending" ? "দোকানের নিশ্চিতের অপেক্ষায়" : "অব্যবহৃত";
       row.appendChild(main); row.appendChild(status);
-      if(!rec.redeemed){
+      if(!rec.redeemed && rec.status !== "pending"){
         var viewBtn = document.createElement("button");
         viewBtn.type = "button"; viewBtn.className = "log-confirm";
         viewBtn.textContent = "কার্ড দেখুন / শেয়ার করুন";
@@ -4498,18 +4491,14 @@
           if(!fresh) return;
           var all = loadGiftCards();
           var card = all[rec.code];
-          if(!card || card.redeemed){ renderMember(); return; }
-          card.redeemed = true;
-          card.redeemedBy = fresh.phone;
-          card.redeemedAt = new Date().toISOString();
-          all[rec.code] = card;
-          saveGiftCards(all);
-          ensureWallet(fresh);
-          fresh.points += card.points;
-          addPointEntry(fresh, "card-return", card.points, "কার্ড নম্বর: " + card.code, "confirmed");
-          renderMyGiftCards();
+          if(!card || card.redeemed || card.status === "pending"){ renderMember(); return; }
+          var reqId = "return_" + card.code;
+          addPointEntry(fresh, "card-return", card.points, "কার্ড নম্বর: " + card.code, "pending", reqId);
+          createPointRequest({id:reqId, kind:"card-return", phone:fresh.phone, email:fresh.email || "",
+            name:fresh.name || "", amount:card.points, note:"কার্ড ওয়ালেটে ফেরত", toPhone:"", trxId:"",
+            code:card.code, orderId:"", recipient:"", message:"", sender:"", source:"wallet"});
           renderMember();
-          toast(bn(card.points) + " পয়েন্ট ওয়ালেটে ফেরত এসেছে — ব্যালেন্স " + bn(fresh.points) + " পয়েন্ট");
+          toast("ফেরতের অনুরোধ গেছে — দোকান নিশ্চিত করলেই " + bn(card.points) + " পয়েন্ট ওয়ালেটে যোগ হবে");
         });
         row.appendChild(backBtn);
       }
@@ -4567,7 +4556,11 @@
       msg.textContent = "আগে 01930669446 নম্বরে বিকাশ Send Money করে " + money(amount) + " পাঠান, তারপর TrxID-টা বসান (সাধারণত ১০ অক্ষরের)।";
       document.getElementById("bp-trxid").focus(); return;
     }
-    addPointEntry(m, "buy", amount, "বিকাশ TrxID: " + trxid);
+    var buyReqId = "trx_" + trxid;
+    addPointEntry(m, "buy", amount, "বিকাশ TrxID: " + trxid, "pending", buyReqId);
+    createPointRequest({id:buyReqId, kind:"buy", phone:m.phone, email:m.email || "", name:m.name || "",
+      amount:amount, note:"বিকাশে পয়েন্ট কেনা", toPhone:"", trxId:trxid, code:"", orderId:"",
+      recipient:"", message:"", sender:sender, source:"bkash"});
     var message = [
       "আসসালামু আলাইকুম, আল আমিন স্টোর-এর নিয়মিত কাস্টমার পয়েন্ট কিনতে চাই।",
       "",
@@ -4582,7 +4575,7 @@
     ].join("\n");
     renderMember();
     showPointResult("পয়েন্ট কেনার অনুরোধ তৈরি হয়েছে!",
-      "মেসেজটা কপি হয়ে গেছে — ফেসবুক পেজে পেস্ট করে পাঠিয়ে দিন। দোকান TrxID মিলিয়ে নিশ্চিত করলেই " + bn(amount) + " পয়েন্ট জমা হবে, তখন হিসাবের পাশের বোতামে চেপে ব্যালেন্সে যোগ করুন।",
+      "মেসেজটা কপি হয়ে গেছে — ফেসবুক পেজে পেস্ট করে পাঠিয়ে দিন। দোকান TrxID মিলিয়ে নিশ্চিত করলেই " + bn(amount) + " পয়েন্ট সরাসরি ব্যালেন্সে জমা হবে — নিজে কিছু চাপতে হবে না।",
       message);
     document.getElementById("bp-amount").value = "";
     document.getElementById("bp-trxid").value = "";
@@ -4610,7 +4603,10 @@
       msg.textContent = "যে বিকাশ নম্বরে টাকা পাঠাতে হবে, সেই ১১ ডিজিটের নম্বরটা বসান।";
       document.getElementById("sp-bkash").focus(); return;
     }
-    addPointEntry(m, "sell", -amount, method === "বিকাশে পাঠান" ? "বিকাশে টাকা নেব: " + bkash : "দোকানে নগদ নেব");
+    var sellEntry = addPointEntry(m, "sell", -amount, method === "বিকাশে পাঠান" ? "বিকাশে টাকা নেব: " + bkash : "দোকানে নগদ নেব");
+    createPointRequest({id:"req_" + sellEntry.id, kind:"sell", phone:m.phone, email:m.email || "", name:m.name || "",
+      amount:-amount, note:method, toPhone:"", trxId:"", code:"", orderId:"",
+      recipient:"", message:"", sender:bkash || "", source:"wallet"});
     var message = [
       "আসসালামু আলাইকুম, আল আমিন স্টোর-এর নিয়মিত কাস্টমার পয়েন্ট বিক্রি করতে চাই।",
       "",
@@ -4625,7 +4621,7 @@
     ].join("\n");
     renderMember();
     showPointResult("পয়েন্ট বিক্রির অনুরোধ তৈরি হয়েছে!",
-      "মেসেজটা কপি হয়ে গেছে — ফেসবুক পেজে পেস্ট করে পাঠিয়ে দিন। দোকান বিকাশে টাকা পাঠালে অথবা দোকানে নগদ দিলে, নিশ্চিত হওয়ার পর হিসাবের পাশের বোতামে চেপে পয়েন্ট কেটে নিন।",
+      "মেসেজটা কপি হয়ে গেছে — ফেসবুক পেজে পেস্ট করে পাঠিয়ে দিন। দোকান টাকা দিয়ে নিশ্চিত করলেই পয়েন্ট ব্যালেন্স থেকে কেটে যাবে — নিজে কিছু চাপতে হবে না।",
       message);
     document.getElementById("sp-amount").value = "";
   });
@@ -4659,37 +4655,24 @@
       msg.textContent = "পাঠানোর মতো পয়েন্ট আছে " + bn(Math.max(avail, 0)) + "টি — তার বেশি পাঠানো যাবে না। পয়েন্ট কিনে বা অর্ডার করে ব্যালেন্স বাড়ান।";
       document.getElementById("gp-amount").focus(); return;
     }
-    var recipient = loadMembers()[toPhone];
+    var giftEntry = addPointEntry(m, "gift-send", -amount, toPhone + " নম্বরে পাঠানো হবে");
+    createPointRequest({id:"req_" + giftEntry.id, kind:"gift-send", phone:m.phone, email:m.email || "",
+      name:m.name || "", amount:-amount, note:"পয়েন্ট গিফট", toPhone:toPhone, trxId:"", code:"",
+      orderId:"", recipient:"", message:"", sender:"", source:"wallet"});
     var message = [
-      "আসসালামু আলাইকুম, আল আমিন স্টোর-এর ওয়েবসাইট থেকে পয়েন্ট গিফট পাঠিয়েছি।",
+      "আসসালামু আলাইকুম, আল আমিন স্টোর-এর ওয়েবসাইট থেকে পয়েন্ট গিফট পাঠাতে চাই।",
       "",
       "আমার নাম: " + m.name,
       "আমার মোবাইল নম্বর: " + m.phone,
-      "যাকে পাঠিয়েছি, তার মোবাইল নম্বর: " + toPhone,
+      "যাকে পাঠাতে চাই, তার মোবাইল নম্বর: " + toPhone,
       "পয়েন্ট: " + bn(amount) + " পয়েন্ট (= " + money(amount) + ")",
       "",
-      recipient
-        ? "পয়েন্টটা ওই নম্বরের ওয়ালেটে সাথে সাথে যোগ হয়ে গেছে — দোকানের হিসাবে লিখে রাখবেন। ধন্যবাদ।"
-        : "দয়া করে নিশ্চিত করে ওই মোবাইল নম্বরের সদস্যের ওয়ালেটে পয়েন্টটা জমা করে দেবেন, আর আমার ওয়ালেট থেকে কেটে নেবেন। ধন্যবাদ।"
+      "অনুরোধটা নিশ্চিতের অপেক্ষায় আছে — দয়া করে যাচাই করে ওই নম্বরের সদস্যের ওয়ালেটে পয়েন্ট জমা করে আমার ওয়ালেট থেকে কেটে নেবেন। ধন্যবাদ।"
     ].join("\n");
-    if(recipient){
-      ensureWallet(m); ensureWallet(recipient);
-      m.points -= amount;
-      recipient.points += amount;
-      addPointEntry(recipient, "gift-receive", amount, m.name + " (" + m.phone + ")-এর কাছ থেকে", "confirmed");
-      addPointEntry(m, "gift-send", -amount, toPhone + " নম্বরে পাঠানো হয়েছে", "confirmed");
-      renderMember();
-      showPointResult("পয়েন্ট পাঠানো হয়ে গেছে!",
-        bn(amount) + " পয়েন্ট " + toPhone + " নম্বরের ওয়ালেটে যোগ হয়ে গেছে, আপনার ব্যালেন্স থেকে কেটে গেছে। হিসাবের মেসেজটা কপি হয়ে গেছে — ফেসবুক পেজে পেস্ট করে পাঠিয়ে দেবেন, যাতে দোকানের কাছে হিসাব থাকে।",
-        message);
-    } else {
-      var giftEntry = addPointEntry(m, "gift-send", -amount, toPhone + " নম্বরে পাঠানো হবে");
-      createPointTransfer(m, toPhone, amount, giftEntry);
-      renderMember();
-      showPointResult("পয়েন্ট গিফটের অনুরোধ তৈরি হয়েছে!",
-        "মেসেজটা কপি হয়ে গেছে — ফেসবুক পেজে পেস্ট করে পাঠিয়ে দিন। দোকান নিশ্চিত করে " + toPhone + " নম্বরে " + bn(amount) + " পয়েন্ট জমা করে দেবে, তখন নিচের হিসাবের পাশের বোতামে চেপে আপনার ব্যালেন্স থেকে পয়েন্ট কেটে নিন।",
-        message);
-    }
+    renderMember();
+    showPointResult("পয়েন্ট গিফটের অনুরোধ গেছে — নিশ্চিতের অপেক্ষায়",
+      "মেসেজটা কপি হয়ে গেছে — ফেসবুক পেজে পেস্ট করে পাঠিয়ে দিন। দোকান নিশ্চিত করলেই " + toPhone + " নম্বরে " + bn(amount) + " পয়েন্ট জমা হবে আর আপনার ব্যালেন্স থেকে কাটবে। তার আগে ব্যালেন্স বদলাবে না।",
+      message);
     document.getElementById("gp-amount").value = "";
   });
 
@@ -4730,16 +4713,17 @@
       code: makeGiftCode(amount), points: amount,
       buyerName: m.name, buyerPhone: m.phone,
       sender: "", trxId: "", recipient: "", message: "",
-      source: "wallet",
+      source: "wallet", status: "pending",
       createdAt: new Date().toISOString(),
       redeemed: false, redeemedBy: "", redeemedAt: ""
     };
     var cards = loadGiftCards();
     cards[rec.code] = rec;
     saveGiftCards(cards);
-    ensureWallet(m);
-    m.points -= amount;
-    addPointEntry(m, "card-make", -amount, "কার্ড নম্বর: " + rec.code, "confirmed");
+    var cardEntry = addPointEntry(m, "card-make", -amount, "কার্ড নম্বর: " + rec.code);
+    createPointRequest({id:"makecard_" + rec.code, kind:"card-make", phone:m.phone, email:m.email || "",
+      name:m.name || "", amount:-amount, note:"নিজের পয়েন্টে কার্ড বানানো", toPhone:"", trxId:"",
+      code:rec.code, orderId:"", recipient:"", message:"", sender:"", source:"wallet"});
     var message = [
       "আসসালামু আলাইকুম, আল আমিন স্টোর-এর ওয়েবসাইটে নিজের পয়েন্ট ওয়ালেট থেকে কার্ড বানিয়েছি।",
       "",
@@ -4747,14 +4731,14 @@
       "মোবাইল নম্বর: " + m.phone,
       "কার্ড নম্বর: " + rec.code,
       "কার্ডের পয়েন্ট: " + bn(amount) + " পয়েন্ট (= " + money(amount) + ")",
-      "নতুন ওয়ালেট ব্যালেন্স: " + bn(m.points) + " পয়েন্ট",
+      "বর্তমান ওয়ালেট ব্যালেন্স: " + bn(m.points) + " পয়েন্ট (নিশ্চিত হলে কাটবে)",
       "",
-      "কার্ডটা বিক্রি বা গিফট করব — দোকানের হিসাবে লিখে রাখবেন। কার্ড নম্বরটা ওয়েবসাইটের “কার্ড যাচাই করুন”-এ বসালেই যাচাই করা যাবে। ধন্যবাদ।"
+      "অনুরোধটা নিশ্চিতের অপেক্ষায় আছে — দয়া করে যাচাই করে কার্ডটা চালু করে আমার ব্যালেন্স থেকে পয়েন্ট কেটে নেবেন। তার আগে কার্ডটা ব্যবহার করা যাবে না। ধন্যবাদ।"
     ].join("\n");
     renderMyGiftCards();
     renderMember();
-    showPointResult(bn(amount) + " পয়েন্টের কার্ড তৈরি হয়ে গেছে!",
-      "কার্ড নম্বর: " + rec.code + " — পয়েন্টটা আপনার ব্যালেন্স থেকে কেটে কার্ডে চলে গেছে। নিচে “আমার বানানো কার্ড” থেকে কার্ডটা দেখে ডাউনলোড/শেয়ার করে বিক্রি বা গিফট করুন, অথবা চাইলে পয়েন্ট ওয়ালেটে ফেরত নিন। হিসাবের মেসেজটা কপি হয়ে গেছে — ফেসবুক পেজে পেস্ট করে পাঠিয়ে দেবেন।",
+    showPointResult(bn(amount) + " পয়েন্টের কার্ডের অনুরোধ গেছে — নিশ্চিতের অপেক্ষায়",
+      "কার্ড নম্বর: " + rec.code + " — দোকান নিশ্চিত করলেই কার্ডটা চালু হবে আর ব্যালেন্স থেকে পয়েন্ট কাটবে। তার আগে কার্ডটা বিক্রি/গিফট/রিডিম করা যাবে না। হিসাবের মেসেজটা কপি হয়ে গেছে — ফেসবুক পেজে পেস্ট করে পাঠিয়ে দেবেন।",
       message);
     document.getElementById("mc-amount").value = "";
     document.querySelectorAll("[data-card-amount]").forEach(function(c){
@@ -5058,7 +5042,7 @@
     try { return JSON.parse(store.get(GIFT_KEY) || "{}") || {}; }
     catch(e){ return {}; }
   }
-  function saveGiftCards(cards){ store.set(GIFT_KEY, JSON.stringify(cards)); syncGiftCardsToFirestore(cards); }
+  function saveGiftCards(cards){ store.set(GIFT_KEY, JSON.stringify(cards)); } /* local copy only — Firestore cards are admin-written */
   function giftCheck(points, nonce){
     var str = "AS2-GIFT-CARD-v1|আল আমিন স্টোর|" + points + "|" + nonce;
     var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
@@ -5151,7 +5135,7 @@
       "বিকাশ TrxID: " + rec.trxId
     ];
     if(rec.recipient) lines.push("যাকে গিফট দেব: " + rec.recipient);
-    lines.push("", "কার্ডটা ওয়েবসাইটে সাথে সাথে তৈরি হয়ে গেছে — দোকানের হিসাবে লিখে রাখবেন। কার্ড নম্বরটা ওয়েবসাইটের “কার্ড যাচাই করুন”-এ বসালেই যাচাই করা যাবে। ধন্যবাদ।");
+    lines.push("", "কার্ডের অনুরোধটা নিশ্চিতের অপেক্ষায় আছে — দয়া করে TrxID মিলিয়ে কার্ডটা চালু করে দেবেন। চালু হওয়ার আগে কার্ডটা রিডিম করা যাবে না। ধন্যবাদ।");
     return lines.join("\n");
   }
 
@@ -5217,10 +5201,12 @@
   function showGiftCard(rec, isNew){
     currentGiftCard = rec;
     lastGiftMessage = giftPurchaseMessage(rec);
-    document.getElementById("gc-result-title").textContent = isNew
-      ? "আপনার গিফট কার্ড তৈরি হয়ে গেছে!"
-      : "আপনার কেনা গিফট কার্ড";
-    document.getElementById("gc-result-note").textContent = rec.redeemed
+    document.getElementById("gc-result-title").textContent = rec.status === "pending"
+      ? "কার্ডের অনুরোধ গেছে — দোকানের নিশ্চিতের অপেক্ষায়"
+      : isNew ? "আপনার গিফট কার্ড তৈরি হয়ে গেছে!" : "আপনার কেনা গিফট কার্ড";
+    document.getElementById("gc-result-note").textContent = rec.status === "pending"
+      ? "দোকান পেমেন্ট/ব্যালেন্স যাচাই করে নিশ্চিত করলেই কার্ডটা চালু হবে। তার আগে কার্ড নম্বর দিয়ে রিডিম করা যাবে না — হিসাবের মেসেজটা ফেসবুক পেজে পাঠিয়ে দিন।"
+      : rec.redeemed
       ? "এই কার্ডটা ইতিমধ্যে রিডিম করা হয়েছে — পয়েন্ট ওয়ালেটে যোগ হয়ে গেছে।"
       : "কার্ডটা ডাউনলোড বা শেয়ার করে যাকে গিফট দিতে চান তাকে পাঠিয়ে দিন — সে কার্ড নম্বর দিয়ে নিজের ওয়ালেটে পয়েন্ট নিতে পারবে। নিজে ব্যবহার করতে চাইলে নিচের রিডিম বোতাম চাপুন। আর হিসাবের মেসেজটা কপি হয়ে গেছে — ফেসবুক পেজে পেস্ট করে পাঠিয়ে দেবেন, যাতে দোকানের কাছে হিসাব থাকে।";
     document.getElementById("gc-card-points").textContent = bn(rec.points);
@@ -5251,7 +5237,7 @@
       main.appendChild(b); main.appendChild(code);
       var status = document.createElement("span");
       status.className = "mc-status" + (rec.redeemed ? " used" : "");
-      status.textContent = rec.redeemed ? "রিডিম হয়েছে" : "অব্যবহৃত";
+      status.textContent = rec.redeemed ? "রিডিম হয়েছে" : rec.status === "pending" ? "দোকানের নিশ্চিতের অপেক্ষায়" : "অব্যবহৃত";
       var btn = document.createElement("button");
       btn.type = "button"; btn.className = "log-confirm"; btn.textContent = "কার্ড দেখুন";
       btn.addEventListener("click", function(){ showGiftCard(rec, false); });
@@ -5303,18 +5289,23 @@
       code: makeGiftCode(amount), points: amount,
       buyerName: buyerName, buyerPhone: buyerPhone,
       sender: sender, trxId: trxId,
-      recipient: recipient, message: message,
+      recipient: recipient, message: message, source: "purchase", status: "pending",
       createdAt: new Date().toISOString(),
       redeemed: false, redeemedBy: "", redeemedAt: ""
     };
     var cards = loadGiftCards();
     cards[rec.code] = rec;
     saveGiftCards(cards);
+    var buyerMember = currentMember();
+    createPointRequest({id:"trx_" + trxId, kind:"gift-card-buy", phone:buyerPhone,
+      email:(buyerMember && buyerMember.email) || "", name:buyerName, amount:amount,
+      note:"গিফট কার্ড কেনা", toPhone:"", trxId:trxId, code:rec.code, orderId:"",
+      recipient:recipient, message:message, sender:sender, source:"purchase"});
     renderMyGiftCards();
     showGiftCard(rec, true);
     copyText(lastGiftMessage,
-      function(){ toast("গিফট কার্ড তৈরি — হিসাবের মেসেজ কপি হয়েছে, ফেসবুকে পেস্ট করে পাঠান"); },
-      function(){ toast("গিফট কার্ড তৈরি — হিসাবের মেসেজটা কপি করে ফেসবুকে পাঠান"); });
+      function(){ toast("কার্ডের অনুরোধ গেছে — হিসাবের মেসেজ কপি হয়েছে, ফেসবুকে পেস্ট করে পাঠান"); },
+      function(){ toast("কার্ডের অনুরোধ গেছে — হিসাবের মেসেজটা কপি করে ফেসবুকে পাঠান"); });
     document.getElementById("gc-trxid").value = "";
   });
 
@@ -5473,76 +5464,73 @@
       msg.textContent = "কার্ড নম্বরটা ঠিকমতো বসান — নম্বরটা দেখতে এমন: AS2-GIFT-500-K7M2QX-9F3A। ভুল নম্বরে পয়েন্ট যোগ হবে না।";
       document.getElementById("gc-redeem-code").focus(); return;
     }
-    var cards = loadGiftCards();
-    var rec = cards[parsed.code];
-    var members = loadMembers();
-    var alreadyInWallet = false;
-    for(var phone in members){
-      var log = (members[phone] && members[phone].pointLog) || [];
-      for(var i = 0; i < log.length; i++){
-        if(log[i].kind === "gift" && log[i].note && log[i].note.indexOf(parsed.code) !== -1) alreadyInWallet = true;
-      }
-    }
-    if((rec && rec.redeemed) || alreadyInWallet){
-      msg.textContent = "এই কার্ডটা ইতিমধ্যে রিডিম করা হয়েছে — একটা কার্ড একবারই ব্যবহার করা যাবে।";
-      return;
-    }
     var m = currentMember();
     if(!m){
       msg.innerHTML = "";
-      msg.appendChild(document.createTextNode("কার্ডটা আসল — " + bn(parsed.points) + " পয়েন্টের। পয়েন্ট ওয়ালেটে নিতে আগে "));
+      msg.appendChild(document.createTextNode("কার্ডের পয়েন্ট ওয়ালেটে নিতে আগে "));
       var a = document.createElement("a");
-      a.href = "#member"; a.textContent = "রেজিস্টার / লগইন করুন";
+      a.href = "#member"; a.textContent = "Google দিয়ে লগইন করুন";
       msg.appendChild(a);
-      msg.appendChild(document.createTextNode(" (শুধু নাম আর মোবাইল নম্বর), তারপর এখানে এসে আবার রিডিম চাপুন — কার্ড নম্বরটা এখানেই থাকবে।"));
+      msg.appendChild(document.createTextNode(" — তারপর এখানে এসে আবার রিডিম চাপুন।"));
       return;
     }
-    ensureWallet(m);
-    m.points += parsed.points;
-    m.pointLog.unshift({
-      id: "pt" + Date.now().toString(36) + Math.floor(Math.random() * 100000).toString(36),
-      date: new Date().toISOString(), kind: "gift", amount: parsed.points,
-      note: "কার্ড নম্বর: " + parsed.code, status: "confirmed"
-    });
-    saveMember(m);
-    if(!rec){
-      rec = { code: parsed.code, points: parsed.points, buyerName:"", buyerPhone:"",
-        sender:"", trxId:"", recipient:"", message:"", createdAt: new Date().toISOString() };
+    if(!fbDb || !fbAuth || !fbAuth.currentUser){
+      msg.textContent = "কার্ড যাচাই করতে ইন্টারনেট ও Google লগইন লাগবে — সংযোগ ঠিক করে আবার চেষ্টা করুন, অথবা কল করুন 01930669446।";
+      return;
     }
-    rec.redeemed = true;
-    rec.redeemedBy = m.phone;
-    rec.redeemedAt = new Date().toISOString();
-    cards[parsed.code] = rec;
-    saveGiftCards(cards);
-    renderMyGiftCards();
-    renderMember();
-    lastRedeemMessage = [
-      "আসসালামু আলাইকুম, আল আমিন স্টোর-এর পয়েন্ট গিফট কার্ড রিডিম করেছি।",
-      "",
-      "নাম: " + m.name,
-      "মোবাইল নম্বর: " + m.phone,
-      "কার্ড নম্বর: " + parsed.code,
-      "পয়েন্ট: " + bn(parsed.points) + " পয়েন্ট (= " + money(parsed.points) + ")",
-      "নতুন ওয়ালেট ব্যালেন্স: " + bn(m.points) + " পয়েন্ট",
-      "",
-      "কার্ডটা ব্যবহার হয়ে গেছে — দোকানের হিসাবে লিখে রাখবেন। ধন্যবাদ।"
-    ].join("\n");
-    var ok = document.getElementById("gc-redeem-ok");
-    ok.innerHTML = "";
-    var big = document.createElement("span"); big.className = "vr-big";
-    big.textContent = bn(parsed.points) + " পয়েন্ট আপনার ওয়ালেটে যোগ হয়েছে!";
-    var small = document.createElement("span");
-    small.textContent = "নতুন ব্যালেন্স: " + bn(m.points) + " পয়েন্ট (= " + money(m.points) + ")। রিডিমের মেসেজটা কপি হয়ে গেছে — ফেসবুক পেজে পেস্ট করে পাঠিয়ে দেবেন, যাতে দোকানের কাছে হিসাব থাকে।";
-    ok.appendChild(big); ok.appendChild(small);
-    document.getElementById("gc-redeem-invoice").textContent = lastRedeemMessage;
-    var result = document.getElementById("gc-redeem-result");
-    result.hidden = false;
-    result.style.display = "grid";
-    copyText(lastRedeemMessage,
-      function(){ toast("পয়েন্ট যোগ হয়েছে — রিডিমের মেসেজ কপি হয়ে গেছে"); },
-      function(){ toast("পয়েন্ট যোগ হয়েছে — রিডিমের মেসেজটা কপি করে ফেসবুকে পাঠান"); });
-    document.getElementById("gc-redeem-code").value = "";
-    result.scrollIntoView({behavior:"smooth", block:"start"});
+    msg.textContent = "কার্ডটা দোকানের হিসাবে যাচাই করা হচ্ছে…";
+    fbDb.collection("giftCards").doc(parsed.code).get().then(function(doc){
+      if(!doc.exists){
+        msg.textContent = "এই কার্ডটা দোকানের হিসাবে এখনো চালু হয়নি — কেনার মেসেজটা ফেসবুক পেজে পাঠিয়ে দোকানকে নিশ্চিত করতে বলুন, তারপর রিডিম করুন।";
+        return;
+      }
+      var rec = doc.data() || {};
+      if(rec.redeemed || rec.status === "redeemed"){
+        msg.textContent = "এই কার্ডটা ইতিমধ্যে রিডিম করা হয়েছে — একটা কার্ড একবারই ব্যবহার করা যাবে।";
+        return;
+      }
+      if(rec.status !== "active" || parseInt(rec.points, 10) !== parsed.points){
+        msg.textContent = "কার্ডটা এখনো চালু হয়নি অথবা হিসাবে মিলছে না — দোকানে কল করুন: 01930669446।";
+        return;
+      }
+      var reqId = "redeem_" + parsed.code;
+      var already = ensureWallet(m).pointLog.some(function(en){ return en.requestId === reqId && en.status === "pending"; });
+      if(!already){
+        addPointEntry(m, "gift", parsed.points, "কার্ড নম্বর: " + parsed.code, "pending", reqId);
+        createPointRequest({id:reqId, kind:"redeem", phone:m.phone, email:m.email || "", name:m.name || "",
+          amount:parsed.points, note:"গিফট কার্ড রিডিম", toPhone:"", trxId:"", code:parsed.code,
+          orderId:"", recipient:"", message:"", sender:"", source:"gift-card"});
+      }
+      renderMember();
+      lastRedeemMessage = [
+        "আসসালামু আলাইকুম, আল আমিন স্টোর-এর পয়েন্ট গিফট কার্ড রিডিমের অনুরোধ পাঠিয়েছি।",
+        "",
+        "নাম: " + m.name,
+        "মোবাইল নম্বর: " + m.phone,
+        "কার্ড নম্বর: " + parsed.code,
+        "পয়েন্ট: " + bn(parsed.points) + " পয়েন্ট (= " + money(parsed.points) + ")",
+        "",
+        "অনুরোধটা নিশ্চিতের অপেক্ষায় আছে — দয়া করে কার্ডটা যাচাই করে আমার ওয়ালেটে পয়েন্ট জমা করে দেবেন। ধন্যবাদ।"
+      ].join("\n");
+      var ok = document.getElementById("gc-redeem-ok");
+      ok.innerHTML = "";
+      var big = document.createElement("span"); big.className = "vr-big";
+      big.textContent = "রিডিমের অনুরোধ গেছে — দোকানের নিশ্চিতের অপেক্ষায়";
+      var small = document.createElement("span");
+      small.textContent = "দোকান নিশ্চিত করলেই " + bn(parsed.points) + " পয়েন্ট আপনার ওয়ালেটে যোগ হবে। মেসেজটা কপি হয়ে গেছে — ফেসবুক পেজে পেস্ট করে পাঠিয়ে দেবেন।";
+      ok.appendChild(big); ok.appendChild(small);
+      document.getElementById("gc-redeem-invoice").textContent = lastRedeemMessage;
+      var result = document.getElementById("gc-redeem-result");
+      result.hidden = false;
+      result.style.display = "grid";
+      copyText(lastRedeemMessage,
+        function(){ toast("রিডিমের অনুরোধ গেছে — মেসেজ কপি হয়ে গেছে"); },
+        function(){ toast("রিডিমের অনুরোধ গেছে — মেসেজটা কপি করে ফেসবুকে পাঠান"); });
+      document.getElementById("gc-redeem-code").value = "";
+      result.scrollIntoView({behavior:"smooth", block:"start"});
+    }).catch(function(){
+      msg.textContent = "কার্ড যাচাই করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, অথবা কল করুন 01930669446।";
+    });
   });
 
   /* verify a card — authenticity, points, used or not */
@@ -5576,6 +5564,18 @@
       line("", "অবস্থা: এখনো ব্যবহার হয়নি — পয়েন্ট ওয়ালেটে রিডিম করা যাবে।");
     } else {
       line("", "অবস্থা: এই ফোন/ব্রাউজারের হিসাবে কার্ডটা রিডিম হয়নি। রিডিম করা হলে দোকানে ফেসবুক পেজে মেসেজ যাবে — সেখানকার হিসাবের সাথে মিলিয়ে নেবেন।");
+    }
+    if(fbDb && fbAuth && fbAuth.currentUser){
+      fbDb.collection("giftCards").doc(parsed.code).get().then(function(doc){
+        if(!doc.exists){ line("", "দোকানের হিসাবে: কার্ডটা এখনো চালু হয়নি — দোকান নিশ্চিত করলেই রিডিম করা যাবে।"); return; }
+        var r = doc.data() || {};
+        line("", "দোকানের হিসাবে: " + (r.redeemed || r.status === "redeemed"
+          ? "ব্যবহার হয়ে গেছে।"
+          : r.status === "active" ? "চালু আছে — রিডিম করা যাবে (দোকান নিশ্চিত করলেই পয়েন্ট জমা হবে)।"
+          : "এখনো চালু হয়নি।"));
+      }).catch(function(){});
+    } else {
+      line("", "দোকানের হিসাব দেখতে Google দিয়ে লগইন করুন।");
     }
   });
 
@@ -5720,39 +5720,92 @@
     members[member.phone] = member;
     saveMembers(members);
   }
+  var PROFILE_FIELDS = ["name","phone","email","googleSub","authProvider","dob","address",
+    "occupation","family","emergency","nid","type","status","createdAt"];
   function syncMemberToFirestore(member){
+    /* Profile-only for customers: points/pointLog/giftCardCodes/orders
+       are admin-written in Firestore and never synced from the browser. */
     if(!fbDb || !member || !member.phone) return Promise.resolve(false);
     var user = fbAuth && fbAuth.currentUser;
     if(!user) return Promise.resolve(false);
-    if(!isAdminUser(user) &&
-       !(member.email && user.email &&
+    var ref = fbDb.collection("members").doc(member.phone);
+    if(isAdminUser(user)){
+      var full = cleanForFirestore(member);
+      full.updatedAt = new Date().toISOString();
+      return ref.set(full, {merge:true}).then(function(){ return true; })
+        .catch(function(){ return false; });
+    }
+    if(!(member.email && user.email &&
          String(member.email).toLowerCase() === String(user.email).toLowerCase()))
       return Promise.resolve(false);
-    var data = cleanForFirestore(member);
-    data.updatedAt = new Date().toISOString();
-    return fbDb.collection("members").doc(member.phone).set(data, {merge:true})
-      .then(function(){ return true; })
-      .catch(function(){ return false; });
-  }
-  function syncGiftCardsToFirestore(cards){
-    if(!fbDb || !fbAuth || !fbAuth.currentUser || !cards) return;
-    Object.keys(cards).forEach(function(code){
-      var rec = cards[code];
-      if(!rec || !rec.code) return;
-      fbDb.collection("giftCards").doc(rec.code)
-        .set(cleanForFirestore(rec), {merge:true}).catch(function(){});
+    var profile = {updatedAt: new Date().toISOString()};
+    PROFILE_FIELDS.forEach(function(k){
+      if(member[k] !== undefined) profile[k] = member[k];
     });
-    var m = currentMember();
-    if(m){
-      var codes = Array.isArray(m.giftCardCodes) ? m.giftCardCodes.slice() : [];
-      var changed = false;
-      Object.keys(cards).forEach(function(code){
-        if(cards[code] && cards[code].buyerPhone === m.phone && codes.indexOf(code) === -1){
-          codes.push(code); changed = true;
-        }
-      });
-      if(changed){ m.giftCardCodes = codes; cacheMember(m); syncMemberToFirestore(m); }
+    return ref.update(profile).then(function(){ return true; }).catch(function(err){
+      if(err && err.code === "not-found"){
+        var initial = Object.assign({}, profile, {
+          points: 0, pointLog: [], giftCardCodes: [], orders: []
+        });
+        return ref.set(initial).then(function(){ return true; })
+          .catch(function(){ return false; });
+      }
+      return false;
+    });
+  }
+  /* ----- pending point requests: balance changes only on admin confirm ----- */
+  var POINT_REQ_QUEUE_KEY = "as2_point_requests_v1";
+  function loadPointRequestQueue(){
+    try { return JSON.parse(store.get(POINT_REQ_QUEUE_KEY) || "[]") || []; }
+    catch(e){ return []; }
+  }
+  function savePointRequestQueue(q){ store.set(POINT_REQ_QUEUE_KEY, JSON.stringify(q)); }
+  function createPointRequest(req){
+    req.status = "pending";
+    req.createdAt = new Date().toISOString();
+    var user = fbAuth && fbAuth.currentUser;
+    if(!fbDb || !user || !req.email ||
+       String(req.email).toLowerCase() !== String(user.email || "").toLowerCase()){
+      var q = loadPointRequestQueue();
+      if(!q.some(function(r){ return r.id === req.id; })){ q.push(req); savePointRequestQueue(q); }
+      return Promise.resolve(false);
     }
+    var ref = fbDb.collection("pointRequests").doc(req.id);
+    return ref.set(cleanForFirestore(req)).then(function(){ return true; })
+      .catch(function(){
+        return ref.get().then(function(doc){
+          if(doc.exists) return true; /* already submitted — deterministic ID */
+          var q2 = loadPointRequestQueue();
+          if(!q2.some(function(r){ return r.id === req.id; })){ q2.push(req); savePointRequestQueue(q2); }
+          return false;
+        }).catch(function(){
+          var q3 = loadPointRequestQueue();
+          if(!q3.some(function(r){ return r.id === req.id; })){ q3.push(req); savePointRequestQueue(q3); }
+          return false;
+        });
+      });
+  }
+  function flushPointRequestQueue(){
+    var user = fbAuth && fbAuth.currentUser;
+    if(!fbDb || !user) return;
+    var q = loadPointRequestQueue();
+    if(!q.length) return;
+    var remaining = [];
+    var chain = Promise.resolve();
+    q.forEach(function(req){
+      chain = chain.then(function(){
+        if(!req.email || String(req.email).toLowerCase() !== String(user.email || "").toLowerCase()){
+          remaining.push(req); return null;
+        }
+        var ref = fbDb.collection("pointRequests").doc(req.id);
+        return ref.set(cleanForFirestore(req)).catch(function(){
+          return ref.get().then(function(doc){
+            if(!doc.exists) remaining.push(req);
+          }).catch(function(){ remaining.push(req); });
+        });
+      });
+    });
+    chain.then(function(){ savePointRequestQueue(remaining); });
   }
   function syncOrderToFirestore(order){
     if(!fbDb || !fbAuth || !fbAuth.currentUser || !order || !order.id)
@@ -5997,7 +6050,7 @@
       unlockApp("customer");
       renderMember();
       showView("member", "member");
-      claimPointTransfers(member);
+      flushPointRequestQueue();
       loadGiftCardsForMember(member);
       return member;
     }).catch(function(err){
@@ -6013,59 +6066,6 @@
       }
       throw err;
     });
-  }
-  function claimPointTransfers(member){
-    if(!fbDb || !member) return;
-    fbDb.collection("pointTransfers")
-      .where("to", "==", member.phone).where("status", "==", "pending").get()
-      .then(function(snap){
-        if(snap.empty) return;
-        var fresh = loadMembers()[member.phone] || member;
-        ensureWallet(fresh);
-        var total = 0;
-        snap.forEach(function(doc){
-          var t = doc.data() || {};
-          var amount = parseInt(t.amount, 10) || 0;
-          if(amount < 1) return;
-          total += amount;
-          fresh.points += amount;
-          fresh.pointLog.unshift({
-            id:"pt" + Date.now().toString(36) + Math.floor(Math.random()*100000).toString(36),
-            date:new Date().toISOString(), kind:"gift-receive", amount:amount,
-            note:(t.fromName || t.from || "") + "-এর কাছ থেকে", status:"confirmed"
-          });
-          doc.ref.update({status:"claimed", claimedAt:new Date().toISOString()})
-            .catch(function(){});
-        });
-        if(total){
-          cacheMember(fresh);
-          syncMemberToFirestore(fresh);
-          renderMember();
-          toast(bn(total) + " পয়েন্ট গিফট হিসেবে আপনার ওয়ালেটে যোগ হয়েছে");
-        }
-      }).catch(function(){});
-  }
-  function createPointTransfer(member, toPhone, amount, entry){
-    if(!fbDb || !fbAuth || !fbAuth.currentUser) return Promise.resolve(false);
-    var id = "tr" + Date.now().toString(36) +
-      Math.floor(Math.random()*1000000).toString(36);
-    return fbDb.collection("pointTransfers").doc(id).set({
-      from:member.phone, fromName:member.name, fromEmail:member.email || "", to:toPhone, amount:amount,
-      status:"pending", createdAt:new Date().toISOString()
-    }).then(function(){
-      var fresh = loadMembers()[member.phone];
-      if(!fresh) return true;
-      ensureWallet(fresh);
-      fresh.points = Math.max(0, fresh.points - amount);
-      (fresh.pointLog || []).forEach(function(e){
-        if(entry && e.id === entry.id) e.status = "confirmed";
-      });
-      cacheMember(fresh);
-      syncMemberToFirestore(fresh);
-      renderMember();
-      toast(bn(amount) + " পয়েন্ট " + toPhone + " নম্বরে পাঠানো হয়েছে — ওই নম্বরে লগইন করলেই ওয়ালেটে যোগ হবে");
-      return true;
-    }).catch(function(){ return false; });
   }
   function loadGiftCardsForMember(member){
     if(!fbDb || !member || !Array.isArray(member.giftCardCodes)) return;
@@ -6595,6 +6595,199 @@
       list.appendChild(row);
     });
   }
+  var POINT_REQ_LABEL = {
+    "buy":"পয়েন্ট কেনা (বিকাশ)", "sell":"পয়েন্ট বিক্রি", "gift-send":"পয়েন্ট গিফট পাঠানো",
+    "card-make":"নিজের পয়েন্টে কার্ড বানানো", "card-return":"কার্ডের পয়েন্ট ফেরত",
+    "gift-card-buy":"গিফট কার্ড কেনা (বিকাশ)", "redeem":"গিফট কার্ড রিডিম",
+    "pay-order":"পয়েন্ট দিয়ে অর্ডারের পেমেন্ট", "order-earn":"অর্ডারে ১% পয়েন্ট"
+  };
+  function renderAdminPointRequests(requests){
+    var list = document.getElementById("admin-point-requests");
+    if(!list) return;
+    list.innerHTML = "";
+    if(!requests.length){
+      list.innerHTML = '<p class="empty-note">অপেক্ষমাণ কোনো পয়েন্টের অনুরোধ নেই।</p>';
+      return;
+    }
+    requests.forEach(function(req){
+      var row = document.createElement("div"); row.className = "admin-list-row";
+      var b = document.createElement("b");
+      b.textContent = (POINT_REQ_LABEL[req.kind] || req.kind) + " — " +
+        bn(Math.abs(req.amount || 0)) + " পয়েন্ট";
+      var span = document.createElement("span");
+      var bits = [(req.name || "নাম নেই") + " (" + (req.phone || "") + ")"];
+      if(req.toPhone) bits.push("যাকে যাবে: " + req.toPhone);
+      if(req.trxId) bits.push("TrxID: " + req.trxId + (req.sender ? " • পাঠিয়েছে: " + req.sender : ""));
+      if(req.code) bits.push("কার্ড: " + req.code);
+      if(req.orderId) bits.push("অর্ডার: " + req.orderId);
+      if(req.note) bits.push(req.note);
+      bits.push(formatDateBn(req.createdAt));
+      span.textContent = bits.join(" • ");
+      var inline = document.createElement("div"); inline.className = "admin-inline";
+      var okBtn = document.createElement("button");
+      okBtn.type = "button"; okBtn.className = "btn btn-green";
+      okBtn.textContent = "যাচাই হয়েছে — নিশ্চিত করুন";
+      var noBtn = document.createElement("button");
+      noBtn.type = "button"; noBtn.className = "btn btn-outline";
+      noBtn.textContent = "বাতিল করুন";
+      okBtn.addEventListener("click", function(){
+        okBtn.disabled = true; noBtn.disabled = true;
+        okBtn.textContent = "নিশ্চিত করা হচ্ছে…";
+        confirmPointRequest(req).then(function(){
+          toast("অনুরোধ নিশ্চিত হয়েছে — ব্যালেন্স/কার্ড হালনাগাদ হয়েছে");
+        }).catch(function(err){
+          okBtn.disabled = false; noBtn.disabled = false;
+          okBtn.textContent = "যাচাই হয়েছে — নিশ্চিত করুন";
+          setAdminStatus("নিশ্চিত করা যায়নি: " + (err && err.message ? err.message : authErrorText(err)), true);
+        });
+      });
+      noBtn.addEventListener("click", function(){
+        if(noBtn.getAttribute("data-confirm") !== "1"){
+          noBtn.setAttribute("data-confirm", "1");
+          noBtn.textContent = "নিশ্চিত বাতিল? আবার চাপুন";
+          setTimeout(function(){
+            noBtn.removeAttribute("data-confirm");
+            noBtn.textContent = "বাতিল করুন";
+          }, 4000);
+          return;
+        }
+        okBtn.disabled = true; noBtn.disabled = true;
+        rejectPointRequest(req).then(function(){
+          toast("অনুরোধ বাতিল করা হয়েছে — ব্যালেন্স বদলায়নি");
+        }).catch(function(err){
+          okBtn.disabled = false; noBtn.disabled = false;
+          setAdminStatus("বাতিল করা যায়নি: " + authErrorText(err), true);
+        });
+      });
+      inline.appendChild(okBtn); inline.appendChild(noBtn);
+      row.appendChild(b); row.appendChild(span); row.appendChild(inline);
+      list.appendChild(row);
+    });
+  }
+  function pointLogEntry(kind, amount, note, requestId){
+    return {id:"pt" + Date.now().toString(36) + Math.floor(Math.random()*100000).toString(36),
+      date:new Date().toISOString(), kind:kind, amount:amount, note:note || "",
+      status:"confirmed", requestId:requestId || ""};
+  }
+  function confirmPointRequest(req){
+    if(!fbDb) return Promise.reject(new Error("Firestore যুক্ত হয়নি"));
+    var reqRef = fbDb.collection("pointRequests").doc(req.id);
+    var memberRef = req.phone ? fbDb.collection("members").doc(req.phone) : null;
+    var toRef = req.toPhone ? fbDb.collection("members").doc(req.toPhone) : null;
+    var cardRef = req.code ? fbDb.collection("giftCards").doc(req.code) : null;
+    return fbDb.runTransaction(function(tx){
+      var reads = [tx.get(reqRef)];
+      reads.push(memberRef ? tx.get(memberRef) : Promise.resolve(null));
+      reads.push(toRef ? tx.get(toRef) : Promise.resolve(null));
+      reads.push(cardRef ? tx.get(cardRef) : Promise.resolve(null));
+      return Promise.all(reads).then(function(docs){
+        var reqDoc = docs[0], memberDoc = docs[1], toDoc = docs[2], cardDoc = docs[3];
+        if(!reqDoc.exists) throw new Error("অনুরোধটা পাওয়া যায়নি");
+        var r = reqDoc.data() || {};
+        if(r.status !== "pending") throw new Error("অনুরোধটা আগেই নিশ্চিত/বাতিল হয়ে গেছে");
+        var amount = parseInt(r.amount, 10) || 0;
+        var now = new Date().toISOString();
+        function memberData(doc, phone){
+          if(!doc || !doc.exists) throw new Error(phone + " নম্বরের সদস্য হিসাব পাওয়া যায়নি — আগে সদস্যকে রেজিস্টার করতে বলুন");
+          var d = doc.data() || {}; d.phone = d.phone || phone;
+          ensureWallet(d);
+          if(!Array.isArray(d.orders)) d.orders = [];
+          return d;
+        }
+        function writeMember(ref, d){
+          d.updatedAt = now;
+          tx.set(ref, cleanForFirestore(d), {merge:true});
+        }
+        if(r.kind === "gift-card-buy"){
+          if(cardDoc && cardDoc.exists) throw new Error("এই কার্ডটা আগেই তৈরি হয়ে গেছে");
+          tx.set(cardRef, {code:r.code, points:Math.abs(amount), buyerName:r.name || "",
+            buyerPhone:r.phone, sender:r.sender || "", trxId:r.trxId || "",
+            recipient:r.recipient || "", message:r.message || "", source:"purchase",
+            status:"active", createdAt:r.createdAt || now,
+            redeemed:false, redeemedBy:"", redeemedAt:""});
+        } else if(r.kind === "redeem" || r.kind === "card-return"){
+          if(!cardDoc || !cardDoc.exists) throw new Error("কার্ডটা দোকানের হিসাবে নেই");
+          var card = cardDoc.data() || {};
+          if(card.redeemed || card.status === "redeemed") throw new Error("কার্ডটা আগেই রিডিম হয়ে গেছে");
+          if(card.status !== "active") throw new Error("কার্ডটা এখনো চালু নয়");
+          if(parseInt(card.points, 10) !== Math.abs(amount)) throw new Error("কার্ডের পয়েন্ট হিসাবে মিলছে না");
+          var m1 = memberData(memberDoc, r.phone);
+          m1.points += Math.abs(amount);
+          m1.pointLog.unshift(pointLogEntry(r.kind === "redeem" ? "gift" : "card-return",
+            Math.abs(amount), "কার্ড নম্বর: " + r.code, r.id || req.id));
+          writeMember(memberRef, m1);
+          tx.update(cardRef, {redeemed:true, status:"redeemed", redeemedBy:r.phone, redeemedAt:now});
+        } else if(r.kind === "card-make"){
+          if(cardDoc && cardDoc.exists) throw new Error("এই কার্ডটা আগেই তৈরি হয়ে গেছে");
+          var m2 = memberData(memberDoc, r.phone);
+          if(m2.points < Math.abs(amount)) throw new Error("সদস্যের ব্যালেন্সে যথেষ্ট পয়েন্ট নেই");
+          m2.points -= Math.abs(amount);
+          m2.pointLog.unshift(pointLogEntry("card-make", -Math.abs(amount),
+            "কার্ড নম্বর: " + r.code, req.id));
+          writeMember(memberRef, m2);
+          tx.set(cardRef, {code:r.code, points:Math.abs(amount), buyerName:r.name || "",
+            buyerPhone:r.phone, sender:"", trxId:"", recipient:"", message:"",
+            source:"wallet", status:"active", createdAt:r.createdAt || now,
+            redeemed:false, redeemedBy:"", redeemedAt:""});
+        } else if(r.kind === "gift-send"){
+          var from = memberData(memberDoc, r.phone);
+          var to = memberData(toDoc, r.toPhone);
+          if(from.points < Math.abs(amount)) throw new Error("পাঠানোর মতো ব্যালেন্স নেই");
+          from.points -= Math.abs(amount);
+          from.pointLog.unshift(pointLogEntry("gift-send", -Math.abs(amount),
+            r.toPhone + " নম্বরে পাঠানো হয়েছে", req.id));
+          to.points += Math.abs(amount);
+          to.pointLog.unshift(pointLogEntry("gift-receive", Math.abs(amount),
+            (r.name || r.phone) + " (" + r.phone + ")-এর কাছ থেকে", req.id));
+          writeMember(memberRef, from);
+          writeMember(toRef, to);
+        } else {
+          /* buy / sell / pay-order / order-earn */
+          var m3 = memberData(memberDoc, r.phone);
+          if(amount < 0 && m3.points < Math.abs(amount))
+            throw new Error("সদস্যের ব্যালেন্সে যথেষ্ট পয়েন্ট নেই");
+          m3.points += amount;
+          var kindMap = {buy:"buy", sell:"sell", "pay-order":"pay-order", "order-earn":"order"};
+          m3.pointLog.unshift(pointLogEntry(kindMap[r.kind] || r.kind, amount,
+            r.trxId ? "বিকাশ TrxID: " + r.trxId : r.orderId ? "অর্ডার নম্বর: " + r.orderId : r.note || "",
+            req.id));
+          writeMember(memberRef, m3);
+        }
+        tx.update(reqRef, {status:"confirmed", confirmedAt:now});
+        return true;
+      });
+    });
+  }
+  function rejectPointRequest(req){
+    if(!fbDb) return Promise.reject(new Error("Firestore যুক্ত হয়নি"));
+    var reqRef = fbDb.collection("pointRequests").doc(req.id);
+    var memberRef = req.phone ? fbDb.collection("members").doc(req.phone) : null;
+    return fbDb.runTransaction(function(tx){
+      return Promise.all([tx.get(reqRef), memberRef ? tx.get(memberRef) : Promise.resolve(null)])
+        .then(function(docs){
+          var reqDoc = docs[0], memberDoc = docs[1];
+          if(!reqDoc.exists) throw new Error("অনুরোধটা পাওয়া যায়নি");
+          var r = reqDoc.data() || {};
+          if(r.status !== "pending") throw new Error("অনুরোধটা আগেই নিশ্চিত/বাতিল হয়ে গেছে");
+          var now = new Date().toISOString();
+          if(memberDoc && memberDoc.exists){
+            var d = memberDoc.data() || {}; ensureWallet(d);
+            var changed = false;
+            d.pointLog.forEach(function(e){
+              if(e.requestId === req.id && e.status === "pending"){
+                e.status = "rejected"; changed = true;
+              }
+            });
+            if(changed){
+              d.updatedAt = now;
+              tx.set(memberRef, cleanForFirestore(d), {merge:true});
+            }
+          }
+          tx.update(reqRef, {status:"rejected", rejectedAt:now});
+          return true;
+        });
+    });
+  }
   function startAdminListeners(){
     if(!fbDb || adminListenersStarted) return;
     adminListenersStarted = true;
@@ -6616,6 +6809,20 @@
       if(el) el.innerHTML = '<p class="empty-note">সদস্যের তালিকা পড়া যাচ্ছে না — Security Rules Publish করা হয়েছে কিনা দেখুন।</p>';
       setAdminStatus(authErrorText(err), true);
     });
+    fbDb.collection("pointRequests").where("status", "==", "pending")
+      .onSnapshot(function(snap){
+        var requests = [];
+        snap.forEach(function(doc){
+          var d = doc.data() || {}; d.id = doc.id; requests.push(d);
+        });
+        requests.sort(function(a,b){
+          return String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
+        });
+        renderAdminPointRequests(requests.slice(0, 50));
+      }, function(){
+        var el = document.getElementById("admin-point-requests");
+        if(el) el.innerHTML = '<p class="empty-note">পয়েন্টের অনুরোধ পড়া যাচ্ছে না — নতুন Security Rules Publish করা হয়েছে কিনা দেখুন।</p>';
+      });
     fbDb.collection("orders").orderBy("createdAt", "desc").limit(50)
       .onSnapshot(function(snap){
         var orders = [];
@@ -6689,7 +6896,7 @@
                 adsense:parseFloat(document.getElementById("admin-earn-adsense").value)||0,
                 updatedAt:new Date().toISOString()};
       fbDb.collection("settings").doc("adEarnings").set(data,{merge:true})
-        .then(function(){ msg.textContent="সংরক্ষিত হয়েছে — ফুটারে লাইভ আয় আপডেট হয়ে গেছে।"; })
+        .then(function(){ msg.textContent="সংরক্ষিত হয়েছে।"; })
         .catch(function(err){ msg.textContent=authErrorText(err); });
     });
     document.getElementById("admin-add-product").addEventListener("submit", function(e){
@@ -6806,7 +7013,7 @@
           buyerName: "আল আমিন স্টোর", buyerPhone: phone,
           sender: "", trxId: "",
           recipient: memberName, recipientPhone: phone, message: "",
-          source: "admin-gift", issuedBy: "admin", payment: "free",
+          source: "admin-gift", issuedBy: "admin", payment: "free", status: "active",
           createdAt: new Date().toISOString(),
           redeemed: false, redeemedBy: "", redeemedAt: ""
         };
@@ -6907,15 +7114,7 @@
   initFirebaseApp();
 })();
 </script>
-<!-- Adsterra Social Bar 32989054 (adult ads off; no popunder) -->
-<script>setTimeout(function(){
-  /* Social Bar popup must never cover login/member/admin/cart views */
-  var h=(location.hash||"").replace(/^#/,"");
-  if(["member","admin","customer-list","customers","order","cart","delivery"].indexOf(h)!==-1) return;
-  var gate=document.getElementById("app-gate");
-  if(gate && getComputedStyle(gate).display!=="none" && document.body.classList.contains("show-gate")) return;
-  var s=document.createElement("script");s.src="https://bauval.org/14/887cc1e22dea75c848e0e1ddb96adc93";document.body.appendChild(s);
-},30000);</script>
+<!-- Adsterra Social Bar removed 2026-12-24 at owner decision (popup covered content, income $0). Native Banner kept. -->
 
 <script>
 (function(){
