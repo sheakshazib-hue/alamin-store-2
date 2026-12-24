@@ -7161,5 +7161,108 @@ body.scrolled .cart-fab,body.scrolled .wa-float,body.has-cart .cart-fab{opacity:
 .thumb{position:relative}
 </style>
 <script>addEventListener("scroll",function(){document.body.classList.toggle("scrolled",scrollY>180)},{passive:true});</script>
+<!-- AI customer chat (added 2026-12-24): talks to Render proxy, no API key in page -->
+<style id="ai-chat-style">
+#ai-chat-btn{position:fixed;left:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:950;background:#0b6b3a;color:#fff;border:none;border-radius:999px;padding:12px 18px;font-weight:800;font-size:.95rem;min-height:48px;box-shadow:0 10px 26px rgba(6,61,39,.38);cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-family:inherit}
+#ai-chat-btn:hover{background:#095c31}
+@media(min-width:760px){#ai-chat-btn{left:22px;bottom:26px}}
+#ai-chat-panel{position:fixed;left:12px;bottom:calc(132px + env(safe-area-inset-bottom,0px));z-index:951;width:min(360px,calc(100vw - 24px));height:min(520px,calc(100dvh - 170px));background:#fff;color:#14201a;border:1px solid #d8e2dc;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden;font-family:inherit}
+#ai-chat-panel.open{display:flex}
+@media(min-width:760px){#ai-chat-panel{left:22px;bottom:86px}}
+#ai-chat-head{background:#0b6b3a;color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#ai-chat-head b{font-size:1rem}
+#ai-chat-head small{display:block;font-weight:400;opacity:.9;font-size:.78rem}
+#ai-chat-close{background:transparent;border:none;color:#fff;font-size:1.3rem;line-height:1;cursor:pointer;padding:4px 8px}
+#ai-chat-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f4f7f5}
+.ai-msg{max-width:85%;padding:9px 12px;border-radius:14px;font-size:.93rem;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.ai-msg.bot{background:#fff;border:1px solid #dfe8e2;align-self:flex-start;border-bottom-left-radius:4px}
+.ai-msg.me{background:#0b6b3a;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.ai-msg.typing{color:#5a6b61;font-style:italic}
+#ai-chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid #dfe8e2;background:#fff}
+#ai-chat-input{flex:1;border:1px solid #c9d6ce;border-radius:999px;padding:10px 14px;font-size:.95rem;font-family:inherit;min-width:0}
+#ai-chat-send{background:#b84a00;color:#fff;border:none;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;font-family:inherit}
+#ai-chat-send:disabled{opacity:.55;cursor:wait}
+</style>
+<button id="ai-chat-btn" type="button" aria-label="দোকানের সাথে চ্যাট করুন">💬 চ্যাট করুন</button>
+<div id="ai-chat-panel" role="dialog" aria-label="আল আমিন স্টোর চ্যাট">
+  <div id="ai-chat-head">
+    <div><b>আল আমিন স্টোর</b><small>প্রশ্ন করুন, উত্তর দিচ্ছি</small></div>
+    <button id="ai-chat-close" type="button" aria-label="চ্যাট বন্ধ করুন">✕</button>
+  </div>
+  <div id="ai-chat-msgs"></div>
+  <form id="ai-chat-form">
+    <input id="ai-chat-input" type="text" maxlength="500" placeholder="আপনার প্রশ্ন লিখুন…" autocomplete="off" aria-label="আপনার প্রশ্ন">
+    <button id="ai-chat-send" type="submit">পাঠান</button>
+  </form>
+</div>
+<script>
+(function(){
+  var ENDPOINT = "https://alamin-store-whatsapp-bot-9fbi.onrender.com/chat";
+  var btn = document.getElementById("ai-chat-btn");
+  var panel = document.getElementById("ai-chat-panel");
+  var msgs = document.getElementById("ai-chat-msgs");
+  var form = document.getElementById("ai-chat-form");
+  var input = document.getElementById("ai-chat-input");
+  var send = document.getElementById("ai-chat-send");
+  var history = [];
+  var greeted = false;
+  function addMsg(text, who){
+    var d = document.createElement("div");
+    d.className = "ai-msg " + who;
+    d.textContent = text;
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+    return d;
+  }
+  btn.addEventListener("click", function(){
+    var open = panel.classList.toggle("open");
+    if(open){
+      if(!greeted){
+        greeted = true;
+        addMsg("আসসালামু আলাইকুম ভাই/আপু! আল আমিন স্টোরে স্বাগতম। দাম, ডেলিভারি বা দোকান সম্পর্কে যা জানতে চান, জিজ্ঞেস করুন।", "bot");
+      }
+      input.focus();
+    }
+  });
+  document.getElementById("ai-chat-close").addEventListener("click", function(){
+    panel.classList.remove("open");
+  });
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var text = input.value.trim();
+    if(!text || send.disabled) return;
+    input.value = "";
+    addMsg(text, "me");
+    history.push({role:"user", content:text});
+    history = history.slice(-6);
+    send.disabled = true;
+    var typing = addMsg("একটু অপেক্ষা করুন, উত্তর লিখছি…", "bot typing");
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 60000);
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({messages: history}),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){ return r.json(); }).then(function(data){
+      clearTimeout(timer);
+      typing.remove();
+      var reply = (data && data.reply) ? data.reply
+        : "দুঃখিত ভাই/আপু, এখন উত্তর দেওয়া যাচ্ছে না। সরাসরি কল বা WhatsApp করুন: 01930669446।";
+      addMsg(reply, "bot");
+      history.push({role:"assistant", content:reply});
+      history = history.slice(-6);
+    }).catch(function(){
+      clearTimeout(timer);
+      typing.remove();
+      addMsg("দুঃখিত ভাই/আপু, সংযোগে সমস্যা হচ্ছে। সরাসরি কল বা WhatsApp করুন: 01930669446 — দোকান থেকে জানিয়ে দেওয়া হবে।", "bot");
+    }).finally(function(){
+      send.disabled = false;
+      input.focus();
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
