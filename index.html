@@ -7178,6 +7178,8 @@ body.scrolled .cart-fab,body.scrolled .wa-float,body.has-cart .cart-fab{opacity:
 .ai-msg.bot{background:#fff;border:1px solid #dfe8e2;align-self:flex-start;border-bottom-left-radius:4px}
 .ai-msg.me{background:#0b6b3a;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
 .ai-msg.typing{color:#5a6b61;font-style:italic}
+.ai-msg a{color:#0b6b3a;font-weight:700;text-decoration:underline;word-break:break-all}
+.ai-msg.me a{color:#fff}
 #ai-chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid #dfe8e2;background:#fff}
 #ai-chat-input{flex:1;border:1px solid #c9d6ce;border-radius:999px;padding:10px 14px;font-size:.95rem;font-family:inherit;min-width:0}
 #ai-chat-send{background:#b84a00;color:#fff;border:none;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;font-family:inherit}
@@ -7209,7 +7211,25 @@ body.scrolled .cart-fab,body.scrolled .wa-float,body.has-cart .cart-fab{opacity:
   function addMsg(text, who){
     var d = document.createElement("div");
     d.className = "ai-msg " + who;
-    d.textContent = text;
+    // লিংক ক্লিকযোগ্য করা হয় DOM নোড দিয়ে (innerHTML নয়) — XSS-নিরাপদ,
+    // শুধু http/https URL-ই লিংক হয়
+    var parts = String(text).split(/(https?:\/\/[^\s]+)/g);
+    parts.forEach(function(part){
+      if(/^https?:\/\//.test(part)){
+        var trail = "";
+        var m = part.match(/[।.,!?)]+$/);
+        if(m){ trail = m[0]; part = part.slice(0, -trail.length); }
+        var a = document.createElement("a");
+        a.href = part;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = part;
+        d.appendChild(a);
+        if(trail) d.appendChild(document.createTextNode(trail));
+      } else if(part){
+        d.appendChild(document.createTextNode(part));
+      }
+    });
     msgs.appendChild(d);
     msgs.scrollTop = msgs.scrollHeight;
     return d;
