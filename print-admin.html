@@ -9,6 +9,8 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#f4f7f4;color:#123}
 header{background:#0a7a3d;color:#fff;padding:14px 16px}header b{font-size:20px}
 main{max-width:640px;margin:0 auto;padding:14px}
+.saveb{background:#fff3e0;color:#8a4b00;border:2px solid #ff8a00}
+@media(min-width:900px){main{max-width:1120px;padding:22px}header{padding:16px 28px}.big{max-width:440px}#jobs{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}#jobs .card{margin:0}#editor .box{max-width:940px;display:grid;grid-template-columns:1.2fr 1fr;grid-template-areas:'head head' 'canvas tools' 'foot foot';column-gap:18px}.edhead{grid-area:head}.edtools{grid-area:tools}.edfoot{grid-area:foot}#edCanvas{grid-area:canvas;max-height:62dvh;width:100%;object-fit:contain}}
 .card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 6px #0001}
 .token{font-size:30px;font-weight:800;color:#0a7a3d}
 .meta{color:#456;line-height:1.6}
@@ -52,6 +54,7 @@ input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-rad
 #printArea .pair .tile{margin:0}
 #printArea .pair .tile+.tile{margin-left:10mm;border-left:0.2mm dashed #c00}
 #printArea .pairimg{width:85.6mm;height:108mm;object-fit:fill;display:block}
+@media(min-width:900px){#editor .box{display:grid;grid-template-columns:1.2fr 1fr;grid-template-areas:'head head' 'canvas tools' 'foot foot';column-gap:18px;max-width:940px}.edhead{grid-area:head}.edtools{grid-area:tools;overflow-y:auto}.edfoot{grid-area:foot}#edCanvas{grid-area:canvas;max-height:62dvh;width:100%}}
 </style>
 </head>
 <body>
@@ -97,6 +100,7 @@ input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-rad
 </div>
 <div class="edrow edfoot">
 <button class="print" id="edPrint">🖨️ এডিট করে প্রিন্ট করুন</button>
+<button class="saveb" id="edSave">💾 এডিট করা ছবি সেভ করুন</button>
 <button class="del" id="edClose">বন্ধ করুন</button>
 </div>
 </div></div>
@@ -110,6 +114,20 @@ var auth=null,db=null,unsub=null;
 try{firebase.initializeApp(CFG);auth=firebase.auth();db=firebase.firestore()}catch(e){}
 var $=function(id){return document.getElementById(id)};
 function msg(t){$('msg').textContent=t;$('msg').style.display='block'}
+// Save a customer file to this device (phone gallery/downloads or PC).
+// Blob + a[download] works on Android Chrome and desktop browsers.
+function saveFile(dataUrl,filename){
+  try{
+    var parts=dataUrl.split(','),mime=(parts[0].match(/:(.*?);/)||[])[1]||'application/octet-stream';
+    var bin=atob(parts[1]),arr=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([arr],{type:mime}));
+    var a=document.createElement('a');a.href=url;a.download=filename;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},4000);
+    msg('💾 সেভ হয়েছে: '+filename);
+  }catch(e){msg('সেভ হয়নি: '+e.message)}
+}
 $('loginBtn').onclick=function(){if(!auth){msg('ইন্টারনেট সংযোগ দেখুন।');return}
   auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){msg('লগইন হয়নি: '+e.message)});
 };
@@ -182,12 +200,22 @@ function render(snap){
       +preview
       +(j.fileType==='image'?'<button class="doneb">✏️ '+(two&&j.backFileData?'সামনের ছবি এডিট':'ছবি এডিট করুন')+'</button>':'')
       +(two&&j.backFileData?'<button class="doneb">✏️ পেছনের ছবি এডিট</button>':'')
+      +(j.fileType==='image'
+        ?'<button class="saveb">💾 '+(two&&j.backFileData?'সামনে সেভ':'সেভ করুন')+'</button>'
+         +(two&&j.backFileData?'<button class="saveb">💾 পেছনে সেভ</button>':'')
+        :'<button class="saveb">💾 PDF সেভ করুন</button>')
       +'<button class="print">🖨️ প্রিন্ট করুন</button>'
       +'<button class="doneb">✅ প্রিন্ট হয়েছে</button>'
       +'<button class="del">🗑️ মুছে ফেলুন</button>';
     var btns=div.querySelectorAll('button'),bi=0;
     if(j.fileType==='image'){btns[bi++].onclick=function(){openEditor(j,'front')}}
     if(two&&j.backFileData){btns[bi++].onclick=function(){openEditor(j,'back')}}
+    if(j.fileType==='image'){
+      btns[bi++].onclick=function(){saveFile(j.fileData,(j.token||'print')+(two&&j.backFileData?'-front':'')+'.jpg')};
+      if(two&&j.backFileData){btns[bi++].onclick=function(){saveFile(j.backFileData,(j.token||'print')+'-back.jpg')}}
+    }else{
+      btns[bi++].onclick=function(){saveFile(j.fileData,(j.token||'print')+'.pdf')};
+    }
     btns[bi++].onclick=function(){
       if(j.fileType==='image'){
         $('printArea').innerHTML=layoutHTML(j.fileData,j,j.backFileData||null);
@@ -266,12 +294,20 @@ $('edCropBtn').onclick=function(){ed.cropMode=!ed.cropMode;this.classList.toggle
   c.addEventListener('touchstart',start);c.addEventListener('touchmove',move);c.addEventListener('touchend',end);
   c.addEventListener('mousedown',start);c.addEventListener('mousemove',move);c.addEventListener('mouseup',end);
 })();
-$('edPrint').onclick=function(){
+function edExportCanvas(){
   var crop=ed.crop;ed.crop=null;edDraw();
   var view=$('edCanvas'),src=document.createElement('canvas');
   if(crop&&crop.w>20&&crop.h>20){src.width=crop.w;src.height=crop.h;
     src.getContext('2d').drawImage(view,crop.x,crop.y,crop.w,crop.h,0,0,src.width,src.height);
   }else{src.width=view.width;src.height=view.height;src.getContext('2d').drawImage(view,0,0)}
+  ed.crop=crop;edDraw();
+  return src}
+$('edSave').onclick=function(){
+  var src=edExportCanvas();
+  saveFile(src.toDataURL('image/jpeg',0.92),
+    ((ed.job&&ed.job.token)||'print')+'-edited'+(ed.which==='back'?'-back':'-front')+'.jpg')};
+$('edPrint').onclick=function(){
+  var src=edExportCanvas();
   if(sizeOf(ed.job)!=='a4'){
     var edited=src.toDataURL('image/jpeg',0.92);
     if(sidesOf(ed.job)===2&&ed.job.backFileData){
