@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>প্রিন্ট করুন — আলামিন স্টোর</title>
+<meta name="description" content="আলামিন স্টোর, নড়াইল — ফোন থেকে ছবি বা PDF পাঠিয়ে প্রিন্ট করুন।">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#f4f7f4;color:#123}
+header{background:#0a7a3d;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header b{font-size:20px}header small{display:block;font-weight:400;font-size:12px;opacity:.9}
+header a{background:#fff;color:#0a7a3d;padding:9px 12px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+main{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:6px 0 4px}p.sub{margin:0 0 14px;color:#456}
+.big{display:block;width:100%;padding:20px;margin:12px 0;font-size:19px;font-weight:700;border:0;border-radius:16px;cursor:pointer}
+.cam{background:#0a7a3d;color:#fff}.gal{background:#fff;color:#0a7a3d;border:2px solid #0a7a3d}
+.card{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 1px 6px #0001}
+img#prev{width:100%;border-radius:10px;display:none}
+label{display:block;font-weight:700;margin:14px 0 6px}
+.seg{display:flex;gap:10px}.seg button{flex:1;padding:14px;font-size:17px;border-radius:12px;border:2px solid #cbd5cb;background:#fff;cursor:pointer}
+.seg button.on{border-color:#0a7a3d;background:#e7f6ec;font-weight:700}
+input[type=text],input[type=tel]{width:100%;padding:14px;font-size:17px;border:2px solid #cbd5cb;border-radius:12px}
+.copies{display:flex;align-items:center;gap:14px}.copies button{width:52px;height:52px;font-size:26px;border-radius:12px;border:2px solid #0a7a3d;background:#fff;color:#0a7a3d}
+.copies b{font-size:22px;min-width:36px;text-align:center}
+#send{background:#ff8a00;color:#fff}
+#price{font-size:18px;font-weight:700;color:#0a7a3d}
+#msg{display:none;padding:14px;border-radius:12px;margin:12px 0;font-weight:600}
+.err{background:#fde8e8;color:#900}.ok{background:#e7f6ec;color:#075c2c}
+#token{font-size:44px;font-weight:800;letter-spacing:2px;text-align:center;color:#0a7a3d}
+footer{text-align:center;color:#567;padding:18px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<div><b>আলামিন স্টোর</b><small>পুরাতন বাস টার্মিনাল, নড়াইল সদর, নড়াইল</small></div>
+<a href="/alamin-store-2/">🛒 মুদিখানা অর্ডার করুন</a>
+</header>
+<main>
+<h1>🖨️ ফোন থেকে প্রিন্ট করুন</h1>
+<p class="sub">ছবি তুলুন বা ফাইল দিন, তারপর কাউন্টারে টোকেন নম্বর দেখান। টাকা কাউন্টারে নগদ বা বিকাশে।</p>
+
+<div id="form">
+<button class="big cam" id="camBtn">📷 ক্যামেরা দিয়ে ছবি তুলুন</button>
+<button class="big gal" id="galBtn">🖼️ গ্যালারি থেকে ছবি / PDF দিন</button>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<input type="file" id="gal" accept="image/*,application/pdf" hidden>
+
+<div class="card" id="opts" style="display:none">
+<img id="prev" alt="আপনার ফাইল">
+<p id="fname" style="margin:8px 0 0;color:#456"></p>
+<label>কেমন প্রিন্ট?</label>
+<div class="seg"><button id="bw" class="on">সাদা-কালো</button><button id="col">রঙিন</button></div>
+<label>কয় কপি? (A4 কাগজ)</label>
+<div class="copies"><button id="minus">−</button><b id="ncopy">1</b><button id="plus">+</button></div>
+<label>আপনার নাম</label>
+<input type="text" id="name" autocomplete="name" placeholder="নাম লিখুন">
+<label>মোবাইল নম্বর</label>
+<input type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX">
+<p id="price"></p>
+<button class="big" id="send">প্রিন্টের জন্য পাঠান ✅</button>
+</div>
+<div id="msg"></div>
+</div>
+
+<div class="card" id="done" style="display:none;text-align:center">
+<p style="margin:0">✅ পাঠানো হয়েছে! কাউন্টারে এই টোকেন নম্বরটি দেখান</p>
+<div id="token"></div>
+<p id="doneInfo"></p>
+<p>টাকা কাউন্টারে নগদ বা বিকাশে দিন। প্রিন্ট হয়ে গেলে আপনার ফাইল মুছে ফেলা হবে।</p>
+<button class="big gal" onclick="location.reload()">আরেকটি প্রিন্ট করুন</button>
+</div>
+</main>
+<footer>আলামিন স্টোর • 01930669446<br>প্রতিদিন সকাল ৬টা – রাত ১০টা</footer>
+
+<script>
+var CFG={apiKey:"AIzaSyAz9r3GUJVC68fFhDnbwsKn9tVRtEYLS34",authDomain:"alamin-store-2.firebaseapp.com",projectId:"alamin-store-2"};
+var prices={bw:5,color:10}, copies=1, colour=false, fileData=null, fileType=null, fileName='';
+var $=function(id){return document.getElementById(id)};
+function showMsg(t,ok){var m=$('msg');m.textContent=t;m.className=ok?'ok':'err';m.style.display='block';m.scrollIntoView({behavior:'smooth'})}
+function updPrice(){$('ncopy').textContent=copies;$('price').textContent='আনুমানিক দাম: ৳'+(copies*(colour?prices.color:prices.bw))+' ('+copies+' কপি × ৳'+(colour?prices.color:prices.bw)+')'}
+$('camBtn').onclick=function(){$('cam').click()};
+$('galBtn').onclick=function(){$('gal').click()};
+$('bw').onclick=function(){colour=false;$('bw').classList.add('on');$('col').classList.remove('on');updPrice()};
+$('col').onclick=function(){colour=true;$('col').classList.add('on');$('bw').classList.remove('on');updPrice()};
+$('plus').onclick=function(){if(copies<50)copies++;updPrice()};
+$('minus').onclick=function(){if(copies>1)copies--;updPrice()};
+
+function handleFile(f){
+  if(!f)return;
+  fileName=f.name||'photo.jpg';
+  if(f.type==='application/pdf'){
+    if(f.size>600*1024){showMsg('দুঃখিত, PDF ফাইলটি অনেক বড়। ৬০০KB-এর ছোট PDF দিন, অথবা কাউন্টারে এসে দিন।');return}
+    var r=new FileReader();
+    r.onload=function(){fileData=r.result;fileType='pdf';$('prev').style.display='none';$('fname').textContent='📄 '+fileName;ready()};
+    r.readAsDataURL(f);return;
+  }
+  if(!/^image\//.test(f.type)){showMsg('শুধু ছবি বা PDF দেওয়া যাবে।');return}
+  // Compress on the phone before upload: max 1600px, JPEG quality steps down until small.
+  var img=new Image(), url=URL.createObjectURL(f);
+  img.onload=function(){
+    var scale=Math.min(1,1600/Math.max(img.width,img.height));
+    var c=document.createElement('canvas');
+    c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    var q=0.82,data=c.toDataURL('image/jpeg',q);
+    while(data.length>850000&&q>0.35){q-=0.15;data=c.toDataURL('image/jpeg',q)}
+    URL.revokeObjectURL(url);
+    fileData=data;fileType='image';
+    $('prev').src=data;$('prev').style.display='block';$('fname').textContent='🖼️ '+fileName;
+    ready();
+  };
+  img.onerror=function(){showMsg('ছবিটি পড়া গেল না। আবার চেষ্টা করুন।')};
+  img.src=url;
+}
+function ready(){$('opts').style.display='block';updPrice();$('opts').scrollIntoView({behavior:'smooth'})}
+$('cam').onchange=function(){handleFile(this.files[0])};
+$('gal').onchange=function(){handleFile(this.files[0])};
+
+// Load shop prices (public settings doc); defaults stay if it doesn't exist yet.
+fetch('https://firestore.googleapis.com/v1/projects/'+CFG.projectId+'/databases/(default)/documents/settings/printPrices?key='+CFG.apiKey)
+.then(function(r){return r.json()}).then(function(d){
+  if(d.fields){if(d.fields.bw)prices.bw=+d.fields.bw.integerValue;if(d.fields.color)prices.color=+d.fields.color.integerValue;updPrice()}
+}).catch(function(){});
+
+$('send').onclick=function(){
+  var name=$('name').value.trim(), phone=$('phone').value.replace(/[^0-9]/g,'');
+  if(!fileData){showMsg('আগে ছবি তুলুন বা ফাইল দিন।');return}
+  if(name.length<2){showMsg('আপনার নাম লিখুন।');return}
+  if(!/^01[3-9][0-9]{8}$/.test(phone)){showMsg('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।');return}
+  var btn=$('send');btn.disabled=true;btn.textContent='পাঠানো হচ্ছে…';
+  var token='P-'+Math.floor(1000+Math.random()*9000);
+  var price=copies*(colour?prices.color:prices.bw);
+  var doc={fields:{
+    token:{stringValue:token},name:{stringValue:name},phone:{stringValue:phone},
+    colour:{booleanValue:colour},copies:{integerValue:String(copies)},
+    paper:{stringValue:'A4'},price:{integerValue:String(price)},
+    fileType:{stringValue:fileType},fileName:{stringValue:fileName.slice(0,120)},
+    fileData:{stringValue:fileData},status:{stringValue:'pending'},
+    createdAt:{timestampValue:new Date().toISOString()}
+  }};
+  fetch('https://firestore.googleapis.com/v1/projects/'+CFG.projectId+'/databases/(default)/documents/printJobs?key='+CFG.apiKey,
+    {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(doc)})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(function(){
+    $('form').style.display='none';$('done').style.display='block';
+    $('token').textContent=token;
+    $('doneInfo').textContent=copies+' কপি, '+(colour?'রঙিন':'সাদা-কালো')+', আনুমানিক ৳'+price;
+    window.scrollTo(0,0);
+  })
+  .catch(function(){
+    btn.disabled=false;btn.textContent='প্রিন্টের জন্য পাঠান ✅';
+    showMsg('দুঃখিত, পাঠানো গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন, অথবা কাউন্টারে 01930669446 নম্বরে কল করুন।');
+  });
+};
+</script>
+</body>
+</html>
