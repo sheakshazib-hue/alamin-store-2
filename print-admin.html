@@ -34,7 +34,8 @@ input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-rad
 #printArea .sheet:last-child{page-break-after:auto}
 #printArea .tile{display:inline-block;vertical-align:top;margin:1mm;border:0.2mm dashed #999;overflow:hidden}
 #printArea .tile img{width:100%;height:100%;object-fit:cover;display:block}
-#printArea .a4img{width:100%}
+#printArea .a4img{width:100%;max-height:272mm;object-fit:contain}
+#printArea .sheetfoot{font-size:9pt;color:#333;text-align:center;margin-top:2mm}
 #printArea .pair{display:inline-block;vertical-align:top;margin:1mm;white-space:nowrap}
 #printArea .pair .tile{margin:0}
 #printArea .pair .tile+.tile{margin-left:2mm;border-left:0.2mm dashed #c00}
@@ -123,9 +124,10 @@ var SIZES={a4:{label:'ডকুমেন্ট / পুরো পেজ (A4)'},p
 function sizeOf(j){if(j.size&&SIZES[j.size])return j.size;
  var m=/^\[(a4|passport|3r|4r|idcard)\]/.exec(j.fileName||'');return m?m[1]:'a4'}
 function sidesOf(j){return (sizeOf(j)==='idcard'&&(j.sides===2||/\[2side\]/.test(j.fileName||'')))?2:1}
+function sheetFoot(j){return '<div class="sheetfoot">টোকেন: '+esc(j.token||'')+'</div>'}
 function layoutHTML(src,j,backSrc){
  var sz=sizeOf(j),n=Math.max(1,j.copies||1);
- if(sz==='a4')return '<div class="sheet"><img class="a4img" src="'+src+'"></div>';
+ if(sz==='a4')return '<div class="sheet"><img class="a4img" src="'+src+'">'+sheetFoot(j)+'</div>';
  var d=SIZES[sz],html='',left=n;
  if(sz==='idcard'&&sidesOf(j)===2){
   // Front and back SIDE BY SIDE (পাশাপাশি) per card, pairs packed
@@ -136,11 +138,11 @@ function layoutHTML(src,j,backSrc){
     if(backSrc){html+='<span class="pair"><span class="tile" style="width:85.6mm;height:54mm"><img src="'+src+'"></span><span class="tile" style="width:85.6mm;height:54mm"><img src="'+backSrc+'"></span></span><br>'}
     else{html+='<span class="pair"><span class="tile" style="width:171.2mm;height:54mm"><img class="pairimg" style="width:171.2mm;height:54mm;object-fit:fill" src="'+src+'"></span></span><br>'}
    }
-   html+='</div>';left-=take}
+   html+=sheetFoot(j)+'</div>';left-=take}
   return html}
  while(left>0){var take=Math.min(d.per,left);html+='<div class="sheet">';
   for(var i=0;i<take;i++)html+='<span class="tile" style="width:'+d.w+'mm;height:'+d.h+'mm"><img src="'+src+'"></span>';
-  html+='</div>';left-=take}
+  html+=sheetFoot(j)+'</div>';left-=take}
  return html}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function render(snap){
@@ -267,7 +269,7 @@ $('edPrint').onclick=function(){
   var scale=ed.fill?Math.max(1240/src.width,1754/src.height):Math.min(1240/src.width,1754/src.height);
   var w=src.width*scale,h=src.height*scale;
   ctx.drawImage(src,(1240-w)/2,(1754-h)/2,w,h);
-  $('printArea').innerHTML='<img src="'+page.toDataURL('image/jpeg',0.92)+'">';
+  $('printArea').innerHTML='<div class="sheet"><img class="a4img" src="'+page.toDataURL('image/jpeg',0.92)+'">'+sheetFoot(ed.job)+'</div>';
   $('editor').style.display='none';
   setTimeout(function(){window.print()},200);
 };
