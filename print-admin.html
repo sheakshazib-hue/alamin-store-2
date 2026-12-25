@@ -18,6 +18,15 @@ button{padding:13px 16px;font-size:16px;font-weight:700;border-radius:12px;borde
 .big{display:block;width:100%;padding:18px;font-size:18px;background:#fff;color:#0a7a3d;border:2px solid #0a7a3d}
 input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-radius:10px}
 #msg{padding:12px;border-radius:12px;background:#fff3cd;display:none;margin:10px 0}
+
+#editor{display:none;position:fixed;inset:0;background:#111e;z-index:50;overflow:auto;padding:12px}
+#editor .box{background:#fff;border-radius:16px;padding:14px;max-width:640px;margin:0 auto}
+#edCanvas{width:100%;border-radius:10px;touch-action:none;background:#eee}
+.edrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.edrow button{flex:1;min-width:100px}
+.edrow button.on{background:#0a7a3d;color:#fff}
+#editor label{font-weight:700;display:block;margin-top:10px}
+#editor input[type=range]{width:100%}
 @media print{body>*{display:none}#printArea{display:block!important}}
 #printArea{display:none}#printArea img{width:100%}
 </style>
@@ -40,20 +49,40 @@ input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-rad
 <div id="jobs"><p>লোড হচ্ছে…</p></div>
 </div>
 </main>
+
+<div id="editor"><div class="box">
+<b style="font-size:19px">✏️ ছবি এডিট করুন</b>
+<canvas id="edCanvas"></canvas>
+<div class="edrow">
+<button id="edRotL">↩️ বামে ঘোরান</button><button id="edRotR">↪️ ডানে ঘোরান</button>
+<button id="edCropBtn">✂️ ক্রপ করুন</button>
+</div>
+<div class="edrow">
+<button id="edFit" class="on">A4-এ পুরো ছবি</button><button id="edFill">A4 ভরে ছবি</button>
+<button id="edBw">সাদা-কালো</button>
+</div>
+<label>উজ্জ্বলতা</label><input type="range" id="edBright" min="50" max="150" value="100">
+<label>কনট্রাস্ট</label><input type="range" id="edContrast" min="50" max="150" value="100">
+<div class="edrow">
+<button class="print" id="edPrint">🖨️ এডিট করে প্রিন্ট করুন</button>
+<button class="del" id="edClose">বন্ধ করুন</button>
+</div>
+<p style="color:#567;margin:6px 0 0">ক্রপ: "ক্রপ করুন" চেপে ছবির উপর আঙুল টেনে অংশ বেছে নিন।</p>
+</div></div>
 <div id="printArea"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 var CFG={apiKey:"AIzaSyAz9r3GUJVC68fFhDnbwsKn9tVRtEYLS34",authDomain:"alamin-store-2.firebaseapp.com",projectId:"alamin-store-2",storageBucket:"alamin-store-2.firebasestorage.app",messagingSenderId:"616389041593",appId:"1:616389041593:web:fe58e302cdcf79dc4eea68"};
-firebase.initializeApp(CFG);
-var auth=firebase.auth(),db=firebase.firestore(),unsub=null;
+var auth=null,db=null,unsub=null;
+try{firebase.initializeApp(CFG);auth=firebase.auth();db=firebase.firestore()}catch(e){}
 var $=function(id){return document.getElementById(id)};
 function msg(t){$('msg').textContent=t;$('msg').style.display='block'}
-$('loginBtn').onclick=function(){
+$('loginBtn').onclick=function(){if(!auth){msg('ইন্টারনেট সংযোগ দেখুন।');return}
   auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){msg('লগইন হয়নি: '+e.message)});
 };
-auth.onAuthStateChanged(function(u){
+if(auth)auth.onAuthStateChanged(function(u){
   if(!u){$('login').style.display='block';$('panel').style.display='none';if(unsub)unsub();return}
   if((u.email||'').toLowerCase()!=='sheakshazib@gmail.com'){
     msg('এই অ্যাকাউন্ট ('+u.email+') মালিকের নয়। মালিকের অ্যাকাউন্ট দিয়ে লগইন করুন।');
@@ -66,7 +95,7 @@ auth.onAuthStateChanged(function(u){
   unsub=db.collection('printJobs').where('status','==','pending').orderBy('createdAt','desc')
     .onSnapshot(render,function(e){msg('লাইন লোড হয়নি: '+e.message)});
 });
-$('savePrices').onclick=function(){
+$('savePrices').onclick=function(){if(!db)return;
   db.collection('settings').doc('printPrices').set({bw:+$('pBw').value||5,color:+$('pCol').value||10})
   .then(function(){msg('✅ দাম সেভ হয়েছে।')}).catch(function(e){msg('সেভ হয়নি: '+e.message)});
 };
@@ -85,11 +114,13 @@ function render(snap){
       +'<div class="meta"><b>'+esc(j.name)+'</b> • <a href="tel:'+esc(j.phone)+'">'+esc(j.phone)+'</a><br>'
       +j.copies+' কপি • '+(j.colour?'রঙিন':'সাদা-কালো')+' • A4 • আনুমানিক ৳'+j.price+'<br>'+when+'</div>'
       +preview
+      +(j.fileType==='image'?'<button class="doneb">✏️ ছবি এডিট করুন</button>':'')
       +'<button class="print">🖨️ প্রিন্ট করুন</button>'
       +'<button class="doneb">✅ প্রিন্ট হয়েছে</button>'
       +'<button class="del">🗑️ মুছে ফেলুন</button>';
-    var btns=div.querySelectorAll('button');
-    btns[0].onclick=function(){
+    var btns=div.querySelectorAll('button'),bi=0;
+    if(j.fileType==='image'){btns[bi++].onclick=function(){openEditor(j)}}
+    btns[bi++].onclick=function(){
       if(j.fileType==='image'){
         $('printArea').innerHTML='<img src="'+j.fileData+'">';
         setTimeout(function(){window.print()},150);
@@ -98,17 +129,83 @@ function render(snap){
         msg('PDF ডাউনলোড হয়েছে — খুলে প্রিন্ট করুন।');
       }
     };
-    btns[1].onclick=function(){
+    btns[bi++].onclick=function(){
       // Mark done and wipe the customer file data.
       doc.ref.update({status:'done',fileData:'',doneAt:firebase.firestore.FieldValue.serverTimestamp()})
       .catch(function(e){msg('হয়নি: '+e.message)});
     };
-    btns[2].onclick=function(){
+    btns[bi++].onclick=function(){
       if(confirm('এই অর্ডার আর ফাইল মুছে ফেলবেন?'))doc.ref.delete().catch(function(e){msg('হয়নি: '+e.message)});
     };
     box.appendChild(div);
   });
 }
+
+// ---- Photo editor (shopkeeper) ----
+var ed={img:null,rot:0,bw:false,fill:false,cropMode:false,crop:null,drag:null};
+function edDraw(){
+  var c=$('edCanvas'),ctx=c.getContext('2d'),img=ed.img;if(!img)return;
+  var swap=ed.rot%180!==0;
+  c.width=swap?img.height:img.width;c.height=swap?img.width:img.height;
+  ctx.save();ctx.translate(c.width/2,c.height/2);ctx.rotate(ed.rot*Math.PI/180);
+  ctx.filter='brightness('+$('edBright').value+'%) contrast('+$('edContrast').value+'%)'+(ed.bw?' grayscale(100%)':'');
+  ctx.drawImage(img,-img.width/2,-img.height/2);ctx.restore();
+  if(ed.crop){ctx.strokeStyle='#ff8a00';ctx.lineWidth=Math.max(3,c.width/150);
+    ctx.strokeRect(ed.crop.x,ed.crop.y,ed.crop.w,ed.crop.h)}
+}
+function openEditor(j){
+  var img=new Image();
+  img.onload=function(){ed.img=img;ed.rot=0;ed.bw=!!j.colour?false:true;ed.fill=false;ed.crop=null;ed.cropMode=false;
+    $('edBright').value=100;$('edContrast').value=100;
+    $('edBw').classList.toggle('on',ed.bw);
+    $('edFit').classList.add('on');$('edFill').classList.remove('on');
+    $('edCropBtn').classList.remove('on');
+    $('editor').style.display='block';edDraw()};
+  img.src=j.fileData;
+}
+$('edClose').onclick=function(){$('editor').style.display='none'};
+$('edRotL').onclick=function(){ed.rot=(ed.rot+270)%360;ed.crop=null;edDraw()};
+$('edRotR').onclick=function(){ed.rot=(ed.rot+90)%360;ed.crop=null;edDraw()};
+$('edBw').onclick=function(){ed.bw=!ed.bw;this.classList.toggle('on',ed.bw);edDraw()};
+$('edFit').onclick=function(){ed.fill=false;this.classList.add('on');$('edFill').classList.remove('on')};
+$('edFill').onclick=function(){ed.fill=true;this.classList.add('on');$('edFit').classList.remove('on')};
+$('edBright').oninput=edDraw;$('edContrast').oninput=edDraw;
+$('edCropBtn').onclick=function(){ed.cropMode=!ed.cropMode;this.classList.toggle('on',ed.cropMode);
+  if(!ed.cropMode&&ed.crop&&ed.crop.w>20&&ed.crop.h>20){
+    // Apply crop: bake current view region into a new image.
+    var c=$('edCanvas'),t=document.createElement('canvas');
+    t.width=ed.crop.w;t.height=ed.crop.h;
+    t.getContext('2d').drawImage(c,ed.crop.x,ed.crop.y,ed.crop.w,ed.crop.h,0,0,t.width,t.height);
+    var img=new Image();img.onload=function(){ed.img=img;ed.rot=0;ed.crop=null;edDraw()};
+    img.src=t.toDataURL('image/jpeg',0.92);
+  } else if(!ed.cropMode){ed.crop=null;edDraw()}
+};
+(function(){
+  var c=$('edCanvas');
+  function pos(e){var r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;
+    return{x:(t.clientX-r.left)*c.width/r.width,y:(t.clientY-r.top)*c.height/r.height}}
+  function start(e){if(!ed.cropMode)return;e.preventDefault();ed.drag=pos(e);ed.crop=null}
+  function move(e){if(!ed.cropMode||!ed.drag)return;e.preventDefault();var p=pos(e);
+    ed.crop={x:Math.min(ed.drag.x,p.x),y:Math.min(ed.drag.y,p.y),
+             w:Math.abs(p.x-ed.drag.x),h:Math.abs(p.y-ed.drag.y)};edDraw()}
+  function end(){ed.drag=null}
+  c.addEventListener('touchstart',start);c.addEventListener('touchmove',move);c.addEventListener('touchend',end);
+  c.addEventListener('mousedown',start);c.addEventListener('mousemove',move);c.addEventListener('mouseup',end);
+})();
+$('edPrint').onclick=function(){
+  // Render edited image onto an A4-ratio page (1240x1754), fit or fill.
+  var src=document.createElement('canvas');ed.crop=null;edDraw();
+  var view=$('edCanvas');src.width=view.width;src.height=view.height;
+  src.getContext('2d').drawImage(view,0,0);
+  var page=document.createElement('canvas');page.width=1240;page.height=1754;
+  var ctx=page.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,1240,1754);
+  var scale=ed.fill?Math.max(1240/src.width,1754/src.height):Math.min(1240/src.width,1754/src.height);
+  var w=src.width*scale,h=src.height*scale;
+  ctx.drawImage(src,(1240-w)/2,(1754-h)/2,w,h);
+  $('printArea').innerHTML='<img src="'+page.toDataURL('image/jpeg',0.92)+'">';
+  $('editor').style.display='none';
+  setTimeout(function(){window.print()},200);
+};
 </script>
 </body>
 </html>
