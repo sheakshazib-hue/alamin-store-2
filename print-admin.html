@@ -55,12 +55,12 @@ input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-rad
 <b>দাম (প্রতি পৃষ্ঠা)</b><br><br>
 সাদা-কালো ৳<input id="pBw" type="number" min="1" value="5">
 রঙিন ৳<input id="pCol" type="number" min="1" value="10"><br><br>
-<b>ছবির সাইজের দাম (ডেমো দাম, বদলানো যাবে)</b><br><br>
-পাসপোর্ট ৮টা শিট ৳<input id="pPassport" type="number" min="1" value="50">
-3R ৳<input id="p3r" type="number" min="1" value="30">
-4R ৳<input id="p4r" type="number" min="1" value="40">
-আইডি কার্ড এক সাইড ৳<input id="pIdcard" type="number" min="1" value="50">
-আইডি কার্ড দুই সাইড ৳<input id="pIdcard2" type="number" min="1" value="80">
+<b>ছবির দাম (বদলানো যাবে)</b><br><br>
+পাসপোর্ট ৪ কপি ৳<input id="pPassport4" type="number" min="1" value="30">
+পাসপোর্ট ৮ কপি ৳<input id="pPassport8" type="number" min="1" value="50"><br><br>
+আইডি কার্ড ফটোকপি সাদা-কালো ৳<input id="pIdcard" type="number" min="1" value="5">
+আইডি কার্ড রঙিন ৳<input id="pIdcardColor" type="number" min="1" value="10"><br><br>
+3R / 4R / অন্য পরিমাণ: দাম আলোচনা সাপেক্ষে
 <button class="doneb" id="savePrices">দাম সেভ করুন</button>
 </div>
 <div id="jobs"><p>লোড হচ্ছে…</p></div>
@@ -107,7 +107,7 @@ if(auth)auth.onAuthStateChanged(function(u){
   }
   $('login').style.display='none';$('panel').style.display='block';
   db.collection('settings').doc('printPrices').get().then(function(d){
-    if(d.exists){var v=d.data();$('pBw').value=v.bw||5;$('pCol').value=v.color||10;$('pPassport').value=v.passport||50;$('p3r').value=v['3r']||30;$('p4r').value=v['4r']||40;$('pIdcard').value=v.idcard||50;$('pIdcard2').value=v.idcard2||80}
+    if(d.exists){var v=d.data();$('pBw').value=v.bw||5;$('pCol').value=v.color||10;$('pPassport4').value=v.passport4||30;$('pPassport8').value=v.passport8||v.passport||50;$('pIdcard').value=v.idcard||5;$('pIdcardColor').value=v.idcardColor||10}
   }).catch(function(){});
   // No where+orderBy combo (that needs a composite index): single-field
   // orderBy only, filter pending client-side in render().
@@ -115,7 +115,7 @@ if(auth)auth.onAuthStateChanged(function(u){
     .onSnapshot(render,function(e){msg('লাইন লোড হয়নি: '+e.message)});
 });
 $('savePrices').onclick=function(){if(!db)return;
-  db.collection('settings').doc('printPrices').set({bw:+$('pBw').value||5,color:+$('pCol').value||10,passport:+$('pPassport').value||50,'3r':+$('p3r').value||30,'4r':+$('p4r').value||40,idcard:+$('pIdcard').value||50,idcard2:+$('pIdcard2').value||80},{merge:true})
+  db.collection('settings').doc('printPrices').set({bw:+$('pBw').value||5,color:+$('pCol').value||10,passport4:+$('pPassport4').value||30,passport8:+$('pPassport8').value||50,idcard:+$('pIdcard').value||5,idcardColor:+$('pIdcardColor').value||10},{merge:true})
   .then(function(){msg('✅ দাম সেভ হয়েছে।')}).catch(function(e){msg('সেভ হয়নি: '+e.message)});
 };
 var SIZES={a4:{label:'ডকুমেন্ট / পুরো পেজ (A4)'},passport:{label:'পাসপোর্ট সাইজ ছবি',w:35,h:45,per:8},
@@ -161,7 +161,7 @@ function render(snap){
       :'<p>📄 PDF: '+esc(j.fileName)+'</p>';
     div.innerHTML='<div class="token">'+esc(j.token)+'</div>'
       +'<div class="meta"><b>'+esc(j.name)+'</b> • <a href="tel:'+esc(j.phone)+'">'+esc(j.phone)+'</a><br>'
-      +'<b style="font-size:19px;color:#0a7a3d">'+SIZES[sizeOf(j)].label+(sizeOf(j)==='idcard'?(two?' — দুই সাইড (সামনে+পেছনে, পাশাপাশি প্রিন্ট)':' — এক সাইড'):'')+'</b> • '+j.copies+(sizeOf(j)==='a4'?' কপি':(sizeOf(j)==='idcard'?'টা কার্ড':'টা ছবি'))+' • '+(j.colour?'রঙিন':'সাদা-কালো')+' • আনুমানিক ৳'+j.price+'<br>'+when+'</div>'
+      +'<b style="font-size:19px;color:#0a7a3d">'+SIZES[sizeOf(j)].label+(sizeOf(j)==='idcard'?(two?' — দুই সাইড (সামনে+পেছনে, পাশাপাশি প্রিন্ট)':' — এক সাইড'):'')+'</b> • '+j.copies+(sizeOf(j)==='a4'?' কপি':(sizeOf(j)==='idcard'?'টা কার্ড':'টা ছবি'))+' • '+(j.colour?'রঙিন':'সাদা-কালো')+' • '+(j.price?'আনুমানিক ৳'+j.price:'দাম আলোচনা সাপেক্ষে')+'<br>'+when+'</div>'
       +preview
       +(j.fileType==='image'?'<button class="doneb">✏️ '+(two&&j.backFileData?'সামনের ছবি এডিট':'ছবি এডিট করুন')+'</button>':'')
       +(two&&j.backFileData?'<button class="doneb">✏️ পেছনের ছবি এডিট</button>':'')

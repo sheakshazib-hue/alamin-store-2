@@ -75,6 +75,10 @@ footer{text-align:center;color:#567;padding:18px;font-size:14px}
 </div>
 <label>কেমন প্রিন্ট?</label>
 <div class="seg"><button id="bw" class="on">সাদা-কালো</button><button id="col">রঙিন</button></div>
+<div id="passportOpts" style="display:none">
+<label>পাসপোর্ট সাইজ ছবি কয় কপি?</label>
+<div class="seg"><button id="pp4">৪ কপি — ৳৩০</button><button id="pp8" class="on">৮ কপি — ৳৫০</button></div>
+</div>
 <label id="copyLabel">কয় কপি? (A4 কাগজ)</label>
 <div class="copies"><button id="minus">−</button><b id="ncopy">1</b><button id="plus">+</button></div>
 <label>আপনার নাম</label>
@@ -99,20 +103,23 @@ footer{text-align:center;color:#567;padding:18px;font-size:14px}
 
 <script>
 var CFG={apiKey:"AIzaSyAz9r3GUJVC68fFhDnbwsKn9tVRtEYLS34",authDomain:"alamin-store-2.firebaseapp.com",projectId:"alamin-store-2"};
-var prices={bw:5,color:10,passport:50,'3r':30,'4r':40,idcard:50,idcard2:80}, copies=1, colour=false, size='a4', sides=1, backData=null, backName='',
+var prices={bw:5,color:10,passport4:30,passport8:50,idcard:5,idcardColor:10}, copies=1, colour=false, size='a4', sides=1, backData=null, backName='',
 SIZES={a4:'ডকুমেন্ট / পুরো পেজ',passport:'পাসপোর্ট সাইজ ছবি','3r':'3R ছবি','4r':'4R ছবি',idcard:'আইডি কার্ড সাইজ'}, fileData=null, fileType=null, fileName='';
 var $=function(id){return document.getElementById(id)};
 function showMsg(t,ok){var m=$('msg');m.textContent=t;m.className=ok?'ok':'err';m.style.display='block';m.scrollIntoView({behavior:'smooth'})}
 function calcPrice(){if(size==='a4')return copies*(colour?prices.color:prices.bw);
- if(size==='passport')return Math.ceil(copies/8)*prices.passport;
- if(size==='idcard')return copies*(sides===2?prices.idcard2:prices.idcard);
- return copies*prices[size]}
-function updPrice(){$('ncopy').textContent=copies;var note;
+ if(size==='passport'){if(copies===4)return prices.passport4;if(copies===8)return prices.passport8;return null}
+ if(size==='idcard')return copies*(colour?prices.idcardColor:prices.idcard);
+ return null}
+function updPrice(){$('ncopy').textContent=copies;var note,total=calcPrice();
+ $('pp4').classList.toggle('on',copies===4);$('pp8').classList.toggle('on',copies===8);
+ $('pp4').textContent='৪ কপি — ৳'+prices.passport4;$('pp8').textContent='৮ কপি — ৳'+prices.passport8;
+ if(total===null){$('price').textContent='দাম আলোচনা সাপেক্ষে — কাউন্টারে কথা বলে ঠিক হবে।';return}
  if(size==='a4')note=copies+' কপি × ৳'+(colour?prices.color:prices.bw);
- else if(size==='passport')note=copies+'টা ছবি, '+Math.ceil(copies/8)+' শিট × ৳'+prices.passport;
- else if(size==='idcard')note=copies+'টা কার্ড × ৳'+(sides===2?prices.idcard2:prices.idcard)+(sides===2?' (দুই সাইড)':' (এক সাইড)');
- else note=copies+'টা × ৳'+prices[size];
- $('price').textContent='আনুমানিক দাম: ৳'+calcPrice()+' ('+note+')'}
+ else if(size==='passport')note=copies+' কপি পাসপোর্ট সাইজ ছবি';
+ else if(size==='idcard')note=copies+'টা কার্ড × ৳'+(colour?prices.idcardColor:prices.idcard)+' ('+(colour?'রঙিন':'সাদা-কালো')+(sides===2?', দুই সাইড':'')+')';
+ else note='';
+ $('price').textContent='আনুমানিক দাম: ৳'+total+' ('+note+')'}
 document.querySelectorAll('#sizes button').forEach(function(b){b.onclick=function(){
  size=b.dataset.size;
  document.querySelectorAll('#sizes button').forEach(function(x){x.classList.toggle('on',x===b)});
@@ -120,11 +127,14 @@ document.querySelectorAll('#sizes button').forEach(function(b){b.onclick=functio
  if(size!=='passport'&&copies===8&&b.dataset.size!=='a4')copies=1;
  $('copyLabel').textContent=size==='passport'?'কয়টা ছবি? (৮টা এক শিটে)':(size==='a4'?'কয় কপি? (A4 কাগজ)':(size==='idcard'?'কয়টা কার্ড?':'কয়টা ছবি?'));
  $('idSides').style.display=size==='idcard'?'block':'none';
+ $('passportOpts').style.display=size==='passport'?'block':'none';
  $('frontLabel').style.display=(size==='idcard'&&sides===2)?'block':'none';
  updPrice()}});
 function setSides(n){sides=n;$('side1').classList.toggle('on',n===1);$('side2').classList.toggle('on',n===2);
  $('backSlot').style.display=n===2?'block':'none';
  $('frontLabel').style.display=n===2?'block':'none';updPrice()}
+$('pp4').onclick=function(){copies=4;updPrice()};
+$('pp8').onclick=function(){copies=8;updPrice()};
 $('side1').onclick=function(){setSides(1)};
 $('side2').onclick=function(){setSides(2)};
 $('camBackBtn').onclick=function(){$('camBack').click()};
@@ -176,7 +186,7 @@ $('gal').onchange=function(){handleFile(this.files[0])};
 // Load shop prices (public settings doc); defaults stay if it doesn't exist yet.
 fetch('https://firestore.googleapis.com/v1/projects/'+CFG.projectId+'/databases/(default)/documents/settings/printPrices?key='+CFG.apiKey)
 .then(function(r){return r.json()}).then(function(d){
-  if(d.fields){if(d.fields.bw)prices.bw=+d.fields.bw.integerValue;if(d.fields.color)prices.color=+d.fields.color.integerValue;['passport','3r','4r','idcard','idcard2'].forEach(function(k){if(d.fields[k])prices[k]=+d.fields[k].integerValue});updPrice()}
+  if(d.fields){if(d.fields.bw)prices.bw=+d.fields.bw.integerValue;if(d.fields.color)prices.color=+d.fields.color.integerValue;['passport4','passport8','idcard','idcardColor'].forEach(function(k){if(d.fields[k])prices[k]=+d.fields[k].integerValue});updPrice()}
 }).catch(function(){});
 
 function shrinkData(data,maxLen,maxDim){return new Promise(function(res){
@@ -206,7 +216,7 @@ $('send').onclick=function(){
   if(!/^01[3-9][0-9]{8}$/.test(phone)){showMsg('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।');return}
   var btn=$('send');btn.disabled=true;btn.textContent='পাঠানো হচ্ছে…';
   var token='P-'+Math.floor(1000+Math.random()*9000);
-  var price=calcPrice();
+  var price=calcPrice()||0;
   var doc={fields:{
     token:{stringValue:token},name:{stringValue:name},phone:{stringValue:phone},
     colour:{booleanValue:colour},copies:{integerValue:String(copies)},
@@ -239,7 +249,7 @@ $('send').onclick=function(){
   .then(function(){
     $('form').style.display='none';$('done').style.display='block';
     $('token').textContent=token;
-    $('doneInfo').textContent=SIZES[size]+(size==='idcard'?(sides===2?' (দুই সাইড: সামনে+পেছনে)':' (এক সাইড)'):'')+', '+copies+(size==='a4'?' কপি':(size==='idcard'?'টা কার্ড':'টা ছবি'))+', '+(colour?'রঙিন':'সাদা-কালো')+', আনুমানিক ৳'+price;
+    $('doneInfo').textContent=SIZES[size]+(size==='idcard'?(sides===2?' (দুই সাইড: সামনে+পেছনে)':' (এক সাইড)'):'')+', '+copies+(size==='a4'?' কপি':(size==='idcard'?'টা কার্ড':'টা ছবি'))+', '+(colour?'রঙিন':'সাদা-কালো')+', '+(price?'আনুমানিক ৳'+price:'দাম আলোচনা সাপেক্ষে');
     window.scrollTo(0,0);
   })
   .catch(function(){
