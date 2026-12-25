@@ -17,6 +17,7 @@ h1{font-size:22px;margin:6px 0 4px}p.sub{margin:0 0 14px;color:#456}
 .card{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 1px 6px #0001}
 img#prev{width:100%;border-radius:10px;display:none}
 label{display:block;font-weight:700;margin:14px 0 6px}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sizes button{padding:14px 8px;font-size:16px;border-radius:12px;border:2px solid #cbd5cb;background:#fff;cursor:pointer;line-height:1.35}.sizes button small{display:block;color:#567;font-size:13px}.sizes button.on{border-color:#0a7a3d;background:#e7f6ec;font-weight:700}
 .seg{display:flex;gap:10px}.seg button{flex:1;padding:14px;font-size:17px;border-radius:12px;border:2px solid #cbd5cb;background:#fff;cursor:pointer}
 .seg button.on{border-color:#0a7a3d;background:#e7f6ec;font-weight:700}
 input[type=text],input[type=tel]{width:100%;padding:14px;font-size:17px;border:2px solid #cbd5cb;border-radius:12px}
@@ -48,9 +49,17 @@ footer{text-align:center;color:#567;padding:18px;font-size:14px}
 <div class="card" id="opts" style="display:none">
 <img id="prev" alt="আপনার ফাইল">
 <p id="fname" style="margin:8px 0 0;color:#456"></p>
+<label>কিসের ছবি? (সবই A4 কাগজে সাইজ অনুযায়ী সাজিয়ে আসবে)</label>
+<div class="sizes" id="sizes">
+<button data-size="a4" class="on">📄 ডকুমেন্ট / পুরো পেজ<small>A4 পুরো পেজ</small></button>
+<button data-size="passport">🪪 পাসপোর্ট সাইজ ছবি<small>35×45mm • ৮টা এক শিটে</small></button>
+<button data-size="3r">🖼️ 3R ছবি<small>3.5×5 ইঞ্চি</small></button>
+<button data-size="4r">🖼️ 4R ছবি<small>4×6 ইঞ্চি</small></button>
+<button data-size="idcard">💳 আইডি কার্ড সাইজ<small>85.6×54mm</small></button>
+</div>
 <label>কেমন প্রিন্ট?</label>
 <div class="seg"><button id="bw" class="on">সাদা-কালো</button><button id="col">রঙিন</button></div>
-<label>কয় কপি? (A4 কাগজ)</label>
+<label id="copyLabel">কয় কপি? (A4 কাগজ)</label>
 <div class="copies"><button id="minus">−</button><b id="ncopy">1</b><button id="plus">+</button></div>
 <label>আপনার নাম</label>
 <input type="text" id="name" autocomplete="name" placeholder="নাম লিখুন">
@@ -74,10 +83,24 @@ footer{text-align:center;color:#567;padding:18px;font-size:14px}
 
 <script>
 var CFG={apiKey:"AIzaSyAz9r3GUJVC68fFhDnbwsKn9tVRtEYLS34",authDomain:"alamin-store-2.firebaseapp.com",projectId:"alamin-store-2"};
-var prices={bw:5,color:10}, copies=1, colour=false, fileData=null, fileType=null, fileName='';
+var prices={bw:5,color:10,passport:50,'3r':30,'4r':40,idcard:50}, copies=1, colour=false, size='a4',
+SIZES={a4:'ডকুমেন্ট / পুরো পেজ',passport:'পাসপোর্ট সাইজ ছবি','3r':'3R ছবি','4r':'4R ছবি',idcard:'আইডি কার্ড সাইজ'}, fileData=null, fileType=null, fileName='';
 var $=function(id){return document.getElementById(id)};
 function showMsg(t,ok){var m=$('msg');m.textContent=t;m.className=ok?'ok':'err';m.style.display='block';m.scrollIntoView({behavior:'smooth'})}
-function updPrice(){$('ncopy').textContent=copies;$('price').textContent='আনুমানিক দাম: ৳'+(copies*(colour?prices.color:prices.bw))+' ('+copies+' কপি × ৳'+(colour?prices.color:prices.bw)+')'}
+function calcPrice(){if(size==='a4')return copies*(colour?prices.color:prices.bw);
+ if(size==='passport')return Math.ceil(copies/8)*prices.passport;return copies*prices[size]}
+function updPrice(){$('ncopy').textContent=copies;var note;
+ if(size==='a4')note=copies+' কপি × ৳'+(colour?prices.color:prices.bw);
+ else if(size==='passport')note=copies+'টা ছবি, '+Math.ceil(copies/8)+' শিট × ৳'+prices.passport;
+ else note=copies+'টা × ৳'+prices[size];
+ $('price').textContent='আনুমানিক দাম: ৳'+calcPrice()+' ('+note+')'}
+document.querySelectorAll('#sizes button').forEach(function(b){b.onclick=function(){
+ size=b.dataset.size;
+ document.querySelectorAll('#sizes button').forEach(function(x){x.classList.toggle('on',x===b)});
+ if(size==='passport'&&copies===1)copies=8;
+ if(size!=='passport'&&copies===8&&b.dataset.size!=='a4')copies=1;
+ $('copyLabel').textContent=size==='passport'?'কয়টা ছবি? (৮টা এক শিটে)':(size==='a4'?'কয় কপি? (A4 কাগজ)':'কয়টা ছবি?');
+ updPrice()}});
 $('camBtn').onclick=function(){$('cam').click()};
 $('galBtn').onclick=function(){$('gal').click()};
 $('bw').onclick=function(){colour=false;$('bw').classList.add('on');$('col').classList.remove('on');updPrice()};
@@ -119,7 +142,7 @@ $('gal').onchange=function(){handleFile(this.files[0])};
 // Load shop prices (public settings doc); defaults stay if it doesn't exist yet.
 fetch('https://firestore.googleapis.com/v1/projects/'+CFG.projectId+'/databases/(default)/documents/settings/printPrices?key='+CFG.apiKey)
 .then(function(r){return r.json()}).then(function(d){
-  if(d.fields){if(d.fields.bw)prices.bw=+d.fields.bw.integerValue;if(d.fields.color)prices.color=+d.fields.color.integerValue;updPrice()}
+  if(d.fields){if(d.fields.bw)prices.bw=+d.fields.bw.integerValue;if(d.fields.color)prices.color=+d.fields.color.integerValue;['passport','3r','4r','idcard'].forEach(function(k){if(d.fields[k])prices[k]=+d.fields[k].integerValue});updPrice()}
 }).catch(function(){});
 
 $('send').onclick=function(){
@@ -129,22 +152,29 @@ $('send').onclick=function(){
   if(!/^01[3-9][0-9]{8}$/.test(phone)){showMsg('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।');return}
   var btn=$('send');btn.disabled=true;btn.textContent='পাঠানো হচ্ছে…';
   var token='P-'+Math.floor(1000+Math.random()*9000);
-  var price=copies*(colour?prices.color:prices.bw);
+  var price=calcPrice();
   var doc={fields:{
     token:{stringValue:token},name:{stringValue:name},phone:{stringValue:phone},
     colour:{booleanValue:colour},copies:{integerValue:String(copies)},
-    paper:{stringValue:'A4'},price:{integerValue:String(price)},
+    paper:{stringValue:'A4'},size:{stringValue:size},price:{integerValue:String(price)},
     fileType:{stringValue:fileType},fileName:{stringValue:fileName.slice(0,120)},
     fileData:{stringValue:fileData},status:{stringValue:'pending'},
     createdAt:{timestampValue:new Date().toISOString()}
   }};
-  fetch('https://firestore.googleapis.com/v1/projects/'+CFG.projectId+'/databases/(default)/documents/printJobs?key='+CFG.apiKey,
-    {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(doc)})
-  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+  var url='https://firestore.googleapis.com/v1/projects/'+CFG.projectId+'/databases/(default)/documents/printJobs?key='+CFG.apiKey;
+  function post(d){return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})}
+  post(doc).then(function(r){
+    if(r.ok)return r.json();
+    // Backward-compatible fallback until updated Firestore rules are published:
+    // resend without the new size field, encoding size in fileName for the shop queue.
+    var d2=JSON.parse(JSON.stringify(doc));delete d2.fields.size;
+    d2.fields.fileName.stringValue=('['+size+'] '+fileName).slice(0,120);
+    return post(d2).then(function(r2){if(!r2.ok)throw new Error(r2.status);return r2.json()});
+  })
   .then(function(){
     $('form').style.display='none';$('done').style.display='block';
     $('token').textContent=token;
-    $('doneInfo').textContent=copies+' কপি, '+(colour?'রঙিন':'সাদা-কালো')+', আনুমানিক ৳'+price;
+    $('doneInfo').textContent=SIZES[size]+', '+copies+(size==='a4'?' কপি':'টা ছবি')+', '+(colour?'রঙিন':'সাদা-কালো')+', আনুমানিক ৳'+price;
     window.scrollTo(0,0);
   })
   .catch(function(){
