@@ -45,9 +45,9 @@ input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-rad
 #printArea .tile img{width:100%;height:100%;object-fit:cover;display:block}
 #printArea .a4img{width:100%;max-height:272mm;object-fit:contain}
 #printArea .sheetfoot{font-size:9pt;color:#333;text-align:center;margin-top:2mm}
-#printArea .pair{display:inline-block;vertical-align:top;margin:1mm;white-space:nowrap}
+#printArea .pair{display:inline-block;vertical-align:top;margin:0 0 10mm;white-space:nowrap}
 #printArea .pair .tile{margin:0}
-#printArea .pair .tile+.tile{margin-left:2mm;border-left:0.2mm dashed #c00}
+#printArea .pair .tile+.tile{margin-left:10mm;border-left:0.2mm dashed #c00}
 #printArea .pairimg{width:85.6mm;height:108mm;object-fit:fill;display:block}
 </style>
 </head>
@@ -141,18 +141,21 @@ function layoutHTML(src,j,backSrc){
  if(sz==='a4')return '<div class="sheet"><img class="a4img" src="'+src+'">'+sheetFoot(j)+'</div>';
  var d=SIZES[sz],html='',left=n;
  if(sz==='idcard'&&sidesOf(j)===2){
-  // Front and back SIDE BY SIDE (পাশাপাশি) per card, pairs packed
-  // down the A4 sheet: 1 pair per row, 5 rows = 5 cards per sheet.
-  var perSheet=5;
+  // Front and back SIDE BY SIDE (পাশাপাশি) per card with a minimum
+  // 10mm gap between front/back and between rows (Sajiv 2026-12-26:
+  // "দুইটার মাঝখানে মিনিমাম ১০ এম এম গ্যাপ"). Pair width
+  // 85.6+10+85.6=181.2mm fits A4; 4 rows x (54+10) = 256mm + footer
+  // fits the 287mm printable height, so 4 cards per sheet.
+  var perSheet=4;
   while(left>0){var take=Math.min(perSheet,left);html+='<div class="sheet">';
    for(var i=0;i<take;i++){
     if(backSrc){html+='<span class="pair"><span class="tile" style="width:85.6mm;height:54mm"><img src="'+src+'"></span><span class="tile" style="width:85.6mm;height:54mm"><img src="'+backSrc+'"></span></span><br>'}
-    else{html+='<span class="pair"><span class="tile" style="width:171.2mm;height:54mm"><img class="pairimg" style="width:171.2mm;height:54mm;object-fit:fill" src="'+src+'"></span></span><br>'}
+    else{html+='<span class="pair"><span class="tile" style="width:85.6mm;height:54mm"><img style="width:171.2mm;height:54mm;max-width:none" src="'+src+'"></span><span class="tile" style="width:85.6mm;height:54mm"><img style="width:171.2mm;height:54mm;max-width:none;margin-left:-85.6mm" src="'+src+'"></span></span><br>'}
    }
    html+=sheetFoot(j)+'</div>';left-=take}
   return html}
  while(left>0){var take=Math.min(d.per,left);html+='<div class="sheet">';
-  for(var i=0;i<take;i++)html+='<span class="tile" style="width:'+d.w+'mm;height:'+d.h+'mm"><img src="'+src+'"></span>';
+  for(var i=0;i<take;i++)html+='<span class="tile" style="width:'+d.w+'mm;height:'+d.h+'mm'+(sz==='idcard'?';margin:0 5mm 10mm':'')+'"><img src="'+src+'"></span>';
   html+=sheetFoot(j)+'</div>';left-=take}
  return html}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
