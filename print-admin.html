@@ -103,7 +103,9 @@ if(auth)auth.onAuthStateChanged(function(u){
   db.collection('settings').doc('printPrices').get().then(function(d){
     if(d.exists){var v=d.data();$('pBw').value=v.bw||5;$('pCol').value=v.color||10;$('pPassport').value=v.passport||50;$('p3r').value=v['3r']||30;$('p4r').value=v['4r']||40;$('pIdcard').value=v.idcard||50}
   }).catch(function(){});
-  unsub=db.collection('printJobs').where('status','==','pending').orderBy('createdAt','desc')
+  // No where+orderBy combo (that needs a composite index): single-field
+  // orderBy only, filter pending client-side in render().
+  unsub=db.collection('printJobs').orderBy('createdAt','desc')
     .onSnapshot(render,function(e){msg('লাইন লোড হয়নি: '+e.message)});
 });
 $('savePrices').onclick=function(){if(!db)return;
@@ -125,10 +127,11 @@ function layoutHTML(src,j){
  return html}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function render(snap){
-  var box=$('jobs');
-  if(snap.empty){box.innerHTML='<div class="card">এখন কোনো প্রিন্টের অর্ডার নেই। ✅</div>';return}
+  var box=$('jobs'),pending=[];
+  snap.forEach(function(doc){if(doc.data().status==='pending')pending.push(doc)});
+  if(!pending.length){box.innerHTML='<div class="card">এখন কোনো প্রিন্টের অর্ডার নেই। ✅</div>';return}
   box.innerHTML='';
-  snap.forEach(function(doc){
+  pending.forEach(function(doc){
     var j=doc.data(),div=document.createElement('div');div.className='card';
     var when=j.createdAt&&j.createdAt.toDate?j.createdAt.toDate().toLocaleString('bn-BD'):'';
     var preview=j.fileType==='image'
