@@ -5866,6 +5866,27 @@
       btn.textContent = "+ " + presets[i] + (p && p.price ? " • " + money(p.price) : "");
     });
   }
+  /* Product images: the embedded PRODUCT_IMGS set (realistic WebP, 2026-12-24)
+     is authoritative. Firestore docs seeded 2026-12-13 still carry old cartoon
+     data-URL images; using them made cards flash the new image then revert.
+     An admin-set image sticks only when saved with imgCustom:true. */
+  var embeddedImgByName = null;
+  function embeddedImgFor(p){
+    if(!embeddedImgByName){
+      embeddedImgByName = {};
+      var i = 0;
+      embeddedCatalog.forEach(function(g){
+        g.items.forEach(function(it){ i++; embeddedImgByName[it[0]] = PRODUCT_IMGS[i - 1] || ""; });
+      });
+    }
+    if(p && p.name && embeddedImgByName[p.name]) return embeddedImgByName[p.name];
+    if(p && p.sort >= 1 && p.sort <= PRODUCT_IMGS.length) return PRODUCT_IMGS[p.sort - 1];
+    return "";
+  }
+  function resolvedProductImg(p){
+    if(p && p.imgCustom && p.img) return p.img;
+    return embeddedImgFor(p) || (p && p.img) || "";
+  }
   function applyProductDocs(docs){
     productDocs = docs.slice().sort(function(a,b){
       return (a.sort || 0) - (b.sort || 0) || String(a.name).localeCompare(String(b.name));
@@ -5895,7 +5916,7 @@
       groupByCat[cat].items.push([p.name, p.price || null, p.unit || ""]);
       productByName[p.name] = {
         id:p.id, name:p.name, price:p.price || null, unit:p.unit || "",
-        img:p.img || (metaByCat[cat] && metaByCat[cat].img) || "",
+        img:resolvedProductImg(p) || (metaByCat[cat] && metaByCat[cat].img) || "",
         alt:p.name + "-এর ছবি", cat:cat, confirmed:!!p.confirmed
       };
     });
@@ -6026,7 +6047,7 @@
         var id = "p" + ("00" + idx).slice(-3);
         batch.set(fbDb.collection("products").doc(id), {
           name:it[0], price:it[1], unit:it[2], cat:g.cat,
-          img:PRODUCT_IMGS[idx - 1] || g.img, sort:idx, active:true,
+          img:PRODUCT_IMGS[idx - 1] || g.img, imgCustom:false, sort:idx, active:true,
           confirmed:(it[0] === "সরিষার তেল ৫ লিটার" || it[0] === "মসুর ডাল"),
           updatedAt:new Date().toISOString()
         });
@@ -6416,7 +6437,7 @@
     rows.forEach(function(p){
       var row = document.createElement("div"); row.className = "admin-product";
       var img = document.createElement("img");
-      img.src = p.img || ""; img.alt = p.name || ""; img.loading = "lazy"; img.decoding = "async";
+      img.src = resolvedProductImg(p); img.alt = p.name || ""; img.loading = "lazy"; img.decoding = "async";
       var fields = document.createElement("div"); fields.className = "admin-fields";
       function field(label, value, type, cls){
         var lab = document.createElement("label");
@@ -6433,7 +6454,7 @@
       var unitIn = field("একক", p.unit);
       var catIn = field("ক্যাটাগরি", p.cat);
       catIn.setAttribute("list", "admin-cat-list");
-      var imgIn = field("ছবির লিংক / ছবির তথ্য", p.img, "text", "wide");
+      var imgIn = field("ছবির লিংক / ছবির তথ্য", resolvedProductImg(p), "text", "wide");
       var actions = document.createElement("div");
       actions.className = "admin-row-actions wide";
       var checkLab = document.createElement("label");
@@ -6460,9 +6481,11 @@
           toast("দামটা ঠিকমতো লিখুন"); priceIn.focus(); return;
         }
         saveBtn.disabled = true; saveBtn.textContent = "সংরক্ষণ হচ্ছে…";
+        var imgVal = imgIn.value.trim();
         fbDb.collection("products").doc(p.id).set({
           name:name, price:price, unit:unitIn.value.trim(),
-          cat:catIn.value.trim() || "অন্যান্য", img:imgIn.value.trim(),
+          cat:catIn.value.trim() || "অন্যান্য", img:imgVal,
+          imgCustom:!!imgVal && imgVal !== embeddedImgFor(p),
           confirmed:check.checked, active:true,
           updatedAt:new Date().toISOString()
         }, {merge:true}).then(function(){
@@ -6946,7 +6969,7 @@
           name:name, price:price,
           unit:document.getElementById("admin-new-unit").value.trim(),
           cat:document.getElementById("admin-new-cat").value.trim() || "অন্যান্য",
-          img:img, sort:maxSort + 1, active:true,
+          img:img, imgCustom:!!img, sort:maxSort + 1, active:true,
           confirmed:document.getElementById("admin-new-confirmed").checked,
           updatedAt:new Date().toISOString()
         });
