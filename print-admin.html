@@ -19,9 +19,18 @@ button{padding:13px 16px;font-size:16px;font-weight:700;border-radius:12px;borde
 input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-radius:10px}
 #msg{padding:12px;border-radius:12px;background:#fff3cd;display:none;margin:10px 0}
 
-#editor{display:none;position:fixed;inset:0;background:#111e;z-index:50;overflow:auto;padding:12px}
-#editor .box{background:#fff;border-radius:16px;padding:14px;max-width:640px;margin:0 auto}
-#edCanvas{width:100%;border-radius:10px;touch-action:none;background:#eee}
+#editor{display:none;position:fixed;inset:0;background:#111e;z-index:50;overflow:auto;padding:8px}
+#editor .box{background:#fff;border-radius:16px;padding:12px;max-width:640px;margin:0 auto;display:flex;flex-direction:column;max-height:calc(100dvh - 16px)}
+.edhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.edhead button{margin:0;padding:10px 14px}
+.edtools{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.edfoot{position:sticky;bottom:0;background:#fff;padding-top:6px;border-top:2px solid #e3ece3}
+/* Cap preview height so tools stay visible on a phone even for tall
+   screenshot photos; without this the canvas pushed every tool below
+   the fold. touch-action pan-y lets the modal scroll over the photo;
+   only crop mode locks touch (class toggled in JS). */
+#edCanvas{max-width:100%;max-height:36dvh;width:auto;height:auto;display:block;margin:8px auto;border-radius:10px;touch-action:pan-y;background:#eee}
+#edCanvas.cropping{touch-action:none;outline:3px dashed #ff8a00}
 .edrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .edrow button{flex:1;min-width:100px}
 .edrow button.on{background:#0a7a3d;color:#fff}
@@ -68,8 +77,9 @@ input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-rad
 </main>
 
 <div id="editor"><div class="box">
-<b style="font-size:19px">✏️ ছবি এডিট করুন</b>
+<div class="edhead"><b style="font-size:19px">✏️ ছবি এডিট করুন</b><button class="del" id="edCloseTop">✕ বন্ধ</button></div>
 <canvas id="edCanvas"></canvas>
+<div class="edtools">
 <div class="edrow">
 <button id="edRotL">↩️ বামে ঘোরান</button><button id="edRotR">↪️ ডানে ঘোরান</button>
 <button id="edCropBtn">✂️ ক্রপ করুন</button>
@@ -80,11 +90,12 @@ input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-rad
 </div>
 <label>উজ্জ্বলতা</label><input type="range" id="edBright" min="50" max="150" value="100">
 <label>কনট্রাস্ট</label><input type="range" id="edContrast" min="50" max="150" value="100">
-<div class="edrow">
+<p style="color:#567;margin:6px 0 0">ক্রপ: "ক্রপ করুন" চেপে ছবির উপর আঙুল টেনে অংশ বেছে নিন, তারপর আবার "ক্রপ করুন" চাপলে কেটে যাবে।</p>
+</div>
+<div class="edrow edfoot">
 <button class="print" id="edPrint">🖨️ এডিট করে প্রিন্ট করুন</button>
 <button class="del" id="edClose">বন্ধ করুন</button>
 </div>
-<p style="color:#567;margin:6px 0 0">ক্রপ: "ক্রপ করুন" চেপে ছবির উপর আঙুল টেনে অংশ বেছে নিন।</p>
 </div></div>
 <div id="printArea"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -213,18 +224,19 @@ function openEditor(j,which){
     $('edBright').value=100;$('edContrast').value=100;
     $('edBw').classList.toggle('on',ed.bw);
     $('edFit').classList.add('on');$('edFill').classList.remove('on');
-    $('edCropBtn').classList.remove('on');
+    $('edCropBtn').classList.remove('on');$('edCanvas').classList.remove('cropping');
     $('editor').style.display='block';edDraw();autoCrop();edDraw()};
   img.src=(ed.which==='back'&&j.backFileData)?j.backFileData:j.fileData;
 }
-$('edClose').onclick=function(){$('editor').style.display='none'};
+function edHide(){$('editor').style.display='none';ed.cropMode=false;$('edCanvas').classList.remove('cropping');$('edCropBtn').classList.remove('on')}
+$('edClose').onclick=edHide;$('edCloseTop').onclick=edHide;
 $('edRotL').onclick=function(){ed.rot=(ed.rot+270)%360;ed.crop=null;edDraw()};
 $('edRotR').onclick=function(){ed.rot=(ed.rot+90)%360;ed.crop=null;edDraw()};
 $('edBw').onclick=function(){ed.bw=!ed.bw;this.classList.toggle('on',ed.bw);edDraw()};
 $('edFit').onclick=function(){ed.fill=false;this.classList.add('on');$('edFill').classList.remove('on')};
 $('edFill').onclick=function(){ed.fill=true;this.classList.add('on');$('edFit').classList.remove('on')};
 $('edBright').oninput=edDraw;$('edContrast').oninput=edDraw;
-$('edCropBtn').onclick=function(){ed.cropMode=!ed.cropMode;this.classList.toggle('on',ed.cropMode);
+$('edCropBtn').onclick=function(){ed.cropMode=!ed.cropMode;this.classList.toggle('on',ed.cropMode);$('edCanvas').classList.toggle('cropping',ed.cropMode);
   if(!ed.cropMode&&ed.crop&&ed.crop.w>20&&ed.crop.h>20){
     // Apply crop: bake current view region into a new image.
     var c=$('edCanvas'),t=document.createElement('canvas');
@@ -262,7 +274,7 @@ $('edPrint').onclick=function(){
         :layoutHTML(edited,ed.job,ed.job.backFileData);
     }else{$('printArea').innerHTML=layoutHTML(edited,ed.job,ed.job.backFileData||null)}
 
-    $('editor').style.display='none';setTimeout(function(){window.print()},200);return;
+    edHide();setTimeout(function(){window.print()},200);return;
   }
   var page=document.createElement('canvas');page.width=1240;page.height=1754;
   var ctx=page.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,1240,1754);
@@ -270,7 +282,7 @@ $('edPrint').onclick=function(){
   var w=src.width*scale,h=src.height*scale;
   ctx.drawImage(src,(1240-w)/2,(1754-h)/2,w,h);
   $('printArea').innerHTML='<div class="sheet"><img class="a4img" src="'+page.toDataURL('image/jpeg',0.92)+'">'+sheetFoot(ed.job)+'</div>';
-  $('editor').style.display='none';
+  edHide();
   setTimeout(function(){window.print()},200);
 };
 </script>
