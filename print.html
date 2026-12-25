@@ -15,7 +15,9 @@ h1{font-size:22px;margin:6px 0 4px}p.sub{margin:0 0 14px;color:#456}
 .big{display:block;width:100%;padding:20px;margin:12px 0;font-size:19px;font-weight:700;border:0;border-radius:16px;cursor:pointer}
 .cam{background:#0a7a3d;color:#fff}.gal{background:#fff;color:#0a7a3d;border:2px solid #0a7a3d}
 .card{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 1px 6px #0001}
-img#prev{width:100%;border-radius:10px;display:none}
+img#prev,img#prevBack{width:100%;border-radius:10px;display:none}
+.slotlabel{font-weight:800;color:#0a7a3d;margin:10px 0 4px;display:none}
+#idSides,#backSlot{display:none}
 label{display:block;font-weight:700;margin:14px 0 6px}
 .sizes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sizes button{padding:14px 8px;font-size:16px;border-radius:12px;border:2px solid #cbd5cb;background:#fff;cursor:pointer;line-height:1.35}.sizes button small{display:block;color:#567;font-size:13px}.sizes button.on{border-color:#0a7a3d;background:#e7f6ec;font-weight:700}
 .seg{display:flex;gap:10px}.seg button{flex:1;padding:14px;font-size:17px;border-radius:12px;border:2px solid #cbd5cb;background:#fff;cursor:pointer}
@@ -47,6 +49,7 @@ footer{text-align:center;color:#567;padding:18px;font-size:14px}
 <input type="file" id="gal" accept="image/*,application/pdf" hidden>
 
 <div class="card" id="opts" style="display:none">
+<p class="slotlabel" id="frontLabel">সামনের দিকের ছবি</p>
 <img id="prev" alt="আপনার ফাইল">
 <p id="fname" style="margin:8px 0 0;color:#456"></p>
 <label>কিসের ছবি? (সবই A4 কাগজে সাইজ অনুযায়ী সাজিয়ে আসবে)</label>
@@ -56,6 +59,19 @@ footer{text-align:center;color:#567;padding:18px;font-size:14px}
 <button data-size="3r">🖼️ 3R ছবি<small>3.5×5 ইঞ্চি</small></button>
 <button data-size="4r">🖼️ 4R ছবি<small>4×6 ইঞ্চি</small></button>
 <button data-size="idcard">💳 আইডি কার্ড সাইজ<small>85.6×54mm</small></button>
+</div>
+<div id="idSides">
+<label>আইডি কার্ডের কয় সাইড প্রিন্ট করবেন?</label>
+<div class="seg"><button id="side1" class="on">এক সাইড</button><button id="side2">দুই সাইডই (সামনে + পেছনে)</button></div>
+<div id="backSlot">
+<p class="slotlabel" style="display:block">পেছনের দিকের ছবি</p>
+<button class="big cam" id="camBackBtn">📷 ক্যামেরা দিয়ে পেছনের ছবি তুলুন</button>
+<button class="big gal" id="galBackBtn">🖼️ গ্যালারি থেকে পেছনের ছবি দিন</button>
+<input type="file" id="camBack" accept="image/*" capture="environment" hidden>
+<input type="file" id="galBack" accept="image/*" hidden>
+<img id="prevBack" alt="পেছনের দিকের ছবি">
+<p id="fnameBack" style="margin:8px 0 0;color:#456"></p>
+</div>
 </div>
 <label>কেমন প্রিন্ট?</label>
 <div class="seg"><button id="bw" class="on">সাদা-কালো</button><button id="col">রঙিন</button></div>
@@ -83,15 +99,18 @@ footer{text-align:center;color:#567;padding:18px;font-size:14px}
 
 <script>
 var CFG={apiKey:"AIzaSyAz9r3GUJVC68fFhDnbwsKn9tVRtEYLS34",authDomain:"alamin-store-2.firebaseapp.com",projectId:"alamin-store-2"};
-var prices={bw:5,color:10,passport:50,'3r':30,'4r':40,idcard:50}, copies=1, colour=false, size='a4',
+var prices={bw:5,color:10,passport:50,'3r':30,'4r':40,idcard:50,idcard2:80}, copies=1, colour=false, size='a4', sides=1, backData=null, backName='',
 SIZES={a4:'ডকুমেন্ট / পুরো পেজ',passport:'পাসপোর্ট সাইজ ছবি','3r':'3R ছবি','4r':'4R ছবি',idcard:'আইডি কার্ড সাইজ'}, fileData=null, fileType=null, fileName='';
 var $=function(id){return document.getElementById(id)};
 function showMsg(t,ok){var m=$('msg');m.textContent=t;m.className=ok?'ok':'err';m.style.display='block';m.scrollIntoView({behavior:'smooth'})}
 function calcPrice(){if(size==='a4')return copies*(colour?prices.color:prices.bw);
- if(size==='passport')return Math.ceil(copies/8)*prices.passport;return copies*prices[size]}
+ if(size==='passport')return Math.ceil(copies/8)*prices.passport;
+ if(size==='idcard')return copies*(sides===2?prices.idcard2:prices.idcard);
+ return copies*prices[size]}
 function updPrice(){$('ncopy').textContent=copies;var note;
  if(size==='a4')note=copies+' কপি × ৳'+(colour?prices.color:prices.bw);
  else if(size==='passport')note=copies+'টা ছবি, '+Math.ceil(copies/8)+' শিট × ৳'+prices.passport;
+ else if(size==='idcard')note=copies+'টা কার্ড × ৳'+(sides===2?prices.idcard2:prices.idcard)+(sides===2?' (দুই সাইড)':' (এক সাইড)');
  else note=copies+'টা × ৳'+prices[size];
  $('price').textContent='আনুমানিক দাম: ৳'+calcPrice()+' ('+note+')'}
 document.querySelectorAll('#sizes button').forEach(function(b){b.onclick=function(){
@@ -99,8 +118,19 @@ document.querySelectorAll('#sizes button').forEach(function(b){b.onclick=functio
  document.querySelectorAll('#sizes button').forEach(function(x){x.classList.toggle('on',x===b)});
  if(size==='passport'&&copies===1)copies=8;
  if(size!=='passport'&&copies===8&&b.dataset.size!=='a4')copies=1;
- $('copyLabel').textContent=size==='passport'?'কয়টা ছবি? (৮টা এক শিটে)':(size==='a4'?'কয় কপি? (A4 কাগজ)':'কয়টা ছবি?');
+ $('copyLabel').textContent=size==='passport'?'কয়টা ছবি? (৮টা এক শিটে)':(size==='a4'?'কয় কপি? (A4 কাগজ)':(size==='idcard'?'কয়টা কার্ড?':'কয়টা ছবি?'));
+ $('idSides').style.display=size==='idcard'?'block':'none';
+ $('frontLabel').style.display=(size==='idcard'&&sides===2)?'block':'none';
  updPrice()}});
+function setSides(n){sides=n;$('side1').classList.toggle('on',n===1);$('side2').classList.toggle('on',n===2);
+ $('backSlot').style.display=n===2?'block':'none';
+ $('frontLabel').style.display=n===2?'block':'none';updPrice()}
+$('side1').onclick=function(){setSides(1)};
+$('side2').onclick=function(){setSides(2)};
+$('camBackBtn').onclick=function(){$('camBack').click()};
+$('galBackBtn').onclick=function(){$('galBack').click()};
+$('camBack').onchange=function(){handleFile(this.files[0],true)};
+$('galBack').onchange=function(){handleFile(this.files[0],true)};
 $('camBtn').onclick=function(){$('cam').click()};
 $('galBtn').onclick=function(){$('gal').click()};
 $('bw').onclick=function(){colour=false;$('bw').classList.add('on');$('col').classList.remove('on');updPrice()};
@@ -108,26 +138,30 @@ $('col').onclick=function(){colour=true;$('col').classList.add('on');$('bw').cla
 $('plus').onclick=function(){if(copies<50)copies++;updPrice()};
 $('minus').onclick=function(){if(copies>1)copies--;updPrice()};
 
-function handleFile(f){
+function handleFile(f,isBack){
   if(!f)return;
-  fileName=f.name||'photo.jpg';
-  if(f.type==='application/pdf'){
+  if(isBack){backName=f.name||'back.jpg'}else{fileName=f.name||'photo.jpg'}
+  if(f.type==='application/pdf'&&!isBack){
     if(f.size>600*1024){showMsg('দুঃখিত, PDF ফাইলটি অনেক বড়। ৬০০KB-এর ছোট PDF দিন, অথবা কাউন্টারে এসে দিন।');return}
     var r=new FileReader();
     r.onload=function(){fileData=r.result;fileType='pdf';$('prev').style.display='none';$('fname').textContent='📄 '+fileName;ready()};
     r.readAsDataURL(f);return;
   }
-  if(!/^image\//.test(f.type)){showMsg('শুধু ছবি বা PDF দেওয়া যাবে।');return}
+  if(!/^image\//.test(f.type)){showMsg(isBack?'পেছনের দিকে শুধু ছবি দেওয়া যাবে।':'শুধু ছবি বা PDF দেওয়া যাবে।');return}
   // Compress on the phone before upload: max 1600px, JPEG quality steps down until small.
   var img=new Image(), url=URL.createObjectURL(f);
   img.onload=function(){
-    var scale=Math.min(1,1600/Math.max(img.width,img.height));
+    var maxDim=isBack?1200:1600, cap=isBack?430000:850000;
+    var scale=Math.min(1,maxDim/Math.max(img.width,img.height));
     var c=document.createElement('canvas');
     c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
     c.getContext('2d').drawImage(img,0,0,c.width,c.height);
     var q=0.82,data=c.toDataURL('image/jpeg',q);
-    while(data.length>850000&&q>0.35){q-=0.15;data=c.toDataURL('image/jpeg',q)}
+    while(data.length>cap&&q>0.3){q-=0.12;data=c.toDataURL('image/jpeg',q)}
     URL.revokeObjectURL(url);
+    if(isBack){backData=data;$('prevBack').src=data;$('prevBack').style.display='block';
+      $('fnameBack').textContent='🖼️ '+backName;updPrice();
+      $('price').scrollIntoView({behavior:'smooth'});return}
     fileData=data;fileType='image';
     $('prev').src=data;$('prev').style.display='block';$('fname').textContent='🖼️ '+fileName;
     ready();
@@ -142,12 +176,32 @@ $('gal').onchange=function(){handleFile(this.files[0])};
 // Load shop prices (public settings doc); defaults stay if it doesn't exist yet.
 fetch('https://firestore.googleapis.com/v1/projects/'+CFG.projectId+'/databases/(default)/documents/settings/printPrices?key='+CFG.apiKey)
 .then(function(r){return r.json()}).then(function(d){
-  if(d.fields){if(d.fields.bw)prices.bw=+d.fields.bw.integerValue;if(d.fields.color)prices.color=+d.fields.color.integerValue;['passport','3r','4r','idcard'].forEach(function(k){if(d.fields[k])prices[k]=+d.fields[k].integerValue});updPrice()}
+  if(d.fields){if(d.fields.bw)prices.bw=+d.fields.bw.integerValue;if(d.fields.color)prices.color=+d.fields.color.integerValue;['passport','3r','4r','idcard','idcard2'].forEach(function(k){if(d.fields[k])prices[k]=+d.fields[k].integerValue});updPrice()}
 }).catch(function(){});
 
+function shrinkData(data,maxLen,maxDim){return new Promise(function(res){
+  if(data.length<=maxLen){res(data);return}
+  var img=new Image();img.onload=function(){
+    var scale=Math.min(1,maxDim/Math.max(img.width,img.height));
+    var c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    var q=0.8,out=c.toDataURL('image/jpeg',q);
+    while(out.length>maxLen&&q>0.3){q-=0.12;out=c.toDataURL('image/jpeg',q)}
+    res(out)};img.onerror=function(){res(data)};img.src=data})}
+function stackPair(front,back){return new Promise(function(res){
+  var fi=new Image(),bi=new Image(),done=0;
+  function fin(){if(++done<2)return;
+    var W=1012,H=638,c=document.createElement('canvas');c.width=W*2;c.height=H;
+    var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W*2,H);
+    x.drawImage(fi,0,0,W,H);x.drawImage(bi,W,0,W,H);
+    var q=0.85,out=c.toDataURL('image/jpeg',q);
+    while(out.length>850000&&q>0.3){q-=0.12;out=c.toDataURL('image/jpeg',q)}
+    res(out)}
+  fi.onload=fin;bi.onload=fin;fi.src=front;bi.src=back})}
 $('send').onclick=function(){
   var name=$('name').value.trim(), phone=$('phone').value.replace(/[^0-9]/g,'');
   if(!fileData){showMsg('আগে ছবি তুলুন বা ফাইল দিন।');return}
+  if(size==='idcard'&&sides===2&&!backData){showMsg('পেছনের দিকের ছবিটা দিন, অথবা "এক সাইড" বেছে নিন।');$('backSlot').scrollIntoView({behavior:'smooth'});return}
   if(name.length<2){showMsg('আপনার নাম লিখুন।');return}
   if(!/^01[3-9][0-9]{8}$/.test(phone)){showMsg('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।');return}
   var btn=$('send');btn.disabled=true;btn.textContent='পাঠানো হচ্ছে…';
@@ -156,25 +210,36 @@ $('send').onclick=function(){
   var doc={fields:{
     token:{stringValue:token},name:{stringValue:name},phone:{stringValue:phone},
     colour:{booleanValue:colour},copies:{integerValue:String(copies)},
-    paper:{stringValue:'A4'},size:{stringValue:size},price:{integerValue:String(price)},
+    paper:{stringValue:'A4'},size:{stringValue:size},sides:{integerValue:String(size==='idcard'?sides:1)},price:{integerValue:String(price)},
     fileType:{stringValue:fileType},fileName:{stringValue:fileName.slice(0,120)},
     fileData:{stringValue:fileData},status:{stringValue:'pending'},
     createdAt:{timestampValue:new Date().toISOString()}
   }};
+  if(size==='idcard'&&sides===2){doc.fields.backFileData={stringValue:backData};doc.fields.backFileName={stringValue:backName.slice(0,120)}}
   var url='https://firestore.googleapis.com/v1/projects/'+CFG.projectId+'/databases/(default)/documents/printJobs?key='+CFG.apiKey;
   function post(d){return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})}
-  post(doc).then(function(r){
+  var prep=(size==='idcard'&&sides===2)
+    ?Promise.all([shrinkData(fileData,430000,1200),shrinkData(backData,430000,1200)]).then(function(a){
+       doc.fields.fileData.stringValue=a[0];doc.fields.backFileData.stringValue=a[1];return doc})
+    :Promise.resolve(doc);
+  prep.then(post).then(function(r){
     if(r.ok)return r.json();
     // Backward-compatible fallback until updated Firestore rules are published:
-    // resend without the new size field, encoding size in fileName for the shop queue.
-    var d2=JSON.parse(JSON.stringify(doc));delete d2.fields.size;
-    d2.fields.fileName.stringValue=('['+size+'] '+fileName).slice(0,120);
-    return post(d2).then(function(r2){if(!r2.ok)throw new Error(r2.status);return r2.json()});
+    // resend without new fields, encoding size/sides in fileName; for two-sided
+    // ID cards the front+back are joined into one image (front beside back, side by side).
+    var d2=JSON.parse(JSON.stringify(doc));
+    delete d2.fields.size;delete d2.fields.sides;delete d2.fields.backFileData;delete d2.fields.backFileName;
+    d2.fields.fileName.stringValue=('['+size+']'+(size==='idcard'&&sides===2?'[2side]':'')+' '+fileName).slice(0,120);
+    var body=(size==='idcard'&&sides===2)
+      ?stackPair(doc.fields.fileData.stringValue,doc.fields.backFileData.stringValue).then(function(st){
+         d2.fields.fileData.stringValue=st;return d2})
+      :Promise.resolve(d2);
+    return body.then(post).then(function(r2){if(!r2.ok)throw new Error(r2.status);return r2.json()});
   })
   .then(function(){
     $('form').style.display='none';$('done').style.display='block';
     $('token').textContent=token;
-    $('doneInfo').textContent=SIZES[size]+', '+copies+(size==='a4'?' কপি':'টা ছবি')+', '+(colour?'রঙিন':'সাদা-কালো')+', আনুমানিক ৳'+price;
+    $('doneInfo').textContent=SIZES[size]+(size==='idcard'?(sides===2?' (দুই সাইড: সামনে+পেছনে)':' (এক সাইড)'):'')+', '+copies+(size==='a4'?' কপি':(size==='idcard'?'টা কার্ড':'টা ছবি'))+', '+(colour?'রঙিন':'সাদা-কালো')+', আনুমানিক ৳'+price;
     window.scrollTo(0,0);
   })
   .catch(function(){

@@ -35,6 +35,10 @@ input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-rad
 #printArea .tile{display:inline-block;vertical-align:top;margin:1mm;border:0.2mm dashed #999;overflow:hidden}
 #printArea .tile img{width:100%;height:100%;object-fit:cover;display:block}
 #printArea .a4img{width:100%}
+#printArea .pair{display:inline-block;vertical-align:top;margin:1mm;white-space:nowrap}
+#printArea .pair .tile{margin:0}
+#printArea .pair .tile+.tile{margin-left:2mm;border-left:0.2mm dashed #c00}
+#printArea .pairimg{width:85.6mm;height:108mm;object-fit:fill;display:block}
 </style>
 </head>
 <body>
@@ -54,7 +58,8 @@ input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-rad
 পাসপোর্ট ৮টা শিট ৳<input id="pPassport" type="number" min="1" value="50">
 3R ৳<input id="p3r" type="number" min="1" value="30">
 4R ৳<input id="p4r" type="number" min="1" value="40">
-আইডি কার্ড ৳<input id="pIdcard" type="number" min="1" value="50">
+আইডি কার্ড এক সাইড ৳<input id="pIdcard" type="number" min="1" value="50">
+আইডি কার্ড দুই সাইড ৳<input id="pIdcard2" type="number" min="1" value="80">
 <button class="doneb" id="savePrices">দাম সেভ করুন</button>
 </div>
 <div id="jobs"><p>লোড হচ্ছে…</p></div>
@@ -101,7 +106,7 @@ if(auth)auth.onAuthStateChanged(function(u){
   }
   $('login').style.display='none';$('panel').style.display='block';
   db.collection('settings').doc('printPrices').get().then(function(d){
-    if(d.exists){var v=d.data();$('pBw').value=v.bw||5;$('pCol').value=v.color||10;$('pPassport').value=v.passport||50;$('p3r').value=v['3r']||30;$('p4r').value=v['4r']||40;$('pIdcard').value=v.idcard||50}
+    if(d.exists){var v=d.data();$('pBw').value=v.bw||5;$('pCol').value=v.color||10;$('pPassport').value=v.passport||50;$('p3r').value=v['3r']||30;$('p4r').value=v['4r']||40;$('pIdcard').value=v.idcard||50;$('pIdcard2').value=v.idcard2||80}
   }).catch(function(){});
   // No where+orderBy combo (that needs a composite index): single-field
   // orderBy only, filter pending client-side in render().
@@ -109,7 +114,7 @@ if(auth)auth.onAuthStateChanged(function(u){
     .onSnapshot(render,function(e){msg('লাইন লোড হয়নি: '+e.message)});
 });
 $('savePrices').onclick=function(){if(!db)return;
-  db.collection('settings').doc('printPrices').set({bw:+$('pBw').value||5,color:+$('pCol').value||10,passport:+$('pPassport').value||50,'3r':+$('p3r').value||30,'4r':+$('p4r').value||40,idcard:+$('pIdcard').value||50},{merge:true})
+  db.collection('settings').doc('printPrices').set({bw:+$('pBw').value||5,color:+$('pCol').value||10,passport:+$('pPassport').value||50,'3r':+$('p3r').value||30,'4r':+$('p4r').value||40,idcard:+$('pIdcard').value||50,idcard2:+$('pIdcard2').value||80},{merge:true})
   .then(function(){msg('✅ দাম সেভ হয়েছে।')}).catch(function(e){msg('সেভ হয়নি: '+e.message)});
 };
 var SIZES={a4:{label:'ডকুমেন্ট / পুরো পেজ (A4)'},passport:{label:'পাসপোর্ট সাইজ ছবি',w:35,h:45,per:8},
@@ -117,10 +122,22 @@ var SIZES={a4:{label:'ডকুমেন্ট / পুরো পেজ (A4)'},p
  idcard:{label:'আইডি কার্ড সাইজ',w:85.6,h:54,per:8}};
 function sizeOf(j){if(j.size&&SIZES[j.size])return j.size;
  var m=/^\[(a4|passport|3r|4r|idcard)\]/.exec(j.fileName||'');return m?m[1]:'a4'}
-function layoutHTML(src,j){
+function sidesOf(j){return (sizeOf(j)==='idcard'&&(j.sides===2||/\[2side\]/.test(j.fileName||'')))?2:1}
+function layoutHTML(src,j,backSrc){
  var sz=sizeOf(j),n=Math.max(1,j.copies||1);
  if(sz==='a4')return '<div class="sheet"><img class="a4img" src="'+src+'"></div>';
  var d=SIZES[sz],html='',left=n;
+ if(sz==='idcard'&&sidesOf(j)===2){
+  // Front and back SIDE BY SIDE (পাশাপাশি) per card, pairs packed
+  // down the A4 sheet: 1 pair per row, 5 rows = 5 cards per sheet.
+  var perSheet=5;
+  while(left>0){var take=Math.min(perSheet,left);html+='<div class="sheet">';
+   for(var i=0;i<take;i++){
+    if(backSrc){html+='<span class="pair"><span class="tile" style="width:85.6mm;height:54mm"><img src="'+src+'"></span><span class="tile" style="width:85.6mm;height:54mm"><img src="'+backSrc+'"></span></span><br>'}
+    else{html+='<span class="pair"><span class="tile" style="width:171.2mm;height:54mm"><img class="pairimg" style="width:171.2mm;height:54mm;object-fit:fill" src="'+src+'"></span></span><br>'}
+   }
+   html+='</div>';left-=take}
+  return html}
  while(left>0){var take=Math.min(d.per,left);html+='<div class="sheet">';
   for(var i=0;i<take;i++)html+='<span class="tile" style="width:'+d.w+'mm;height:'+d.h+'mm"><img src="'+src+'"></span>';
   html+='</div>';left-=take}
@@ -134,22 +151,27 @@ function render(snap){
   pending.forEach(function(doc){
     var j=doc.data(),div=document.createElement('div');div.className='card';
     var when=j.createdAt&&j.createdAt.toDate?j.createdAt.toDate().toLocaleString('bn-BD'):'';
+    var two=sidesOf(j)===2;
     var preview=j.fileType==='image'
-      ?'<img src="'+j.fileData+'" alt="প্রিন্টের ছবি">'
+      ?(two&&j.backFileData
+        ?'<div class="meta"><b>সামনের দিক</b></div><img src="'+j.fileData+'" alt="সামনের দিক"><div class="meta"><b>পেছনের দিক</b></div><img src="'+j.backFileData+'" alt="পেছনের দিক">'
+        :'<img src="'+j.fileData+'" alt="প্রিন্টের ছবি">'+(two?'<div class="meta">সামনে+পেছনে এক ছবিতে (পাশাপাশি)</div>':''))
       :'<p>📄 PDF: '+esc(j.fileName)+'</p>';
     div.innerHTML='<div class="token">'+esc(j.token)+'</div>'
       +'<div class="meta"><b>'+esc(j.name)+'</b> • <a href="tel:'+esc(j.phone)+'">'+esc(j.phone)+'</a><br>'
-      +'<b style="font-size:19px;color:#0a7a3d">'+SIZES[sizeOf(j)].label+'</b> • '+j.copies+(sizeOf(j)==='a4'?' কপি':'টা ছবি')+' • '+(j.colour?'রঙিন':'সাদা-কালো')+' • আনুমানিক ৳'+j.price+'<br>'+when+'</div>'
+      +'<b style="font-size:19px;color:#0a7a3d">'+SIZES[sizeOf(j)].label+(sizeOf(j)==='idcard'?(two?' — দুই সাইড (সামনে+পেছনে, পাশাপাশি প্রিন্ট)':' — এক সাইড'):'')+'</b> • '+j.copies+(sizeOf(j)==='a4'?' কপি':(sizeOf(j)==='idcard'?'টা কার্ড':'টা ছবি'))+' • '+(j.colour?'রঙিন':'সাদা-কালো')+' • আনুমানিক ৳'+j.price+'<br>'+when+'</div>'
       +preview
-      +(j.fileType==='image'?'<button class="doneb">✏️ ছবি এডিট করুন</button>':'')
+      +(j.fileType==='image'?'<button class="doneb">✏️ '+(two&&j.backFileData?'সামনের ছবি এডিট':'ছবি এডিট করুন')+'</button>':'')
+      +(two&&j.backFileData?'<button class="doneb">✏️ পেছনের ছবি এডিট</button>':'')
       +'<button class="print">🖨️ প্রিন্ট করুন</button>'
       +'<button class="doneb">✅ প্রিন্ট হয়েছে</button>'
       +'<button class="del">🗑️ মুছে ফেলুন</button>';
     var btns=div.querySelectorAll('button'),bi=0;
-    if(j.fileType==='image'){btns[bi++].onclick=function(){openEditor(j)}}
+    if(j.fileType==='image'){btns[bi++].onclick=function(){openEditor(j,'front')}}
+    if(two&&j.backFileData){btns[bi++].onclick=function(){openEditor(j,'back')}}
     btns[bi++].onclick=function(){
       if(j.fileType==='image'){
-        $('printArea').innerHTML=layoutHTML(j.fileData,j);
+        $('printArea').innerHTML=layoutHTML(j.fileData,j,j.backFileData||null);
         setTimeout(function(){window.print()},150);
       }else{
         var a=document.createElement('a');a.href=j.fileData;a.download=j.fileName||'print.pdf';a.click();
@@ -158,7 +180,7 @@ function render(snap){
     };
     btns[bi++].onclick=function(){
       // Mark done and wipe the customer file data.
-      doc.ref.update({status:'done',fileData:'',doneAt:firebase.firestore.FieldValue.serverTimestamp()})
+      doc.ref.update({status:'done',fileData:'',backFileData:'',doneAt:firebase.firestore.FieldValue.serverTimestamp()})
       .catch(function(e){msg('হয়নি: '+e.message)});
     };
     btns[bi++].onclick=function(){
@@ -169,7 +191,7 @@ function render(snap){
 }
 
 // ---- Photo editor (shopkeeper) ----
-var ed={img:null,rot:0,bw:false,fill:false,cropMode:false,crop:null,drag:null,job:null};
+var ed={img:null,rot:0,bw:false,fill:false,cropMode:false,crop:null,drag:null,job:null,which:'front'};
 function aspectOf(j){var d=SIZES[sizeOf(j)];return d.w?d.w/d.h:null}
 function autoCrop(){var a=aspectOf(ed.job);if(!a||!ed.img){ed.crop=null;return}var c=$('edCanvas');var w=c.width,h=w/a;if(h>c.height){h=c.height;w=h*a}ed.crop={x:(c.width-w)/2,y:(c.height-h)/2,w:w,h:h}}
 function edDraw(){
@@ -182,7 +204,8 @@ function edDraw(){
   if(ed.crop){ctx.strokeStyle='#ff8a00';ctx.lineWidth=Math.max(3,c.width/150);
     ctx.strokeRect(ed.crop.x,ed.crop.y,ed.crop.w,ed.crop.h)}
 }
-function openEditor(j){
+function openEditor(j,which){
+  ed.which=which||'front';
   var img=new Image();
   img.onload=function(){ed.img=img;ed.job=j;ed.rot=0;ed.bw=!!j.colour?false:true;ed.fill=sizeOf(j)!=='a4';ed.crop=null;ed.cropMode=false;
     $('edBright').value=100;$('edContrast').value=100;
@@ -190,7 +213,7 @@ function openEditor(j){
     $('edFit').classList.add('on');$('edFill').classList.remove('on');
     $('edCropBtn').classList.remove('on');
     $('editor').style.display='block';edDraw();autoCrop();edDraw()};
-  img.src=j.fileData;
+  img.src=(ed.which==='back'&&j.backFileData)?j.backFileData:j.fileData;
 }
 $('edClose').onclick=function(){$('editor').style.display='none'};
 $('edRotL').onclick=function(){ed.rot=(ed.rot+270)%360;ed.crop=null;edDraw()};
@@ -230,7 +253,13 @@ $('edPrint').onclick=function(){
     src.getContext('2d').drawImage(view,crop.x,crop.y,crop.w,crop.h,0,0,src.width,src.height);
   }else{src.width=view.width;src.height=view.height;src.getContext('2d').drawImage(view,0,0)}
   if(sizeOf(ed.job)!=='a4'){
-    $('printArea').innerHTML=layoutHTML(src.toDataURL('image/jpeg',0.92),ed.job);
+    var edited=src.toDataURL('image/jpeg',0.92);
+    if(sidesOf(ed.job)===2&&ed.job.backFileData){
+      $('printArea').innerHTML=ed.which==='back'
+        ?layoutHTML(ed.job.fileData,ed.job,edited)
+        :layoutHTML(edited,ed.job,ed.job.backFileData);
+    }else{$('printArea').innerHTML=layoutHTML(edited,ed.job,ed.job.backFileData||null)}
+
     $('editor').style.display='none';setTimeout(function(){window.print()},200);return;
   }
   var page=document.createElement('canvas');page.width=1240;page.height=1754;
