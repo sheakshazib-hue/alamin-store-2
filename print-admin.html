@@ -10,7 +10,7 @@
 header{background:#0a7a3d;color:#fff;padding:14px 16px}header b{font-size:20px}
 main{max-width:640px;margin:0 auto;padding:14px}
 .saveb{background:#fff3e0;color:#8a4b00;border:2px solid #ff8a00}
-@media(min-width:900px){main{max-width:1120px;padding:22px}header{padding:16px 28px}.big{max-width:440px}#jobs{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}#jobs .card{margin:0}#editor .box{max-width:940px;display:grid;grid-template-columns:1.2fr 1fr;grid-template-areas:'head head' 'canvas tools' 'foot foot';column-gap:18px}.edhead{grid-area:head}.edtools{grid-area:tools}.edfoot{grid-area:foot}#edCanvas{grid-area:canvas;max-height:62dvh;width:100%;object-fit:contain}}
+@media(min-width:900px){main{max-width:1120px;padding:22px}header{padding:16px 28px}.big{max-width:440px}#jobs{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}#jobs .card{margin:0}#editor .box{max-width:940px;display:grid;grid-template-columns:1.2fr 1fr;grid-template-areas:'head head' 'canvas tools' 'foot foot';column-gap:18px}.edhead{grid-area:head}.edtools{grid-area:tools}.edfoot{grid-area:foot}.edview{grid-area:canvas}#edCanvas{max-height:62dvh;width:100%;object-fit:contain}}
 .card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 6px #0001}
 .token{font-size:30px;font-weight:800;color:#0a7a3d}
 .meta{color:#456;line-height:1.6}
@@ -38,6 +38,44 @@ input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-rad
 .edrow button.on{background:#0a7a3d;color:#fff}
 #editor label{font-weight:700;display:block;margin-top:10px}
 #editor input[type=range]{width:100%}
+/* Admin self-scan (counter) */
+#scanCard summary{font-size:20px;font-weight:800;color:#0a7a3d;cursor:pointer;padding:4px 0}
+#scanCard .big{max-width:none;margin:8px 0}
+#scanCard .galb{background:#fff;color:#0a7a3d}
+#scanCard label{display:block;font-weight:700;margin:14px 0 6px}
+#scanCard .sizes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#scanCard .sizes button{padding:14px 8px;font-size:16px;border-radius:12px;border:2px solid #cbd5cb;background:#fff;line-height:1.35;margin:0}
+#scanCard .sizes button small{display:block;color:#567;font-size:13px;font-weight:400}
+#scanCard .sizes button.on{border-color:#0a7a3d;background:#e7f6ec}
+#scanCard .seg{display:flex;gap:10px}
+#scanCard .seg button{flex:1;padding:14px;font-size:17px;border-radius:12px;border:2px solid #cbd5cb;background:#fff;margin:0}
+#scanCard .seg button.on{border-color:#0a7a3d;background:#e7f6ec}
+#scanCard .copies{display:flex;align-items:center;gap:14px}
+#scanCard .copies button{width:52px;height:52px;font-size:26px;border-radius:12px;border:2px solid #0a7a3d;background:#fff;color:#0a7a3d;margin:0}
+#scanCard .copies b{font-size:22px;min-width:36px;text-align:center}
+#scanCard img.prev{width:100%;max-height:360px;object-fit:contain;border-radius:10px;display:none;margin:8px 0}
+#scanCard .slotlabel{font-weight:800;color:#0a7a3d;margin:10px 0 4px;display:none}
+#scIdSides,#scBackSlot,#scPassportOpts{display:none}
+#scName{width:100%;padding:14px;font-size:17px}
+#scPrice{font-size:18px;font-weight:700;color:#0a7a3d}
+#scToken{font-weight:800;color:#0a7a3d}
+@media(min-width:900px){#scanCard .sizes{grid-template-columns:1fr 1fr 1fr}#scanCard .big{max-width:520px}}
+
+/* A4 page placement preview (WYSIWYG): white 210x297mm page, photo
+   dragged/resized on it; print uses the same mm coordinates. */
+#a4Page{position:relative;background:#fff;outline:2px solid #9db8a4;border-radius:6px;
+  aspect-ratio:210/297;height:min(48dvh,130vw);margin:8px auto;overflow:hidden;
+  box-shadow:0 2px 10px #0003;touch-action:none}
+#a4Page .marginGuide{position:absolute;left:2.38%;top:1.68%;width:95.24%;height:96.63%;
+  border:1px dashed #b9cdbd;pointer-events:none}
+#a4Img{position:absolute;cursor:move;touch-action:none;user-select:none;-webkit-user-drag:none}
+#a4Handle{position:absolute;width:30px;height:30px;border-radius:50%;background:#ff8a00;
+  border:3px solid #fff;box-shadow:0 1px 5px #0006;transform:translate(-50%,-50%);
+  cursor:nwse-resize;touch-action:none;z-index:3}
+#a4Guides{position:absolute;inset:0;pointer-events:none}
+#a4Guides .guide{position:absolute;border:1.5px dashed #0a7a3d;background:#0a7a3d14}
+#edPlaceInfo{font-weight:700;color:#0a7a3d;margin:6px 0 0}
+@media(min-width:900px){#a4Page{height:min(64dvh,44vw)}}
 @page{size:A4;margin:5mm}
 @media print{body>*{display:none}#printArea{display:block!important}}
 #printArea{display:none}
@@ -54,7 +92,7 @@ input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-rad
 #printArea .pair .tile{margin:0}
 #printArea .pair .tile+.tile{margin-left:10mm;border-left:0.2mm dashed #c00}
 #printArea .pairimg{width:85.6mm;height:108mm;object-fit:fill;display:block}
-@media(min-width:900px){#editor .box{display:grid;grid-template-columns:1.2fr 1fr;grid-template-areas:'head head' 'canvas tools' 'foot foot';column-gap:18px;max-width:940px}.edhead{grid-area:head}.edtools{grid-area:tools;overflow-y:auto}.edfoot{grid-area:foot}#edCanvas{grid-area:canvas;max-height:62dvh;width:100%}}
+@media(min-width:900px){#editor .box{display:grid;grid-template-columns:1.2fr 1fr;grid-template-areas:'head head' 'canvas tools' 'foot foot';column-gap:18px;max-width:940px}.edhead{grid-area:head}.edtools{grid-area:tools;overflow-y:auto}.edfoot{grid-area:foot}.edview{grid-area:canvas}#edCanvas{max-height:62dvh;width:100%}}
 </style>
 </head>
 <body>
@@ -66,6 +104,60 @@ input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-rad
 <button class="big" id="loginBtn">Google দিয়ে লগইন</button>
 </div>
 <div id="panel" style="display:none">
+<details class="card" id="scanCard" open>
+<summary>📷 নিজে স্ক্যান করুন (কাউন্টার)</summary>
+<p style="color:#456;margin:8px 0">কাস্টমারের কাগজ/ছবি নিজের ফোনের ক্যামেরায় তুলে সরাসরি প্রিন্ট করুন — কাস্টমারকে QR স্ক্যান করতে হবে না। টোকেন: <span id="scToken"></span></p>
+<button class="big" id="scCamBtn" style="background:#0a7a3d;color:#fff">📷 ক্যামেরা দিয়ে ছবি তুলুন</button>
+<button class="big galb" id="scGalBtn">🖼️ গ্যালারি থেকে ছবি / PDF দিন</button>
+<input type="file" id="scCam" accept="image/*" capture="environment" hidden>
+<input type="file" id="scGal" accept="image/*,application/pdf" hidden>
+<p class="slotlabel" id="scFrontLabel">সামনের দিকের ছবি</p>
+<img class="prev" id="scPrev" alt="স্ক্যান করা ছবি">
+<p id="scFname" style="margin:8px 0 0;color:#456"></p>
+<label>কিসের ছবি? (সবই A4 কাগজে সাইজ অনুযায়ী সাজিয়ে আসবে)</label>
+<div class="sizes" id="scSizes">
+<button data-size="a4" class="on">📄 ডকুমেন্ট / পুরো পেজ<small>A4 পুরো পেজ</small></button>
+<button data-size="passport">🪪 পাসপোর্ট সাইজ ছবি<small>35×45mm • ৮টা এক শিটে</small></button>
+<button data-size="3r">🖼️ 3R ছবি<small>3.5×5 ইঞ্চি</small></button>
+<button data-size="4r">🖼️ 4R ছবি<small>4×6 ইঞ্চি</small></button>
+<button data-size="idcard">💳 আইডি কার্ড সাইজ<small>85.6×54mm</small></button>
+</div>
+<div id="scIdSides">
+<label>আইডি কার্ডের কয় সাইড প্রিন্ট করবেন?</label>
+<div class="seg"><button id="scSide1" class="on">এক সাইড</button><button id="scSide2">দুই সাইডই (সামনে + পেছনে)</button></div>
+<div id="scBackSlot">
+<p class="slotlabel" style="display:block">পেছনের দিকের ছবি</p>
+<button class="big" id="scCamBackBtn" style="background:#0a7a3d;color:#fff">📷 ক্যামেরা দিয়ে পেছনের ছবি তুলুন</button>
+<button class="big galb" id="scGalBackBtn">🖼️ গ্যালারি থেকে পেছনের ছবি দিন</button>
+<input type="file" id="scCamBack" accept="image/*" capture="environment" hidden>
+<input type="file" id="scGalBack" accept="image/*" hidden>
+<img class="prev" id="scPrevBack" alt="পেছনের দিকের ছবি">
+<p id="scFnameBack" style="margin:8px 0 0;color:#456"></p>
+</div>
+</div>
+<label>কেমন প্রিন্ট?</label>
+<div class="seg"><button id="scBw" class="on">সাদা-কালো</button><button id="scCol">রঙিন</button></div>
+<div id="scPassportOpts">
+<label>পাসপোর্ট সাইজ ছবি কয় কপি?</label>
+<div class="seg"><button id="scPp4">৪ কপি — ৳৩০</button><button id="scPp8" class="on">৮ কপি — ৳৫০</button></div>
+</div>
+<label id="scCopyLabel">কয় কপি? (A4 কাগজ)</label>
+<div class="copies"><button id="scMinus">−</button><b id="scNcopy">1</b><button id="scPlus">+</button></div>
+<label>কাস্টমারের নাম (না দিলে "কাউন্টার")</label>
+<input type="text" id="scName" placeholder="কাউন্টার">
+<p id="scPrice"></p>
+<div>
+<button class="doneb" id="scEditFront">✏️ ছবি এডিট করুন</button>
+<button class="doneb" id="scEditBack" style="display:none">✏️ পেছনের ছবি এডিট</button>
+<button class="saveb" id="scSaveFront">💾 সেভ করুন</button>
+<button class="saveb" id="scSaveBack" style="display:none">💾 পেছনে সেভ</button>
+</div>
+<button class="big" id="scPrint" style="background:#ff8a00;color:#fff;border-color:#ff8a00">🖨️ সরাসরি প্রিন্ট করুন</button>
+<div>
+<button class="doneb" id="scQueue">📋 লাইনে যোগ করুন</button>
+<button class="del" id="scReset">🔄 নতুন স্ক্যান</button>
+</div>
+</details>
 <div class="card">
 <b>দাম (প্রতি পৃষ্ঠা)</b><br><br>
 সাদা-কালো ৳<input id="pBw" type="number" min="1" value="5">
@@ -84,8 +176,24 @@ input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-rad
 
 <div id="editor"><div class="box">
 <div class="edhead"><b style="font-size:19px">✏️ ছবি এডিট করুন</b><button class="del" id="edCloseTop">✕ বন্ধ</button></div>
-<canvas id="edCanvas"></canvas>
+<div class="edview">
+<div id="a4Page">
+<div class="marginGuide"></div>
+<div id="a4Guides"></div>
+<img id="a4Img" alt="A4 পেজে ছবি" draggable="false">
+<div id="a4Handle" title="টেনে বড়-ছোট করুন"></div>
+</div>
+<canvas id="edCanvas" style="display:none"></canvas>
+</div>
 <div class="edtools">
+<div class="edrow">
+<button id="edViewPage" class="on">📄 A4 পেজে বসান</button>
+<button id="edViewCrop">✂️ ক্রপ / এডিট ভিউ</button>
+</div>
+<label>ছবির সাইজ (টেনে বা স্লাইডারে বদলান)</label>
+<input type="range" id="edSize" min="20" max="200" value="200">
+<p id="edPlaceInfo"></p>
+<p style="color:#567;margin:6px 0 0">A4 পেজের উপর ছবিটা আঙুল দিয়ে টেনে যেখানে খুশি বসান, কোণার কমলা গোলটা টেনে বা দুই আঙুলে চিমটি দিয়ে কতটুকু বড় প্রিন্ট হবে ঠিক করুন। প্রিন্টে ঠিক এভাবেই আসবে।</p>
 <div class="edrow">
 <button id="edRotL">↩️ বামে ঘোরান</button><button id="edRotR">↪️ ডানে ঘোরান</button>
 <button id="edCropBtn">✂️ ক্রপ করুন</button>
@@ -157,7 +265,9 @@ function sizeOf(j){if(j.size&&SIZES[j.size])return j.size;
  var m=/^\[(a4|passport|3r|4r|idcard)\]/.exec(j.fileName||'');return m?m[1]:'a4'}
 function sidesOf(j){return (sizeOf(j)==='idcard'&&(j.sides===2||/\[2side\]/.test(j.fileName||'')))?2:1}
 function sheetFoot(j,up){return '<div class="sheetfoot"'+(up?' style="margin-top:-6mm"':'')+'>টোকেন: '+esc(j.token||'')+'</div>'}
-function layoutHTML(src,j,backSrc){
+function layoutHTML(src,j,backSrc,pos,posBack){
+ var posCss=pos?' style="object-position:'+pos.x+'% '+pos.y+'%"':'';
+ var posBackCss=posBack?' style="object-position:'+posBack.x+'% '+posBack.y+'%"':'';
  var sz=sizeOf(j),n=Math.max(1,j.copies||1);
  if(sz==='a4')return '<div class="sheet"><img class="a4img" src="'+src+'">'+sheetFoot(j)+'</div>';
  var d=SIZES[sz],html='',left=n;
@@ -170,13 +280,13 @@ function layoutHTML(src,j,backSrc){
   var perSheet=4;
   while(left>0){var take=Math.min(perSheet,left);html+='<div class="sheet">';
    for(var i=0;i<take;i++){
-    if(backSrc){html+='<span class="pair"><span class="tile" style="width:85.6mm;height:54mm"><img src="'+src+'"></span><span class="tile" style="width:85.6mm;height:54mm"><img src="'+backSrc+'"></span></span><br>'}
+    if(backSrc){html+='<span class="pair"><span class="tile" style="width:85.6mm;height:54mm"><img'+posCss+' src="'+src+'"></span><span class="tile" style="width:85.6mm;height:54mm"><img'+posBackCss+' src="'+backSrc+'"></span></span><br>'}
     else{html+='<span class="pair"><span class="tile" style="width:85.6mm;height:54mm"><img style="width:171.2mm;height:54mm;max-width:none" src="'+src+'"></span><span class="tile" style="width:85.6mm;height:54mm"><img style="width:171.2mm;height:54mm;max-width:none;margin-left:-85.6mm" src="'+src+'"></span></span><br>'}
    }
    html+=sheetFoot(j,true)+'</div>';left-=take}
   return html}
  while(left>0){var take=Math.min(d.per,left);html+='<div class="sheet">';
-  for(var i=0;i<take;i++)html+='<span class="tile" style="width:'+d.w+'mm;height:'+d.h+'mm'+(sz==='idcard'?';margin:0 10mm 10mm 0':'')+'"><img src="'+src+'"></span>';
+  for(var i=0;i<take;i++)html+='<span class="tile" style="width:'+d.w+'mm;height:'+d.h+'mm'+(sz==='idcard'?';margin:0 10mm 10mm 0':'')+'"><img'+posCss+' src="'+src+'"></span>';
   html+=sheetFoot(j)+'</div>';left-=take}
  return html}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -237,8 +347,191 @@ function render(snap){
   });
 }
 
+// ---- Admin self-scan (counter): Sajiv scans with his own phone and
+// prints directly, reusing layoutHTML/openEditor/saveFile. ----
+function genToken(){return 'P-'+Math.floor(1000+Math.random()*9000)}
+var sc={size:'a4',sides:1,copies:1,colour:false,fileData:null,backData:null,
+  fileType:null,fileName:'',backName:'',token:genToken()};
+function scPrices(){return{bw:+$('pBw').value||5,color:+$('pCol').value||10,
+  passport4:+$('pPassport4').value||30,passport8:+$('pPassport8').value||50,
+  idcard:+$('pIdcard').value||5,idcardColor:+$('pIdcardColor').value||10}}
+function scCalcPrice(){var p=scPrices();
+  if(sc.size==='a4')return sc.copies*(sc.colour?p.color:p.bw);
+  if(sc.size==='passport'){if(sc.copies===4)return p.passport4;if(sc.copies===8)return p.passport8;return null}
+  if(sc.size==='idcard')return sc.copies*(sc.colour?p.idcardColor:p.idcard);
+  return null}
+function scUpd(){
+  $('scToken').textContent=sc.token;$('scNcopy').textContent=sc.copies;
+  var p=scPrices(),total=scCalcPrice();
+  $('scPp4').classList.toggle('on',sc.copies===4);$('scPp8').classList.toggle('on',sc.copies===8);
+  $('scPp4').textContent='৪ কপি — ৳'+p.passport4;$('scPp8').textContent='৮ কপি — ৳'+p.passport8;
+  $('scEditBack').style.display=(sc.size==='idcard'&&sc.sides===2&&sc.backData)?'':'none';
+  $('scSaveBack').style.display=(sc.size==='idcard'&&sc.sides===2&&sc.backData)?'':'none';
+  $('scSaveFront').textContent=sc.fileType==='pdf'?'💾 PDF সেভ করুন':
+    ((sc.size==='idcard'&&sc.sides===2&&sc.backData)?'💾 সামনে সেভ':'💾 সেভ করুন');
+  $('scEditFront').textContent=(sc.size==='idcard'&&sc.sides===2&&sc.backData)?'✏️ সামনের ছবি এডিট':'✏️ ছবি এডিট করুন';
+  if(total===null){$('scPrice').textContent='দাম আলোচনা সাপেক্ষে';return}
+  var note;
+  if(sc.size==='a4')note=sc.copies+' কপি × ৳'+(sc.colour?p.color:p.bw);
+  else if(sc.size==='passport')note=sc.copies+' কপি পাসপোর্ট সাইজ ছবি';
+  else if(sc.size==='idcard')note=sc.copies+'টা কার্ড × ৳'+(sc.colour?p.idcardColor:p.idcard)+' ('+(sc.colour?'রঙিন':'সাদা-কালো')+(sc.sides===2?', দুই সাইড':'')+')';
+  else note='';
+  $('scPrice').textContent='আনুমানিক দাম: ৳'+total+' ('+note+')';
+}
+function scJob(){return{token:sc.token,name:($('scName').value.trim()||'কাউন্টার'),
+  phone:'01930669446',colour:sc.colour,copies:sc.copies,paper:'A4',
+  size:sc.size,sides:sc.size==='idcard'?sc.sides:1,price:scCalcPrice()||0,
+  fileType:sc.fileType,fileName:sc.fileName,fileData:sc.fileData,
+  backFileData:sc.backData||'',backFileName:sc.backName}}
+function scNeedFile(){
+  if(!sc.fileData){msg('আগে ক্যামেরা দিয়ে ছবি তুলুন বা গ্যালারি থেকে ফাইল দিন।');return false}
+  if(sc.size==='idcard'&&sc.sides===2&&!sc.backData){
+    msg('পেছনের দিকের ছবিটা দিন, অথবা "এক সাইড" বেছে নিন।');
+    $('scBackSlot').scrollIntoView({behavior:'smooth'});return false}
+  return true}
+document.querySelectorAll('#scSizes button').forEach(function(b){b.onclick=function(){
+  sc.size=b.dataset.size;
+  document.querySelectorAll('#scSizes button').forEach(function(x){x.classList.toggle('on',x===b)});
+  if(sc.size==='passport'&&sc.copies===1)sc.copies=8;
+  if(sc.size!=='passport'&&sc.copies===8&&sc.size!=='a4')sc.copies=1;
+  $('scCopyLabel').textContent=sc.size==='passport'?'কয়টা ছবি? (৮টা এক শিটে)':
+    (sc.size==='a4'?'কয় কপি? (A4 কাগজ)':(sc.size==='idcard'?'কয়টা কার্ড?':'কয়টা ছবি?'));
+  $('scIdSides').style.display=sc.size==='idcard'?'block':'none';
+  $('scPassportOpts').style.display=sc.size==='passport'?'block':'none';
+  $('scFrontLabel').style.display=(sc.size==='idcard'&&sc.sides===2)?'block':'none';
+  scUpd()}});
+function scSetSides(n){sc.sides=n;
+  $('scSide1').classList.toggle('on',n===1);$('scSide2').classList.toggle('on',n===2);
+  $('scBackSlot').style.display=n===2?'block':'none';
+  $('scFrontLabel').style.display=n===2?'block':'none';scUpd()}
+$('scSide1').onclick=function(){scSetSides(1)};
+$('scSide2').onclick=function(){scSetSides(2)};
+$('scBw').onclick=function(){sc.colour=false;this.classList.add('on');$('scCol').classList.remove('on');scUpd()};
+$('scCol').onclick=function(){sc.colour=true;this.classList.add('on');$('scBw').classList.remove('on');scUpd()};
+$('scPp4').onclick=function(){sc.copies=4;scUpd()};
+$('scPp8').onclick=function(){sc.copies=8;scUpd()};
+$('scPlus').onclick=function(){if(sc.copies<50)sc.copies++;scUpd()};
+$('scMinus').onclick=function(){if(sc.copies>1)sc.copies--;scUpd()};
+$('scCamBtn').onclick=function(){$('scCam').click()};
+$('scGalBtn').onclick=function(){$('scGal').click()};
+$('scCamBackBtn').onclick=function(){$('scCamBack').click()};
+$('scGalBackBtn').onclick=function(){$('scGalBack').click()};
+$('scCam').onchange=function(){scHandleFile(this.files[0],false)};
+$('scGal').onchange=function(){scHandleFile(this.files[0],false)};
+$('scCamBack').onchange=function(){scHandleFile(this.files[0],true)};
+$('scGalBack').onchange=function(){scHandleFile(this.files[0],true)};
+['pBw','pCol','pPassport4','pPassport8','pIdcard','pIdcardColor'].forEach(function(id){
+  $(id).addEventListener('input',scUpd)});
+function scHandleFile(f,isBack){
+  if(!f)return;
+  if(isBack){sc.backName=f.name||'back.jpg'}else{sc.fileName=f.name||'photo.jpg'}
+  if(f.type==='application/pdf'&&!isBack){
+    if(f.size>600*1024){msg('PDF ফাইলটি অনেক বড়। ৬০০KB-এর ছোট PDF দিন।');return}
+    var r=new FileReader();
+    r.onload=function(){sc.fileData=r.result;sc.fileType='pdf';
+      $('scPrev').style.display='none';$('scFname').textContent='📄 '+sc.fileName;scUpd()};
+    r.readAsDataURL(f);return;
+  }
+  if(!/^image\//.test(f.type)){msg(isBack?'পেছনের দিকে শুধু ছবি দেওয়া যাবে।':'শুধু ছবি বা PDF দেওয়া যাবে।');return}
+  // Same on-phone compression as the customer page.
+  var img=new Image(),url=URL.createObjectURL(f);
+  img.onload=function(){
+    var maxDim=isBack?1200:1600,cap=isBack?430000:850000;
+    var scale=Math.min(1,maxDim/Math.max(img.width,img.height));
+    var c=document.createElement('canvas');
+    c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    var q=0.82,data=c.toDataURL('image/jpeg',q);
+    while(data.length>cap&&q>0.3){q-=0.12;data=c.toDataURL('image/jpeg',q)}
+    URL.revokeObjectURL(url);
+    if(isBack){sc.backData=data;$('scPrevBack').src=data;$('scPrevBack').style.display='block';
+      $('scFnameBack').textContent='🖼️ '+sc.backName;scUpd();return}
+    sc.fileData=data;sc.fileType='image';
+    $('scPrev').src=data;$('scPrev').style.display='block';
+    $('scFname').textContent='🖼️ '+sc.fileName;scUpd();
+  };
+  img.onerror=function(){msg('ছবিটি পড়া গেল না। আবার চেষ্টা করুন।')};
+  img.src=url;
+}
+$('scEditFront').onclick=function(){
+  if(!scNeedFile())return;
+  if(sc.fileType!=='image'){msg('PDF এডিট করা যাবে না — সরাসরি প্রিন্ট করুন।');return}
+  openEditor(scJob(),'front')};
+$('scEditBack').onclick=function(){
+  if(!scNeedFile())return;openEditor(scJob(),'back')};
+$('scSaveFront').onclick=function(){
+  if(!sc.fileData){msg('আগে ছবি তুলুন বা ফাইল দিন।');return}
+  if(sc.fileType==='pdf'){saveFile(sc.fileData,sc.token+'.pdf');return}
+  saveFile(sc.fileData,sc.token+((sc.size==='idcard'&&sc.sides===2&&sc.backData)?'-front':'')+'.jpg')};
+$('scSaveBack').onclick=function(){
+  if(!sc.backData){msg('পেছনের দিকের ছবিটা দিন।');return}
+  saveFile(sc.backData,sc.token+'-back.jpg')};
+$('scPrint').onclick=function(){
+  if(!scNeedFile())return;
+  if(sc.fileType==='pdf'){
+    var a=document.createElement('a');a.href=sc.fileData;
+    a.download=sc.fileName||'print.pdf';a.click();
+    msg('PDF ডাউনলোড হয়েছে — খুলে প্রিন্ট করুন।');return}
+  var j=scJob(),html=layoutHTML(sc.fileData,j,sc.backData||null);
+  if(sc.size==='a4'){html='';for(var i=0;i<sc.copies;i++)html+=layoutHTML(sc.fileData,j,null)}
+  $('printArea').innerHTML=html;
+  if(!sc.colour){var imgs=$('printArea').querySelectorAll('img');
+    for(var k=0;k<imgs.length;k++)imgs[k].style.filter='grayscale(100%)'}
+  setTimeout(function(){window.print()},150);
+};
+function scShrink(data,maxLen,maxDim){return new Promise(function(res){
+  if(data.length<=maxLen){res(data);return}
+  var img=new Image();img.onload=function(){
+    var scale=Math.min(1,maxDim/Math.max(img.width,img.height));
+    var c=document.createElement('canvas');
+    c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    var q=0.8,out=c.toDataURL('image/jpeg',q);
+    while(out.length>maxLen&&q>0.3){q-=0.12;out=c.toDataURL('image/jpeg',q)}
+    res(out)};img.onerror=function(){res(data)};img.src=data})}
+$('scQueue').onclick=function(){
+  if(!scNeedFile())return;
+  if(!db){msg('ইন্টারনেট সংযোগ দেখুন।');return}
+  var j=scJob(),btn=this;btn.disabled=true;
+  var prep=(sc.size==='idcard'&&sc.sides===2)
+    ?Promise.all([scShrink(sc.fileData,430000,1200),scShrink(sc.backData,430000,1200)])
+      .then(function(a){j.fileData=a[0];j.backFileData=a[1];return j})
+    :Promise.resolve(j);
+  prep.then(function(job){
+    job.fileName=(job.fileName||'photo.jpg').slice(0,120);
+    // Rules reject an empty backFileData, so omit back fields unless
+    // this is a two-sided ID card (same as the customer page).
+    if(sc.size==='idcard'&&sc.sides===2){
+      job.backFileName=(job.backFileName||'back.jpg').slice(0,120);
+    }else{delete job.backFileData;delete job.backFileName}
+    job.status='pending';job.createdAt=new Date();
+    return db.collection('printJobs').add(job);
+  }).then(function(){
+    msg('✅ লাইনে যোগ হয়েছে — টোকেন '+sc.token);
+    sc.token=genToken();scUpd();
+  }).catch(function(e){msg('লাইনে যোগ হয়নি: '+e.message)})
+  .then(function(){btn.disabled=false});
+};
+$('scReset').onclick=function(){
+  sc={size:'a4',sides:1,copies:1,colour:false,fileData:null,backData:null,
+    fileType:null,fileName:'',backName:'',token:genToken()};
+  document.querySelectorAll('#scSizes button').forEach(function(x){
+    x.classList.toggle('on',x.dataset.size==='a4')});
+  $('scCopyLabel').textContent='কয় কপি? (A4 কাগজ)';
+  $('scIdSides').style.display='none';$('scPassportOpts').style.display='none';
+  $('scFrontLabel').style.display='none';
+  scSetSides(1);
+  $('scBw').classList.add('on');$('scCol').classList.remove('on');
+  $('scPrev').style.display='none';$('scPrev').removeAttribute('src');
+  $('scPrevBack').style.display='none';$('scPrevBack').removeAttribute('src');
+  $('scFname').textContent='';$('scFnameBack').textContent='';$('scName').value='';
+  ['scCam','scGal','scCamBack','scGalBack'].forEach(function(id){$(id).value=''});
+  scUpd();msg('নতুন স্ক্যানের জন্য তৈরি। টোকেন '+sc.token);
+};
+scUpd();
+
 // ---- Photo editor (shopkeeper) ----
-var ed={img:null,rot:0,bw:false,fill:false,cropMode:false,crop:null,drag:null,job:null,which:'front'};
+var ed={img:null,rot:0,bw:false,fill:false,cropMode:false,crop:null,drag:null,job:null,which:'front',place:null,tilePos:{x:50,y:50},_syncing:false};
 function aspectOf(j){var d=SIZES[sizeOf(j)];return d.w?d.w/d.h:null}
 function autoCrop(){var a=aspectOf(ed.job);if(!a||!ed.img){ed.crop=null;return}var c=$('edCanvas');var w=c.width,h=w/a;if(h>c.height){h=c.height;w=h*a}ed.crop={x:(c.width-w)/2,y:(c.height-h)/2,w:w,h:h}}
 function edDraw(){
@@ -250,27 +543,28 @@ function edDraw(){
   ctx.drawImage(img,-img.width/2,-img.height/2);ctx.restore();
   if(ed.crop){ctx.strokeStyle='#ff8a00';ctx.lineWidth=Math.max(3,c.width/150);
     ctx.strokeRect(ed.crop.x,ed.crop.y,ed.crop.w,ed.crop.h)}
+  edSyncPage();
 }
 function openEditor(j,which){
   ed.which=which||'front';
   var img=new Image();
-  img.onload=function(){ed.img=img;ed.job=j;ed.rot=0;ed.bw=!!j.colour?false:true;ed.fill=sizeOf(j)!=='a4';ed.crop=null;ed.cropMode=false;
+  img.onload=function(){ed.img=img;ed.job=j;ed.rot=0;ed.bw=!!j.colour?false:true;ed.fill=sizeOf(j)!=='a4';ed.crop=null;ed.cropMode=false;ed.place=null;ed.tilePos={x:50,y:50};edSetView('page');
     $('edBright').value=100;$('edContrast').value=100;
     $('edBw').classList.toggle('on',ed.bw);
     $('edFit').classList.add('on');$('edFill').classList.remove('on');
     $('edCropBtn').classList.remove('on');$('edCanvas').classList.remove('cropping');
-    $('editor').style.display='block';edDraw();autoCrop();edDraw()};
+    $('editor').style.display='block';edDraw();autoCrop();edFitPlace(false);edDraw()};
   img.src=(ed.which==='back'&&j.backFileData)?j.backFileData:j.fileData;
 }
 function edHide(){$('editor').style.display='none';ed.cropMode=false;$('edCanvas').classList.remove('cropping');$('edCropBtn').classList.remove('on')}
 $('edClose').onclick=edHide;$('edCloseTop').onclick=edHide;
-$('edRotL').onclick=function(){ed.rot=(ed.rot+270)%360;ed.crop=null;edDraw()};
-$('edRotR').onclick=function(){ed.rot=(ed.rot+90)%360;ed.crop=null;edDraw()};
+$('edRotL').onclick=function(){ed.rot=(ed.rot+270)%360;ed.crop=null;edClampPlace();edDraw()};
+$('edRotR').onclick=function(){ed.rot=(ed.rot+90)%360;ed.crop=null;edClampPlace();edDraw()};
 $('edBw').onclick=function(){ed.bw=!ed.bw;this.classList.toggle('on',ed.bw);edDraw()};
-$('edFit').onclick=function(){ed.fill=false;this.classList.add('on');$('edFill').classList.remove('on')};
-$('edFill').onclick=function(){ed.fill=true;this.classList.add('on');$('edFit').classList.remove('on')};
+$('edFit').onclick=function(){ed.fill=false;this.classList.add('on');$('edFill').classList.remove('on');edFitPlace(false);edSyncPage()};
+$('edFill').onclick=function(){ed.fill=true;this.classList.add('on');$('edFit').classList.remove('on');edFitPlace(true);edSyncPage()};
 $('edBright').oninput=edDraw;$('edContrast').oninput=edDraw;
-$('edCropBtn').onclick=function(){ed.cropMode=!ed.cropMode;this.classList.toggle('on',ed.cropMode);$('edCanvas').classList.toggle('cropping',ed.cropMode);
+$('edCropBtn').onclick=function(){ed.cropMode=!ed.cropMode;edSetView(ed.cropMode?'crop':'page');this.classList.toggle('on',ed.cropMode);$('edCanvas').classList.toggle('cropping',ed.cropMode);
   if(!ed.cropMode&&ed.crop&&ed.crop.w>20&&ed.crop.h>20){
     // Apply crop: bake current view region into a new image.
     var c=$('edCanvas'),t=document.createElement('canvas');
@@ -312,21 +606,162 @@ $('edPrint').onclick=function(){
     var edited=src.toDataURL('image/jpeg',0.92);
     if(sidesOf(ed.job)===2&&ed.job.backFileData){
       $('printArea').innerHTML=ed.which==='back'
-        ?layoutHTML(ed.job.fileData,ed.job,edited)
-        :layoutHTML(edited,ed.job,ed.job.backFileData);
-    }else{$('printArea').innerHTML=layoutHTML(edited,ed.job,ed.job.backFileData||null)}
+        ?layoutHTML(ed.job.fileData,ed.job,edited,null,ed.tilePos)
+        :layoutHTML(edited,ed.job,ed.job.backFileData,ed.tilePos,null);
+    }else{$('printArea').innerHTML=layoutHTML(edited,ed.job,ed.job.backFileData||null,ed.tilePos)}
 
     edHide();setTimeout(function(){window.print()},200);return;
   }
-  var page=document.createElement('canvas');page.width=1240;page.height=1754;
-  var ctx=page.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,1240,1754);
-  var scale=ed.fill?Math.max(1240/src.width,1754/src.height):Math.min(1240/src.width,1754/src.height);
-  var w=src.width*scale,h=src.height*scale;
-  ctx.drawImage(src,(1240-w)/2,(1754-h)/2,w,h);
-  $('printArea').innerHTML='<div class="sheet"><img class="a4img" src="'+page.toDataURL('image/jpeg',0.92)+'">'+sheetFoot(ed.job)+'</div>';
+  // WYSIWYG: print at the exact mm placement shown on the A4 preview.
+  // Preview coordinates are on the full 210x297mm page; the print
+  // sheet is the printable area inside the 5mm @page margin, so
+  // subtract 5mm. Token sits small at the sheet end.
+  if(!ed.place)edFitPlace(ed.fill);
+  var pl=ed.place,editedA4=src.toDataURL('image/jpeg',0.92),sheets='';
+  for(var i=0;i<Math.max(1,ed.job.copies||1);i++){
+    sheets+='<div class="sheet" style="position:relative;width:200mm;height:287mm;overflow:hidden">'
+      +'<img src="'+editedA4+'" style="position:absolute;left:'+(pl.x-5).toFixed(1)+'mm;top:'+(pl.y-5).toFixed(1)+'mm;width:'+pl.w.toFixed(1)+'mm">'
+      +'<div class="sheetfoot" style="position:absolute;left:0;bottom:0;margin:0">টোকেন: '+esc(ed.job.token||'')+'</div></div>';
+  }
+  $('printArea').innerHTML=sheets;
   edHide();
   setTimeout(function(){window.print()},200);
 };
+
+// ---- A4 page placement preview (drag / resize, WYSIWYG print) ----
+// Coordinates are millimetres on the full A4 page (210x297), inside
+// the 5mm printer margin. Sajiv 2026-12-26: "এ4 পেজ এর উপর ছবিটা
+// আসবে আর আমি হাত দিয়ে টেনে কতটুকুতে প্রিন্ট হবে সেইটা এড করবো".
+function edAspect(){
+  if(ed.crop&&ed.crop.w>0&&ed.crop.h>0)return ed.crop.w/ed.crop.h;
+  if(!ed.img)return 1;
+  return (ed.rot%180!==0)?ed.img.height/ed.img.width:ed.img.width/ed.img.height;
+}
+function edFitPlace(fill){
+  var a=edAspect(),w,h;
+  if(fill){w=Math.max(200,287*a)}else{w=Math.min(200,287*a)}
+  h=w/a;
+  ed.place={x:5+(200-w)/2,y:5+(287-h)/2,w:w};
+}
+function edClampPlace(){
+  if(!ed.place||!ed.job||sizeOf(ed.job)!=='a4')return;
+  var a=edAspect();ed.place.w=Math.max(20,Math.min(260,ed.place.w));
+  var h=ed.place.w/a;
+  ed.place.x=(ed.place.w<=200)?Math.max(5,Math.min(205-ed.place.w,ed.place.x)):5+(200-ed.place.w)/2;
+  ed.place.y=(h<=287)?Math.max(5,Math.min(292-h,ed.place.y)):5+(287-h)/2;
+}
+function edTileRects(){
+  var sz=sizeOf(ed.job),n=Math.max(1,ed.job.copies||1),rects=[],i;
+  if(sz==='passport'){for(i=0;i<Math.min(n,8);i++)rects.push({x:6+(i%4)*37,y:6+Math.floor(i/4)*47,w:35,h:45})}
+  else if(sz==='3r'){for(i=0;i<Math.min(n,2);i++)rects.push({x:6+i*90.9,y:6,w:88.9,h:127})}
+  else if(sz==='4r'){rects.push({x:6,y:6,w:101.6,h:152.4})}
+  else if(sz==='idcard'&&sidesOf(ed.job)===2){
+    for(i=0;i<Math.min(n,4);i++){rects.push({x:5,y:5+i*64,w:85.6,h:54});
+      rects.push({x:100.6,y:5+i*64,w:85.6,h:54})}
+  }
+  else if(sz==='idcard'){for(i=0;i<Math.min(n,8);i++)rects.push({x:5+(i%2)*95.6,y:5+Math.floor(i/2)*64,w:85.6,h:54})}
+  return rects;
+}
+function edSetView(v){
+  $('a4Page').style.display=v==='page'?'block':'none';
+  $('edCanvas').style.display=v==='crop'?'block':'none';
+  $('edViewPage').classList.toggle('on',v==='page');
+  $('edViewCrop').classList.toggle('on',v==='crop');
+}
+$('edViewPage').onclick=function(){edSetView('page');edSyncPage()};
+$('edViewCrop').onclick=function(){edSetView('crop')};
+function edSyncPage(){
+  if(ed._syncing||!ed.img||!ed.job)return;
+  ed._syncing=true;
+  try{
+    var src=edExportCanvas();
+    var imgEl=$('a4Img'),handle=$('a4Handle'),sz=sizeOf(ed.job);
+    imgEl.src=src.toDataURL('image/jpeg',0.9);
+    var guides=$('a4Guides');guides.innerHTML='';
+    if(sz==='a4'){
+      if(!ed.place)edFitPlace(false);
+      edClampPlace();
+      var a=edAspect(),h=ed.place.w/a;
+      imgEl.style.left=(ed.place.x/210*100)+'%';
+      imgEl.style.top=(ed.place.y/297*100)+'%';
+      imgEl.style.width=(ed.place.w/210*100)+'%';
+      imgEl.style.height='auto';imgEl.style.objectFit='';imgEl.style.objectPosition='';
+      handle.style.display='block';
+      handle.style.left=((ed.place.x+ed.place.w)/210*100)+'%';
+      handle.style.top=((ed.place.y+h)/297*100)+'%';
+      $('edSize').disabled=false;
+      $('edSize').value=Math.round(Math.min(200,ed.place.w));
+      $('edPlaceInfo').textContent='ছবির সাইজ: '+Math.round(ed.place.w)+'×'+Math.round(h)+' mm • অবস্থান: বাম থেকে '+Math.round(ed.place.x)+' mm, উপর থেকে '+Math.round(ed.place.y)+' mm';
+    }else{
+      var rects=edTileRects();
+      rects.forEach(function(r){
+        var g=document.createElement('div');g.className='guide';
+        g.style.left=(r.x/210*100)+'%';g.style.top=(r.y/297*100)+'%';
+        g.style.width=(r.w/210*100)+'%';g.style.height=(r.h/297*100)+'%';
+        guides.appendChild(g)});
+      var t=rects[(sz==='idcard'&&sidesOf(ed.job)===2&&ed.which==='back')?1:0]||rects[0];
+      imgEl.style.left=(t.x/210*100)+'%';imgEl.style.top=(t.y/297*100)+'%';
+      imgEl.style.width=(t.w/210*100)+'%';imgEl.style.height=(t.h/297*100)+'%';
+      imgEl.style.objectFit='cover';
+      imgEl.style.objectPosition=ed.tilePos.x+'% '+ed.tilePos.y+'%';
+      handle.style.display='none';
+      $('edSize').disabled=true;
+      $('edPlaceInfo').textContent=SIZES[sz].label+': ঠিক '+SIZES[sz].w+'×'+SIZES[sz].h+' mm সাইজে প্রিন্ট হবে। ছবিটা টেনে ফ্রেমের ভিতরে কোন অংশ আসবে ঠিক করুন।';
+    }
+  }finally{ed._syncing=false}
+}
+$('edSize').oninput=function(){
+  if(!ed.job||sizeOf(ed.job)!=='a4')return;
+  if(!ed.place)edFitPlace(false);
+  ed.place.w=+this.value;edClampPlace();edSyncPage();
+};
+(function(){
+  var page=$('a4Page'),pointers={},start=null;
+  function toMM(e){var r=page.getBoundingClientRect();
+    return{x:(e.clientX-r.left)/r.width*210,y:(e.clientY-r.top)/r.height*297,
+           px:e.clientX,py:e.clientY}}
+  page.addEventListener('pointerdown',function(e){
+    if(!ed.img||!ed.job)return;
+    page.setPointerCapture(e.pointerId);
+    pointers[e.pointerId]=toMM(e);
+    var ids=Object.keys(pointers);
+    start={mode:(e.target.id==='a4Handle')?'resize':'move',
+      place:ed.place?{x:ed.place.x,y:ed.place.y,w:ed.place.w}:null,
+      tilePos:{x:ed.tilePos.x,y:ed.tilePos.y},
+      p0:pointers[ids[0]],
+      dist:ids.length===2?Math.hypot(pointers[ids[0]].px-pointers[ids[1]].px,
+                                     pointers[ids[0]].py-pointers[ids[1]].py):0,
+      w0:ed.place?ed.place.w:0};
+    e.preventDefault();
+  });
+  page.addEventListener('pointermove',function(e){
+    if(!start||!(e.pointerId in pointers))return;
+    pointers[e.pointerId]=toMM(e);
+    var ids=Object.keys(pointers),sz=sizeOf(ed.job);
+    if(ids.length===2&&sz==='a4'&&start.dist>0){
+      var d=Math.hypot(pointers[ids[0]].px-pointers[ids[1]].px,
+                       pointers[ids[0]].py-pointers[ids[1]].py);
+      ed.place.w=Math.max(20,Math.min(200,start.w0*d/start.dist));
+      edClampPlace();edSyncPage();e.preventDefault();return;
+    }
+    var p=pointers[e.pointerId],dx=p.x-start.p0.x,dy=p.y-start.p0.y;
+    if(sz==='a4'){
+      if(start.mode==='resize'){
+        ed.place.w=Math.max(20,Math.min(200,start.place.w+Math.max(dx,dy*edAspect())));
+      }else{ed.place.x=start.place.x+dx;ed.place.y=start.place.y+dy}
+      edClampPlace();
+    }else{
+      var t=edTileRects()[0]||{w:85.6,h:54};
+      ed.tilePos.x=Math.max(0,Math.min(100,start.tilePos.x-dx/t.w*100));
+      ed.tilePos.y=Math.max(0,Math.min(100,start.tilePos.y-dy/t.h*100));
+    }
+    edSyncPage();e.preventDefault();
+  });
+  function end(e){delete pointers[e.pointerId];
+    if(!Object.keys(pointers).length)start=null}
+  page.addEventListener('pointerup',end);
+  page.addEventListener('pointercancel',end);
+})();
 </script>
 </body>
 </html>
