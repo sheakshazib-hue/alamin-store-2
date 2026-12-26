@@ -10,7 +10,7 @@
 header{background:#0a7a3d;color:#fff;padding:14px 16px}header b{font-size:20px}
 main{max-width:640px;margin:0 auto;padding:14px}
 .saveb{background:#fff3e0;color:#8a4b00;border:2px solid #ff8a00}
-@media(min-width:900px){main{max-width:1120px;padding:22px}header{padding:16px 28px}.big{max-width:440px}#jobs{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}#jobs .card{margin:0}#editor .box{max-width:940px;display:grid;grid-template-columns:1.2fr 1fr;grid-template-areas:'head head' 'canvas tools' 'foot foot';column-gap:18px}.edhead{grid-area:head}.edtools{grid-area:tools}.edfoot{grid-area:foot}.edview{grid-area:canvas}#edCanvas{max-height:62dvh;width:100%;object-fit:contain}}
+@media(min-width:900px){main{max-width:1120px;padding:22px}header{padding:16px 28px}.big{max-width:440px}#jobs{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}#jobs .card{margin:0}#editor .box{max-width:940px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:'head head' 'canvas tools' 'foot foot';column-gap:18px}.edhead{grid-area:head}.edtools{grid-area:tools}.edfoot{grid-area:foot}.edview{grid-area:canvas}#edCanvas{max-height:62dvh;width:100%;object-fit:contain}}
 .card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 6px #0001}
 .token{font-size:30px;font-weight:800;color:#0a7a3d}
 .meta{color:#456;line-height:1.6}
@@ -64,7 +64,7 @@ input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-rad
 /* A4 page placement preview (WYSIWYG): white 210x297mm page, photo
    dragged/resized on it; print uses the same mm coordinates. */
 #a4Page{position:relative;background:#fff;outline:2px solid #9db8a4;border-radius:6px;
-  aspect-ratio:210/297;height:min(48dvh,130vw);margin:8px auto;overflow:hidden;
+  aspect-ratio:210/297;width:min(100%,33.9dvh,92vw);max-width:100%;height:auto;margin:8px auto;overflow:hidden;
   box-shadow:0 2px 10px #0003;touch-action:none}
 #a4Page .marginGuide{position:absolute;left:2.38%;top:1.68%;width:95.24%;height:96.63%;
   border:1px dashed #b9cdbd;pointer-events:none}
@@ -75,7 +75,7 @@ input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-rad
 #a4Guides{position:absolute;inset:0;pointer-events:none}
 #a4Guides .guide{position:absolute;border:1.5px dashed #0a7a3d;background:#0a7a3d14}
 #edPlaceInfo{font-weight:700;color:#0a7a3d;margin:6px 0 0}
-@media(min-width:900px){#a4Page{height:min(64dvh,44vw)}}
+@media(min-width:900px){#a4Page{width:min(100%,45.2dvh,31vw)}}
 @page{size:A4;margin:5mm}
 @media print{body>*{display:none}#printArea{display:block!important}}
 #printArea{display:none}
@@ -92,7 +92,22 @@ input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-rad
 #printArea .pair .tile{margin:0}
 #printArea .pair .tile+.tile{margin-left:10mm;border-left:0.2mm dashed #c00}
 #printArea .pairimg{width:85.6mm;height:108mm;object-fit:fill;display:block}
-@media(min-width:900px){#editor .box{display:grid;grid-template-columns:1.2fr 1fr;grid-template-areas:'head head' 'canvas tools' 'foot foot';column-gap:18px;max-width:940px}.edhead{grid-area:head}.edtools{grid-area:tools;overflow-y:auto}.edfoot{grid-area:foot}.edview{grid-area:canvas}#edCanvas{max-height:62dvh;width:100%}}
+@media(min-width:900px){#editor .box{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:'head head' 'canvas tools' 'foot foot';column-gap:18px;max-width:940px}.edhead{grid-area:head}.edtools{grid-area:tools;overflow-y:auto}.edfoot{grid-area:foot}.edview{grid-area:canvas}#edCanvas{max-height:62dvh;width:100%}}
+/* No horizontal overflow at any width (320px phones to desktop) */
+html,body{overflow-x:clip;max-width:100%}
+img,canvas,button,input,select,textarea{max-width:100%}
+main,.card,#panel,#jobs{min-width:0}
+.card{overflow-wrap:break-word}
+#editor{overflow-x:hidden}
+#editor .box{width:100%;min-width:0;max-width:min(640px,100%)}
+.edhead,.edview,.edtools,.edfoot{min-width:0;max-width:100%}
+.edtools,.edfoot{overflow-wrap:break-word}
+.edrow button{flex:1 1 100px;min-width:0;overflow-wrap:break-word}
+#edPlaceInfo{overflow-wrap:break-word}
+#scanCard .sizes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#scanCard .sizes button,#scanCard .seg button{min-width:0;overflow-wrap:break-word}
+#scanCard .seg button{flex:1 1 0}
+@media(min-width:900px){#editor .box{max-width:min(940px,100%)}#scanCard .sizes{grid-template-columns:repeat(3,minmax(0,1fr))}#jobs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 </style>
 </head>
 <body>
