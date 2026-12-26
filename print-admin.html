@@ -86,7 +86,7 @@ input{width:90px;padding:10px;font-size:16px;border:2px solid #cbd5cb;border-rad
 #printArea .sheet:last-child{page-break-after:auto}
 #printArea .tile{display:inline-block;vertical-align:top;margin:1mm;border:0.2mm dashed #999;overflow:hidden}
 #printArea .tile img{width:100%;height:100%;object-fit:cover;display:block}
-#printArea .a4img{width:100%;max-height:272mm;object-fit:contain}
+#printArea .a4img{width:100%;max-height:262mm;object-fit:contain}
 #printArea .sheetfoot{font-size:9pt;color:#333;text-align:left;margin-top:2mm}
 #printArea .pair{display:inline-block;vertical-align:top;margin:0 0 10mm;white-space:nowrap}
 #printArea .pair .tile{margin:0}
@@ -284,7 +284,7 @@ function layoutHTML(src,j,backSrc,pos,posBack){
  var posCss=pos?' style="object-position:'+pos.x+'% '+pos.y+'%"':'';
  var posBackCss=posBack?' style="object-position:'+posBack.x+'% '+posBack.y+'%"':'';
  var sz=sizeOf(j),n=Math.max(1,j.copies||1);
- if(sz==='a4')return '<div class="sheet"><img class="a4img" src="'+src+'">'+sheetFoot(j)+'</div>';
+ if(sz==='a4'){var h='';for(var c=0;c<n;c++)h+='<div class="sheet"><img class="a4img" src="'+src+'">'+sheetFoot(j)+'</div>';return h}
  var d=SIZES[sz],html='',left=n;
  if(sz==='idcard'&&sidesOf(j)===2){
   // Front and back SIDE BY SIDE (পাশাপাশি) per card with a minimum
@@ -301,7 +301,7 @@ function layoutHTML(src,j,backSrc,pos,posBack){
    html+=sheetFoot(j,true)+'</div>';left-=take}
   return html}
  while(left>0){var take=Math.min(d.per,left);html+='<div class="sheet">';
-  for(var i=0;i<take;i++)html+='<span class="tile" style="width:'+d.w+'mm;height:'+d.h+'mm'+(sz==='idcard'?';margin:0 10mm 10mm 0':'')+'"><img'+posCss+' src="'+src+'"></span>';
+  for(var i=0;i<take;i++){html+='<span class="tile" style="width:'+d.w+'mm;height:'+d.h+'mm'+(sz==='idcard'?';margin:0 10mm 10mm 0':'')+'"><img'+posCss+' src="'+src+'"></span>';if(sz==='passport'&&(i+1)%4===0&&i+1<take)html+='<br>'}
   html+=sheetFoot(j)+'</div>';left-=take}
  return html}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -344,6 +344,8 @@ function render(snap){
     btns[bi++].onclick=function(){
       if(j.fileType==='image'){
         $('printArea').innerHTML=layoutHTML(j.fileData,j,j.backFileData||null);
+        if(!j.colour){var ims=$('printArea').querySelectorAll('img');
+          for(var k=0;k<ims.length;k++)ims[k].style.filter='grayscale(100%)'}
         setTimeout(function(){window.print()},150);
       }else{
         var a=document.createElement('a');a.href=j.fileData;a.download=j.fileName||'print.pdf';a.click();
@@ -488,7 +490,6 @@ $('scPrint').onclick=function(){
     a.download=sc.fileName||'print.pdf';a.click();
     msg('PDF ডাউনলোড হয়েছে — খুলে প্রিন্ট করুন।');return}
   var j=scJob(),html=layoutHTML(sc.fileData,j,sc.backData||null);
-  if(sc.size==='a4'){html='';for(var i=0;i<sc.copies;i++)html+=layoutHTML(sc.fileData,j,null)}
   $('printArea').innerHTML=html;
   if(!sc.colour){var imgs=$('printArea').querySelectorAll('img');
     for(var k=0;k<imgs.length;k++)imgs[k].style.filter='grayscale(100%)'}
@@ -582,9 +583,10 @@ $('edBright').oninput=edDraw;$('edContrast').oninput=edDraw;
 $('edCropBtn').onclick=function(){ed.cropMode=!ed.cropMode;edSetView(ed.cropMode?'crop':'page');this.classList.toggle('on',ed.cropMode);$('edCanvas').classList.toggle('cropping',ed.cropMode);
   if(!ed.cropMode&&ed.crop&&ed.crop.w>20&&ed.crop.h>20){
     // Apply crop: bake current view region into a new image.
-    var c=$('edCanvas'),t=document.createElement('canvas');
-    t.width=ed.crop.w;t.height=ed.crop.h;
-    t.getContext('2d').drawImage(c,ed.crop.x,ed.crop.y,ed.crop.w,ed.crop.h,0,0,t.width,t.height);
+    var c=$('edCanvas'),t=document.createElement('canvas'),cr=ed.crop;
+    ed.crop=null;edDraw();
+    t.width=cr.w;t.height=cr.h;
+    t.getContext('2d').drawImage(c,cr.x,cr.y,cr.w,cr.h,0,0,t.width,t.height);
     var img=new Image();img.onload=function(){ed.img=img;ed.rot=0;ed.crop=null;edDraw()};
     img.src=t.toDataURL('image/jpeg',0.92);
   } else if(!ed.cropMode){ed.crop=null;edDraw()}
@@ -737,7 +739,7 @@ $('edSize').oninput=function(){
            px:e.clientX,py:e.clientY}}
   page.addEventListener('pointerdown',function(e){
     if(!ed.img||!ed.job)return;
-    page.setPointerCapture(e.pointerId);
+    try{page.setPointerCapture(e.pointerId)}catch(err){}
     pointers[e.pointerId]=toMM(e);
     var ids=Object.keys(pointers);
     start={mode:(e.target.id==='a4Handle')?'resize':'move',
